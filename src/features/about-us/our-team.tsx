@@ -7,9 +7,9 @@ export function OurTeam() {
     const [principal, director, ...rest] = team.members
 
     return (
-        <section id="team" aria-labelledby="team-heading" className="section-half">
+        <section id="team" aria-labelledby="team-heading" className="page-section">
 
-            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="mb-10">
+            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="section-head">
                 <SectionTag label="Our Leadership" />
                 <h2 id="team-heading" className="section-title">
                     Meet Our <span className="text-secondary">Leaders.</span>
@@ -19,7 +19,7 @@ export function OurTeam() {
             <AnimateInView yOffset={20} duration={0.9} delay={0.15} className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {[principal, director].map((member) => (
                     <article key={member.name} className="group relative overflow-hidden rounded-2xl bg-muted">
-                        <div className="relative aspect-square w-full overflow-hidden">
+                        <div className="relative aspect-4/3 w-full overflow-hidden">
                             <Image
                                 src={member.image}
                                 alt={`${member.name}, ${member.role}`}
@@ -40,7 +40,7 @@ export function OurTeam() {
             </AnimateInView>
 
             {rest.length > 0 && (
-                <AnimateInView yOffset={15} duration={0.8} delay={0.2} className="mt-14">
+                <AnimateInView yOffset={15} duration={0.8} delay={0.2} className="mt-16 md:mt-20">
                     <SectionTag label="School Leadership" as="h3" />
                     <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
                         {rest.map((member) => (

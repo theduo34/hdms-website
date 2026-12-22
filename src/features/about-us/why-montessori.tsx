@@ -6,9 +6,9 @@ import { PrinciplesList } from "./principles-list"
 /** Option C: title, a thin strip of numbers, then the principles opening and closing like the home FAQ. */
 export function WhyMontessori() {
     return (
-        <section id="montessori" aria-labelledby="montessori-heading" className="section-half">
+        <section id="montessori" aria-labelledby="montessori-heading" className="page-section">
 
-            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="mb-10">
+            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="section-head">
                 <SectionTag label="Why Montessori" />
                 <h2 id="montessori-heading" className="section-title">
                     An Education Built<br />Around <span className="text-secondary">the Child.</span>

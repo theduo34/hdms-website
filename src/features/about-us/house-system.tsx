@@ -10,10 +10,20 @@ export function HouseSystem() {
     const [active, setActive] = useState(0)
     const house = houses[active]
 
-    return (
-        <section id="houses" aria-labelledby="houses-heading" className="section-half">
+    // Left/Right arrows move between houses (WAI-ARIA tabs pattern)
+    const onKeyDown = (e: React.KeyboardEvent) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
+        if (!step) return
+        e.preventDefault()
+        const next = (active + step + houses.length) % houses.length
+        setActive(next)
+        document.getElementById(`house-tab-${houses[next].id}`)?.focus()
+    }
 
-            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="mb-12">
+    return (
+        <section id="houses" aria-labelledby="houses-heading" className="page-section">
+
+            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="section-head">
                 <SectionTag label="House System" />
                 <h2 id="houses-heading" className="section-title">
                     Four Houses. <span className="text-secondary">One Family.</span>
@@ -21,21 +31,22 @@ export function HouseSystem() {
             </AnimateInView>
 
             <AnimateInView yOffset={16} duration={0.85} delay={0.15}>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" role="tablist" aria-label="School houses">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" role="tablist" aria-label="School houses" onKeyDown={onKeyDown}>
                     {houses.map((h, i) => (
                         <motion.button
                             key={h.id}
+                            id={`house-tab-${h.id}`}
                             role="tab"
+                            tabIndex={active === i ? 0 : -1}
                             aria-selected={active === i}
                             aria-controls={`house-panel-${h.id}`}
                             onClick={() => setActive(i)}
                             whileHover={{ scale: active !== i ? 1.03 : 1 }}
                             whileTap={{ scale: 0.97 }}
                             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative text-left rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-hidden transition-opacity duration-300"
+                            className="relative text-left rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-hidden"
                             style={{
                                 backgroundColor: active === i ? h.bgColor : 'var(--color-muted)',
-                                opacity: active !== i ? 0.6 : 1,
                             }}
                         >
                             <span className="block text-3xl mb-4 leading-none" role="img" aria-label={`${h.name} symbol`}>
@@ -43,7 +54,7 @@ export function HouseSystem() {
                             </span>
                             <span
                                 className="block text-[10px] tracking-[0.22em] uppercase mb-1 font-medium"
-                                style={{ color: active === i ? 'rgba(255,255,255,0.6)' : 'var(--color-muted-foreground)' }}
+                                style={{ color: active === i ? 'rgba(255,255,255,0.75)' : 'rgba(14,15,18,0.6)' }}
                             >
                                 {h.label}
                             </span>
@@ -65,7 +76,7 @@ export function HouseSystem() {
                     ))}
                 </div>
 
-                <div id={`house-panel-${house.id}`} role="tabpanel">
+                <div id={`house-panel-${house.id}`} role="tabpanel" aria-labelledby={`house-tab-${house.id}`}>
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={house.id}

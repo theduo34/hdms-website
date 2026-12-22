@@ -18,6 +18,7 @@ export function AboutUsPage() {
                 label="About Us"
                 headingLine1="Who We"
                 headingLine2="Are."
+                singleLine
                 watermark="About"
                 description="Heaven's Dew Montessori is a nurturing learning community in Koforidua, Ghana, dedicated to raising independent, curious, and confident children through the Montessori philosophy."
             />

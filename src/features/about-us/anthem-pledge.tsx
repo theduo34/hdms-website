@@ -4,8 +4,8 @@ import { AnthemPledgeTabs } from './anthem-pledge-tabs'
 
 export function AnthemPledge() {
     return (
-        <section id="anthem" aria-labelledby="anthem-heading" className="py-16 md:py-24">
-            <AnimateInView yOffset={20} duration={0.7} className="mb-10">
+        <section id="anthem" aria-labelledby="anthem-heading" className="page-section">
+            <AnimateInView yOffset={20} duration={0.7} className="section-head">
                 <SectionTag label="Anthem & Pledge" />
                 <h2 id="anthem-heading" className="section-title">
                     Words We Live By.

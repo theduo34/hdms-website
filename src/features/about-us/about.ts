@@ -72,8 +72,8 @@ export const whyMontessori = {
     facts: [
         { num: '100+', label: 'Years of Research', desc: 'The Montessori method has over a century of research supporting its effectiveness across cultures and contexts.' },
         { num: '20,000+', label: 'Schools Worldwide', desc: 'Montessori is one of the most widely adopted educational philosophies globally, trusted by millions of families.' },
-        { num: '3×', label: 'Greater Independence', desc: 'Studies show Montessori students demonstrate significantly higher levels of self-direction and independent thinking.' },
-        { num: '94%', label: 'Parent Satisfaction', desc: 'The vast majority of Montessori parents report high satisfaction with their child\'s social and academic development.' },
+        { num: '10:1', label: 'Child-to-Teacher Ratio', desc: 'Every pupil receives the individual attention, support, and care they need at every stage of their education.' },
+        { num: '2017', label: 'Founded in Koforidua', desc: 'Heaven\'s Dew Montessori opened on 6th September 2017 in Koforidua, the capital of Ghana\'s Eastern Region.' },
     ],
     principles: [
         { title: 'Child-Led Learning', desc: 'Children choose their activities within a structured environment, building intrinsic motivation and ownership of their education.' },
@@ -105,7 +105,7 @@ export const philosophy = {
 
 export const history = {
     tag: 'Our History',
-    headline: 'A Journey of Growth & Purpose',
+    headline: 'Growing Since 2017',
     timeline: [
         { year: '2017', title: 'The Beginning', desc: "Heaven's Dew Montessori opens its doors in Koforidua on 6th September - founded by Dr and Mrs Owusu under divine inspiration, with a small cohort of pupils and a team of dedicated educators driven by a shared vision for child-centred education." },
         { year: '2018', title: 'First Expansion', desc: 'Growing demand leads to the addition of our Primary programme, extending learning from Preschool through to primary level and significantly increasing student enrolment within the first two years.' },

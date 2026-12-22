@@ -4,12 +4,12 @@ import { history } from "@/features/about-us/about"
 
 export function OurHistory() {
     return (
-        <section id="history" aria-labelledby="history-heading" className="section-half">
+        <section id="history" aria-labelledby="history-heading" className="page-section">
 
-            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="mb-14">
+            <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="section-head">
                 <SectionTag label="Our History" />
                 <h2 id="history-heading" className="section-title">
-                    A Journey of Growth<br /><span className="text-secondary">&amp; Purpose.</span>
+                    Growing Since <span className="text-secondary">2017.</span>
                 </h2>
             </AnimateInView>
 
