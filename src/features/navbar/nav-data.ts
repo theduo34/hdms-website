@@ -16,7 +16,6 @@ import {
   Shield,
   Sun,
   Trophy,
-  UserRound,
   Users,
   Wallet,
   type LucideIcon,
@@ -50,8 +49,8 @@ export const navItems: NavItem[] = [
     icon: Info,
     children: [
       { title: "Our Story", href: "/about-us", body: "Our vision, story and Montessori way", icon: BookOpen },
-      { title: "Our Team", href: "/about-us#team", body: "The people who lead HDM", icon: UserRound },
       { title: "Gallery", href: "/gallery", body: "Photos and videos from school life", icon: Images },
+      { title: "News & Announcements", href: "/news-&-announcements", body: "The latest from the school", icon: Newspaper },
       { title: "Contact Us", href: "/contact", body: "Visit, call or send us a message", icon: Mail },
     ],
   },
@@ -90,7 +89,6 @@ export const navItems: NavItem[] = [
     children: [
       { title: "Parents & Families", href: "/community/parents", body: "Partnering with HDM families", icon: Users },
       { title: "Service & Outreach", href: "/community/service", body: "Serving Koforidua and beyond", icon: HandHeart },
-      { title: "News & Announcements", href: "/news-&-announcements", body: "The latest from the school", icon: Newspaper },
       { title: "Events", href: "/calender?filter=event", body: "Celebrations, performances and more", icon: PartyPopper },
     ],
   },
