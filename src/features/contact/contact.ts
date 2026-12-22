@@ -9,7 +9,7 @@ export const contactInfo = {
     },
     phone: {
         primary: process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_1 as string,
-        secondary: process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_1 as string,
+        secondary: process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_2 as string,
     },
     email: {
         general: 'info@hdm.edu.gh',
@@ -41,3 +41,13 @@ export const quickLinks = [
     { label: 'Visit Our Campus', href: '/admissions/visit-campus', description: 'Book a guided tour of our Koforidua campus.' },
     { label: 'View Programmes', href: '/programmes', description: 'Explore our curriculum from Little Angels to Year 7.' },
 ]
+
+/** "What to expect" points beside the contact form */
+export const expectations = [
+    { title: "Personal response", body: "You'll hear from a named member of our team — not a generic inbox reply." },
+    { title: "Within 1–2 working days", body: "We aim to respond to all enquiries promptly during school office hours." },
+    { title: "No pressure at all", body: "Asking a question is just that. There's no commitment or obligation." },
+] as const
+
+/** Phone numbers as tel: links (spaces removed) */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`

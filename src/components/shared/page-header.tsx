@@ -5,7 +5,7 @@ import {motion} from 'motion/react'
 import {
     ClipboardList, Banknote, MapPin, Images, CalendarDays,
     Newspaper, BookOpen, Info, GraduationCap, School,
-    Sun, Trophy, Building2, Heart, Users, Globe, Shield,
+    Sun, Trophy, Building2, Heart, Users, Globe, Shield, Mail,
 } from 'lucide-react'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -28,6 +28,7 @@ const ICONS = {
     users: Users,
     globe: Globe,
     shield: Shield,
+    mail: Mail,
 } as const
 
 type IconName = keyof typeof ICONS
