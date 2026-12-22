@@ -1,8 +1,16 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 import { z } from 'zod'
 
 const PAGE_SIZE_DEFAULT = 10
+
+/** Public pages that show news are cached (ISR); refresh them as soon as a post changes. */
+function revalidateNews() {
+  revalidatePath('/news-&-announcements')
+  revalidatePath('/news-&-announcements/[slug]', 'page')
+  revalidatePath('/')
+}
 
 const postSchema = z.object({
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/).optional(),
@@ -71,6 +79,7 @@ export async function POST(req: NextRequest) {
     if (error.code === '23505') return json!({ error: 'A post with this slug already exists.' }, 409)
     return json!({ error: error.message }, 500)
   }
+  revalidateNews()
   return json!(data, 201)
 }
 
@@ -93,6 +102,7 @@ export async function PATCH(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateNews()
   return json!(data)
 }
 
@@ -105,5 +115,6 @@ export async function DELETE(req: NextRequest) {
 
   const { error } = await db!.from('news_posts').delete().eq('id', id)
   if (error) return json!({ error: error.message }, 500)
+  revalidateNews()
   return json!({ success: true })
 }

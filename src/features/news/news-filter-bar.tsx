@@ -1,72 +1,80 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { LayoutGroup, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
-import type { PostCategory } from './news'
+import type { NewsFilter } from './news'
 
 interface Props {
-    active: PostCategory | 'all'
-    filters: { id: PostCategory | 'all'; label: string; count: number }[]
-    onChange: (id: PostCategory | 'all') => void
+    active: NewsFilter
+    filters: { id: NewsFilter; label: string; count: number }[]
+    onChange: (id: NewsFilter) => void
 }
 
+/**
+ * Sticky category filter. Light while in the page; once it sticks to the top it takes the header's place
+ * (data-header-takeover) and turns navy like the header. A gold pill slides to the chosen category.
+ */
 export function NewsFilterBar({ active, filters, onChange }: Props) {
     const sentinelRef = useRef<HTMLDivElement>(null)
     const [stuck, setStuck] = useState(false)
 
+    // The 1px marker above the bar leaves the screen exactly when the bar sticks
     useEffect(() => {
         const sentinel = sentinelRef.current
         if (!sentinel) return
-        const observer = new IntersectionObserver(
-            ([entry]) => setStuck(!entry.isIntersecting),
-            { threshold: 1, rootMargin: '-64px 0px 0px 0px' }
-        )
+        const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0))
         observer.observe(sentinel)
         return () => observer.disconnect()
     }, [])
 
     return (
         <>
-            <div ref={sentinelRef} className="h-px" aria-hidden />
+            <div ref={sentinelRef} aria-hidden="true" className="h-px" />
             <div
+                data-header-takeover
                 className={cn(
-                    'sticky top-[var(--nav-height,0.01rem)] z-[30] transition-all duration-300',
+                    'sticky top-0 z-30 border-b transition-colors duration-300',
                     stuck
-                        ? 'bg-primary backdrop-blur-md border-b border-border shadow-sm py-3'
-                        : 'bg-background border-b border-transparent py-5'
+                        ? 'border-primary-foreground/10 bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80'
+                        : 'border-transparent bg-background',
                 )}
             >
-                <div className="max-w-[var(--max-width,1400px)] mx-auto px-16 max-lg:px-8">
-                    <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                        {filters.map((f) => (
-                            <button
-                                key={f.id}
-                                onClick={() => onChange(f.id)}
-                                className="relative shrink-0 flex items-center gap-1.5 px-4 py-2 text-[0.68rem] tracking-[0.12em] uppercase font-medium rounded-full cursor-pointer font-[inherit] bg-transparent border-none whitespace-nowrap"
-                            >
-                                {active === f.id && (
-                                    <motion.span
-                                        layoutId="filter-pill"
-                                        className={`absolute inset-0 border-none rounded-full ${stuck ? "bg-secondary" : "bg-primary"}`}
-                                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                                    />
-                                )}
-                                <span className={cn(
-                                    'relative z-10 transition-colors duration-150',
-                                    active === f.id ? `${stuck ? "text-primary-foreground" : "text-primary-foreground"}` : `${stuck ? "text-secondary/90" : "text-muted-foreground hover:text-foreground"}`
-                                )}>
-                                    {f.label}
-                                </span>
-                                <span className={cn(
-                                    'relative z-10 text-[0.6rem] transition-colors duration-150',
-                                    active === f.id ? `${stuck ? "text-primary-foreground" : "text-primary-foreground"}` : `${stuck ? "text-secondary/90" : "text-muted-foreground hover:text-foreground"}`
-                                )}>
-                                    {f.count}
-                                </span>
-                            </button>
-                        ))}
-                    </div>
+                <div className="site-container">
+                    <LayoutGroup id="news-filter">
+                        <div role="group" aria-label="Filter posts by category" className="flex gap-1.5 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                            {filters.map((f) => {
+                                const selected = active === f.id
+                                return (
+                                    <button
+                                        key={f.id}
+                                        type="button"
+                                        aria-pressed={selected}
+                                        onClick={() => onChange(f.id)}
+                                        className={cn(
+                                            'relative flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
+                                            selected
+                                                ? 'text-secondary-foreground'
+                                                : stuck
+                                                    ? 'text-primary-foreground/75 hover:text-primary-foreground'
+                                                    : 'text-foreground/65 hover:text-foreground',
+                                        )}
+                                    >
+                                        {selected && (
+                                            <motion.span
+                                                layoutId="news-filter-pill"
+                                                aria-hidden="true"
+                                                className="absolute inset-0 rounded-full bg-secondary"
+                                                transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }}
+                                            />
+                                        )}
+                                        <span className="relative">{f.label}</span>
+                                        <span className="relative tabular-nums opacity-70">{f.count}</span>
+                                    </button>
+                                )
+                            })}
+                        </div>
+                    </LayoutGroup>
                 </div>
             </div>
         </>
