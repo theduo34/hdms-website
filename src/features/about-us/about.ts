@@ -94,6 +94,13 @@ export const philosophy = {
         `This means we pay as much attention to emotional intelligence as we do to literacy. We value creativity as much as numeracy. We celebrate effort as much as achievement. And we build relationships - between teachers and students, between peers, and between the school and each family - that make learning feel safe, joyful, and meaningful.`,
         `Our Philosophy is not a policy. It is a practice - lived out every day in how our teachers speak to children, how our classrooms are arranged, how we celebrate milestones, and how we handle challenges.`,
     ],
+    /* Option C cards: headings come from the first paragraph, text from the existing sentences */
+    beliefs: [
+        { title: 'Confident', desc: 'We see each child as a complete individual - with unique strengths, learning styles, and ways of engaging with the world.' },
+        { title: 'Compassionate', desc: 'We pay as much attention to emotional intelligence as we do to literacy.' },
+        { title: 'Curious', desc: 'We value creativity as much as numeracy.' },
+        { title: 'Capable', desc: 'We celebrate effort as much as achievement.' },
+    ],
 }
 
 export const history = {

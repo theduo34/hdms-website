@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { houses } from "@/features/about-us/about"
 import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
+import { SectionTag } from "@/components/shared/section-tag"
 
 export function HouseSystem() {
     const [active, setActive] = useState(0)
@@ -14,15 +14,9 @@ export function HouseSystem() {
         <section id="houses" aria-labelledby="houses-heading" className="section-half">
 
             <AnimateInView yOffset={10} duration={0.8} delay={0.05} className="mb-12">
-                <div className="section-tag">
-                    <span className="block w-4 h-px bg-secondary shrink-0" aria-hidden />
-                    <span className="text-[10px] tracking-[0.3em] font-bold uppercase">House System</span>
-                </div>
-                <h2 id="houses-heading" className="about-heading">
-                    Four Houses.{' '}
-                    <span className="transition-colors duration-500" style={{ color: house.bgColor }}>
-                        One Family.
-                    </span>
+                <SectionTag label="House System" />
+                <h2 id="houses-heading" className="section-title">
+                    Four Houses. <span className="text-secondary">One Family.</span>
                 </h2>
             </AnimateInView>
 
@@ -48,13 +42,13 @@ export function HouseSystem() {
                                 {h.spirit}
                             </span>
                             <span
-                                className="block text-[0.6rem] tracking-[0.22em] uppercase mb-1 font-medium"
+                                className="block text-[10px] tracking-[0.22em] uppercase mb-1 font-medium"
                                 style={{ color: active === i ? 'rgba(255,255,255,0.6)' : 'var(--color-muted-foreground)' }}
                             >
                                 {h.label}
                             </span>
                             <span
-                                className="block text-[0.9rem] font-bold"
+                                className="block font-heading text-[0.95rem] font-semibold"
                                 style={{ color: active === i ? 'white' : 'var(--color-foreground)' }}
                             >
                                 {h.name}
@@ -94,12 +88,12 @@ export function HouseSystem() {
                             <div className="relative grid grid-cols-1 md:grid-cols-[1fr_160px] gap-8 md:gap-16 items-start">
                                 <div>
                                     <h3
-                                        className="font-black italic leading-[1.0] text-white mb-4 tracking-[-0.025em]"
-                                        style={{ ...headingStyle, fontSize: 'clamp(2.5rem,7vw,5.5rem)' }}
+                                        className="font-heading font-semibold leading-none text-white mb-4 tracking-[-0.025em]"
+                                        style={{ fontSize: 'clamp(2.5rem,6vw,4.5rem)' }}
                                     >
                                         {house.name}
                                     </h3>
-                                    <p className="text-[0.62rem] tracking-[0.28em] uppercase mb-7" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                                    <p className="text-[11px] tracking-[0.28em] uppercase mb-7 text-white/70">
                                         {house.values}
                                     </p>
                                     <p className="text-[1rem] leading-[1.85] max-w-xl" style={{ color: 'rgba(255,255,255,0.82)' }}>
@@ -112,13 +106,10 @@ export function HouseSystem() {
                                         {house.emoji}
                                     </span>
                                     <div className="flex flex-col md:items-end gap-1">
-                                        <span className="text-[0.6rem] tracking-[0.22em] uppercase" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                                        <span className="text-[10px] tracking-[0.22em] uppercase text-white/65">
                                             Core Value
                                         </span>
-                                        <span
-                                            className="font-black italic text-white"
-                                            style={{ ...headingStyle, fontSize: '1.4rem' }}
-                                        >
+                                        <span className="font-heading text-[1.4rem] font-semibold text-white">
                                             {house.coreValue}
                                         </span>
                                     </div>
