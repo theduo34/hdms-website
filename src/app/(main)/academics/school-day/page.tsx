@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "School Day",
     description: "A window into daily life at HDM. See how the Montessori work cycle, meals, and enrichment activities shape every day at our school in Koforidua, Ghana.",
-    url: "https://www.hdm.edu.gh/campus-life/school-day",
+    url: "https://www.hdm.edu.gh/academics/school-day",
   },
   twitter: {
     title: "School Day",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 }
 
-import { SchoolDayPage } from "@/components/pages/campus-life/school-day-page"
+import { SchoolDayPage } from "@/components/pages/academics/school-day-page"
 
 export default function SchoolDay() {
   return <SchoolDayPage />

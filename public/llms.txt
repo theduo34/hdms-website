@@ -69,11 +69,11 @@ Enrolment is open. Apply online at https://www.hdm.edu.gh/admissions/apply or co
 - News & Announcements: https://www.hdm.edu.gh/news-&-announcements
 - Gallery: https://www.hdm.edu.gh/gallery
 - School Calendar: https://www.hdm.edu.gh/calender
-- Campus Life – School Day: https://www.hdm.edu.gh/campus-life/school-day
+- Academics – School Day: https://www.hdm.edu.gh/academics/school-day
 - Campus Life – Sports & Clubs: https://www.hdm.edu.gh/campus-life/sports-and-clubs
 - Campus Life – Facilities: https://www.hdm.edu.gh/campus-life/facilities
 - Campus Life – Wellbeing: https://www.hdm.edu.gh/campus-life/wellbeing
-- House System: https://www.hdm.edu.gh/community/house-system
+- Campus Life – House System: https://www.hdm.edu.gh/campus-life/house-system
 - Parents Community: https://www.hdm.edu.gh/community/parents
 - Community Service: https://www.hdm.edu.gh/community/service
 - Contact: https://www.hdm.edu.gh/contact

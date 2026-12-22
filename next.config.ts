@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     minimumCacheTTL: 2592000,
   },
+  // Pages moved to match the menu groups (Dec 2026). Permanent (308) so search engines update.
+  async redirects() {
+    return [
+      { source: "/campus-life/school-day", destination: "/academics/school-day", permanent: true },
+      { source: "/community/house-system", destination: "/campus-life/house-system", permanent: true },
+    ]
+  },
   async headers() {
     return [
       {
