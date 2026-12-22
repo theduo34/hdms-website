@@ -67,6 +67,13 @@ export function EventsSection({ events }: { events: CalendarEvent[] }) {
               Stay up to date and make sure you never miss out on exciting events and performances.
             </p>
           </div>
+        </div>
+
+        <AnimateInView yOffset={10} duration={0.7} once>
+          <EventsCalendar events={events} today={today} />
+        </AnimateInView>
+
+        <div className="mt-10 flex justify-center">
           <CTAButton
             href="/calender"
             className="w-fit border border-primary bg-transparent py-6 text-primary hover:bg-primary hover:text-primary-foreground"
@@ -74,10 +81,6 @@ export function EventsSection({ events }: { events: CalendarEvent[] }) {
             View Full Calendar
           </CTAButton>
         </div>
-
-        <AnimateInView yOffset={10} duration={0.7} once>
-          <EventsCalendar events={events} today={today} />
-        </AnimateInView>
       </div>
     </section>
   )
