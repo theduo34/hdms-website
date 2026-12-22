@@ -1,27 +1,30 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, LayoutGroup, motion } from "motion/react"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { navItems } from "./nav-data"
+import { isGroupActive, navItems } from "./nav-data"
 import { NavDropdownPanel } from "./nav-dropdown-panel"
 
 const EASE = [0.16, 1, 0.3, 1] as const
-const pill =
-  "inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-[14px] font-medium text-primary-foreground/75 transition-colors hover:bg-primary-foreground/12 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary xl:px-3 xl:text-[15px]"
-const pillActive = "bg-primary-foreground/12 text-primary-foreground"
+const menuId = (title: string) => `menu-${title.toLowerCase().replace(/\s+/g, "-")}`
 
-/** Desktop (lg+) pill navigation. Dropdowns open on hover, focus or click, and close on Escape or outside click. */
+/**
+ * Desktop (lg+) pill navigation.
+ * A soft pill slides to whichever item is hovered or focused, then rests on the open menu,
+ * then on the group of the current page (shown in gold). Dropdowns open on hover, focus or
+ * click and close on Escape or outside click.
+ */
 export function MainNavMenu() {
   const pathname = usePathname()
   const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const [hovered, setHovered] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
 
-  // Links to a section (#) or a filtered view (?) are never marked as the current page
-  const isActive = (href: string) => !/[#?]/.test(href) && (pathname === href || pathname.startsWith(`${href}/`))
+  const activeGroup = navItems.find((i) => isGroupActive(pathname, i))?.title ?? null
+  const lit = hovered ?? openMenu ?? activeGroup
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -47,44 +50,45 @@ export function MainNavMenu() {
   return (
     <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
       <div ref={ref} className="relative" onMouseLeave={() => setOpenMenu(null)}>
-        <ul className="flex items-center gap-0 rounded-full border border-primary-foreground/12 bg-primary-foreground/[0.04] p-1 backdrop-blur-sm">
-          {navItems.map((item) => {
-            if (item.children) {
+        <LayoutGroup id="desktop-nav">
+          <ul
+            className="flex items-center gap-0.5 rounded-full border border-primary-foreground/12 bg-primary-foreground/[0.04] p-1 backdrop-blur-sm"
+            onMouseLeave={() => setHovered(null)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHovered(null)}
+          >
+            {navItems.map((item) => {
               const open = openMenu === item.title
-              const id = `menu-${item.title.toLowerCase().replace(/\s+/g, "-")}`
-              const childActive = item.children.some((c) => isActive(c.href))
+              const active = activeGroup === item.title
               return (
-                <li key={item.title}>
+                <li key={item.title} onMouseEnter={() => setHovered(item.title)} onFocus={() => setHovered(item.title)}>
                   <button
                     type="button"
                     aria-expanded={open}
-                    aria-controls={id}
+                    aria-controls={menuId(item.title)}
                     onMouseEnter={() => setOpenMenu(item.title)}
                     onClick={() => setOpenMenu(open ? null : item.title)}
-                    className={cn(pill, (open || childActive) && pillActive)}
+                    className={cn(
+                      "relative isolate inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary xl:px-3.5 xl:text-[15px]",
+                      active ? "text-secondary" : lit === item.title ? "text-primary-foreground" : "text-primary-foreground/70",
+                    )}
                   >
+                    {lit === item.title && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        aria-hidden="true"
+                        initial={false}
+                        transition={{ type: "spring", bounce: 0.18, duration: 0.5 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-primary-foreground/12 ring-1 ring-primary-foreground/10"
+                      />
+                    )}
                     {item.title}
-                    <ChevronDown aria-hidden="true" className={cn("size-3.5 transition-transform duration-300", open && "rotate-180")} />
+                    <ChevronDown aria-hidden="true" className={cn("size-3.5 opacity-70 transition-transform duration-300", open && "rotate-180")} />
                   </button>
                 </li>
               )
-            }
-            const active = isActive(item.href!)
-            return (
-              <li key={item.title}>
-                <Link
-                  href={item.href!}
-                  onMouseEnter={() => setOpenMenu(null)}
-                  onFocus={() => setOpenMenu(null)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(pill, active && pillActive)}
-                >
-                  {item.title}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+            })}
+          </ul>
+        </LayoutGroup>
 
         {/* Positioning wrapper; motion owns the inner element's transform */}
         <div className="pointer-events-none absolute left-1/2 top-full z-10 w-[540px] -translate-x-1/2">
@@ -114,7 +118,8 @@ export function MainNavMenu() {
                   >
                     <NavDropdownPanel
                       item={current}
-                      id={`menu-${current.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      id={menuId(current.title)}
+                      pathname={pathname}
                       onNavigate={() => setOpenMenu(null)}
                     />
                   </motion.div>
