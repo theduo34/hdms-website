@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) and other coding age
 
 ## Project
 
-Heaven's Dew Montessori (HDM) school website — Koforidua, Ghana. Next.js 16 App Router + React 19 (React Compiler) + TypeScript, Tailwind v4, shadcn/ui, `motion`, Lenis, Supabase.
+HDM Heaven's Dew Montessori school website — Koforidua, Ghana. Next.js 16 App Router + React 19 (React Compiler) + TypeScript, Tailwind v4, shadcn/ui, `motion`, Lenis, Supabase.
 
 ## Commands
 
@@ -34,7 +34,8 @@ No tests are configured. Verify every change with `bun x tsc --noEmit` and `bun 
 4. **Every `page.tsx` is a server component** and exports `metadata`. Client logic lives in child components.
 5. **One component per file.** Never define a sub-component inline in a parent file.
 6. **Sections the user didn't ask to redesign** keep their design but still get the consistency / SEO / accessibility / performance upgrades below.
-7. Don't commit unless asked. When asked, split work into focused conventional commits.
+7. **School name:** write "HDM Heaven's Dew Montessori" or "Heaven's Dew Montessori School" - never "Heaven's Dew Montessori" on its own. Exception: the anthem lyrics, which are sung as written.
+8. Don't commit unless asked. When asked, split work into focused conventional commits.
 
 ---
 
@@ -131,11 +132,11 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 
 | Group | Pages |
 |-------|-------|
-| About | Our Story (`/about-us`), Our Team (`/about-us#team`), Gallery, Contact Us |
+| About | Our Story (`/about-us`, includes Our Leadership), Gallery, News & Announcements, Contact Us |
 | Admissions | Apply, Tuition & Fees, Visit Campus (+ "Admissions questions" footer link) |
 | Academics | Programmes, The School Day (`/academics/school-day`), School Calendar (`/calender`) |
 | Campus Life | Sports & Clubs, Facilities, Wellbeing, House System (`/campus-life/house-system`) |
-| Community | Parents & Families, Service & Outreach, News & Announcements, Events |
+| Community | Parents & Families, Service & Outreach, Events |
 
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
 - **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
