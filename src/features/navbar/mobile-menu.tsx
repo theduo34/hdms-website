@@ -5,7 +5,7 @@ import { useState } from "react"
 import { motion } from "motion/react"
 import { ArrowRight, Phone } from "lucide-react"
 import { contact } from "@/features/footer/footer-data"
-import { navItems } from "./nav-data"
+import { isActivePath, isGroupActive, navItems } from "./nav-data"
 import { MobileMenuGroup } from "./mobile-menu-group"
 import { MobileMenuLink } from "./mobile-menu-link"
 
@@ -21,9 +21,10 @@ const rowMotion = (i: number) => ({
 
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   const pathname = usePathname()
-  const [openGroup, setOpenGroup] = useState<string | null>(null)
-  // Links to a section (#) or a filtered view (?) are never marked as the current page
-  const isActive = (href: string) => !/[#?]/.test(href) && (pathname === href || pathname.startsWith(`${href}/`))
+  // The group holding the current page starts open
+  const [openGroup, setOpenGroup] = useState<string | null>(
+    () => navItems.find((i) => i.children && isGroupActive(pathname, i))?.title ?? null,
+  )
 
   return (
     <nav aria-label="Main" className="flex flex-1 flex-col overflow-y-auto font-heading px-5 pb-8 pt-6 md:px-8">
@@ -33,12 +34,13 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
             <MobileMenuGroup
               index={i + 1}
               item={item}
+              pathname={pathname}
               open={openGroup === item.title}
               onToggle={() => setOpenGroup((g) => (g === item.title ? null : item.title))}
               onNavigate={onClose}
             />
           ) : (
-            <MobileMenuLink index={i + 1} title={item.title} href={item.href!} active={isActive(item.href!)} onNavigate={onClose} />
+            <MobileMenuLink index={i + 1} title={item.title} href={item.href!} active={isActivePath(pathname, item.href!)} onNavigate={onClose} />
           )}
         </motion.div>
       ))}

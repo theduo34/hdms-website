@@ -24,7 +24,7 @@ export function NavOverlay({ open, onClose }: { open: boolean; onClose: () => vo
           className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-primary text-primary-foreground lg:hidden"
         >
           <div className="flex h-14 shrink-0 items-center justify-between px-4 md:h-[72px] md:px-8">
-            <SchoolLogo showName size="sm" className="md:[&>span:first-child]:size-12" />
+            <SchoolLogo showName size="sm" onNavigate={onClose} className="md:[&>span:first-child]:size-12" />
             <button
               type="button"
               onClick={onClose}

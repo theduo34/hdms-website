@@ -9,6 +9,8 @@ interface SchoolLogoProps {
     className?: string;
     /** Only the header logo is above the fold, so only it should load with priority. */
     priority?: boolean;
+    /** Called when the logo is clicked (the mobile menu uses it to close itself). */
+    onNavigate?: () => void;
 }
 
 const sizeMap = {
@@ -18,10 +20,11 @@ const sizeMap = {
 };
 
 /** School crest (optionally with name and motto), linking to the home page. */
-export function SchoolLogo({ size = "md", showName = false, className, priority = false }: SchoolLogoProps) {
+export function SchoolLogo({ size = "md", showName = false, className, priority = false, onNavigate }: SchoolLogoProps) {
     return (
         <Link
             href="/"
+            onClick={onNavigate}
             aria-label="Heaven's Dew Montessori, home"
             className={cn("flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary", className)}
         >
