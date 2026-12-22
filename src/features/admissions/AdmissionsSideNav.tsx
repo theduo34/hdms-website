@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 
 interface Section { id: string; label: string }
 
+/** "On this page" list beside the Admissions content; the section in view is marked with a gold bar. */
 export default function AdmissionsSideNav({ sections }: { sections: Section[] }) {
     const [activeId, setActiveId] = useState(sections[0].id)
     const tickingRef = useRef(false)
@@ -38,42 +39,29 @@ export default function AdmissionsSideNav({ sections }: { sections: Section[] })
     }
 
     return (
-        <aside className="hidden md:block sticky top-24 self-start py-10 pr-6">
-            <div className="flex items-center gap-3 mb-6">
-                <span className="block w-4 h-px bg-secondary shrink-0" />
-                <p className="text-[0.6rem] tracking-[0.3em] uppercase font-bold text-foreground/40">
-                    On this page
-                </p>
-            </div>
-            <nav className="flex flex-col gap-2" aria-label="Page sections">
-                {sections.map(({ id, label }, i) => (
-                    <button
-                        key={id}
-                        onClick={() => scrollTo(id)}
-                        className={cn(
-                            'group relative flex items-center gap-3 w-full text-left py-2.5 pl-4 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                            activeId === id
-                                ? 'text-foreground font-semibold'
-                                : 'text-foreground/40 hover:text-foreground/75'
-                        )}
-                    >
-                        <span
-                            className={cn(
-                                'absolute left-0 top-0 bottom-0 w-0.5 rounded-full bg-secondary transition-opacity duration-300',
-                                activeId === id ? 'opacity-100' : 'opacity-0'
-                            )}
-                        />
-                        <span
-                            className={cn(
-                                'text-[0.8rem] tabular-nums shrink-0 transition-colors duration-300',
-                                activeId === id ? 'text-secondary' : 'text-foreground/25 group-hover:text-foreground/45'
-                            )}
-                        >
-                            {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-[0.9rem] tracking-[0.02em]">{label}</span>
-                    </button>
-                ))}
+        <aside className="sticky top-24 hidden self-start py-14 md:block">
+            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/60">On this page</p>
+            <nav aria-label="Page sections">
+                <ul className="flex flex-col border-l border-border">
+                    {sections.map(({ id, label }) => {
+                        const active = activeId === id
+                        return (
+                            <li key={id}>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollTo(id)}
+                                    aria-current={active ? 'location' : undefined}
+                                    className={cn(
+                                        'relative -ml-px block min-h-11 w-full border-l-2 py-2.5 pl-4 text-left text-[0.95rem] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                        active ? 'border-secondary font-semibold text-foreground' : 'border-transparent text-foreground/60 hover:text-foreground',
+                                    )}
+                                >
+                                    {label}
+                                </button>
+                            </li>
+                        )
+                    })}
+                </ul>
             </nav>
         </aside>
     )

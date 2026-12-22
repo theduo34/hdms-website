@@ -1,43 +1,31 @@
-import { headingStyle } from '@/styles/font'
+import { AdmissionsSectionHead } from './admissions-section-head'
 import { applicationSteps } from './admissions'
 
+/** The four application steps as a simple numbered timeline. */
 export default function HowToApply() {
     return (
-        <section id="how-to-apply" className="">
-            <span className="flex items-center gap-3 mb-5 text-[0.65rem] tracking-[0.25em] uppercase font-semibold text-secondary before:content-[''] before:block before:w-6 before:h-px before:bg-secondary before:shrink-0">
-                How to Apply
-            </span>
-            <h2
-                className="font-light leading-[1.1] mb-8 text-primary"
-                style={{ ...headingStyle, fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}
-            >
-                A Simple <strong className="font-semibold italic">Four-Step Process</strong>
-            </h2>
-            <p className="text-[0.95rem] font-light leading-[1.85] max-w-150 mb-8">
-                We&apos;ve made the admissions process as straightforward and stress-free as
-                possible. Here&apos;s everything you need to know to get started.
-            </p>
+        <section id="how-to-apply" aria-labelledby="how-to-apply-heading">
+            <AdmissionsSectionHead
+                id="how-to-apply-heading"
+                label="How to Apply"
+                title={<>A Simple <span className="text-secondary">Four-Step Process</span></>}
+                intro={<>We&apos;ve made the admissions process as straightforward and stress-free as possible. Here&apos;s everything you need to know to get started.</>}
+            />
 
-            <div className="flex flex-col relative before:content-[''] before:absolute before:left-7 before:top-8 before:bottom-8 before:w-px before:bg-secondary/25 before:z-0">
+            <ol className="relative before:absolute before:bottom-6 before:left-[1.375rem] before:top-6 before:w-px before:bg-border">
                 {applicationSteps.map((step) => (
-                    <div key={step.stepNum} className="group grid grid-cols-[3.5rem_1fr] gap-6 py-8 relative">
-                        <div className="w-14 h-14 bg-background border border-border flex items-center justify-center text-xl font-semibold shrink-0 relative z-10 transition-colors group-hover:bg-primary group-hover:border-primary group-hover:text-secondary">
-                            {step.stepNum}
+                    <li key={step.stepNum} className="relative grid grid-cols-[2.75rem_1fr] gap-5 py-5 md:gap-7">
+                        <span className="relative z-10 grid size-11 place-items-center rounded-full border border-border bg-background font-display text-[1.05rem] font-bold tabular-nums text-foreground">
+                            {Number(step.stepNum)}
+                        </span>
+                        <div className="pt-1.5">
+                            <h3 className="mb-2 font-heading text-[1.2rem] font-semibold tracking-tight text-foreground">{step.title}</h3>
+                            <p className="max-w-[60ch] text-[0.98rem] leading-[1.75] text-foreground/75">{step.desc}</p>
+                            <span className="mt-3 inline-block rounded-full bg-muted px-3 py-1 text-[12px] font-medium text-foreground/75">{step.note}</span>
                         </div>
-                        <div className="pt-[0.4rem]">
-                            <span className="block text-xl font-semibold text-primary mb-2" style={headingStyle}>
-                                {step.title}
-                            </span>
-                            <p className="text-[0.88rem] font-light leading-[1.75]">
-                                {step.desc}
-                            </p>
-                            <span className="inline-block mt-3 text-[0.68rem] tracking-wider uppercase text-secondary bg-secondary/10 px-3 py-1">
-                                {step.note}
-                            </span>
-                        </div>
-                    </div>
+                    </li>
                 ))}
-            </div>
+            </ol>
         </section>
     )
 }

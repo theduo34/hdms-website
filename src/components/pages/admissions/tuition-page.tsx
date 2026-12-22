@@ -1,12 +1,13 @@
 import { SmoothScroll } from '@/components/layout/smooth-scroll'
-import { AdmissionsPageHeader } from '@/features/admissions/AdmissionsPageHeader'
+import { PageHeader } from '@/components/shared/page-header'
+import { AdmissionsLayout } from '@/features/admissions/admissions-layout'
 import { FeesSection } from '@/features/admissions/AdmissionsSections'
 
 export function TuitionPage() {
     return (
-        <main className="w-full min-h-screen">
+        <main className="min-h-screen w-full">
             <SmoothScroll>
-                <AdmissionsPageHeader
+                <PageHeader
                     iconName="banknote"
                     label="Admissions - Fees"
                     headingLine1="Transparent"
@@ -14,9 +15,9 @@ export function TuitionPage() {
                     description="We believe in complete transparency when it comes to the cost of your child's education. Below you'll find our full fee schedule for the 2025/2026 academic year."
                     watermark="Tuition"
                 />
-                <div className="max-w-325 mx-auto px-4 md:px-12 py-16">
+                <AdmissionsLayout>
                     <FeesSection />
-                </div>
+                </AdmissionsLayout>
             </SmoothScroll>
         </main>
     )

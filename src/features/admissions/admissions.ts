@@ -117,9 +117,9 @@ export const openDay = {
     ],
 }
 
-const PHONE_1 = process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_1 ?? '+233 24 497 4052'
-const PHONE_2 = process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_2 ?? '+233 20 123 4567'
-const ADM_EMAIL = process.env.NEXT_PUBLIC_ADMISSIONS_EMAIL ?? 'admissions@hdm.edu.gh'
+export const PHONE_1 = process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_1 ?? '+233 24 497 4052'
+export const PHONE_2 = process.env.NEXT_PUBLIC_ADMISSIONS_PHONE_2 ?? '+233 20 123 4567'
+export const ADM_EMAIL = process.env.NEXT_PUBLIC_ADMISSIONS_EMAIL ?? 'admissions@hdm.edu.gh'
 
 export const admissionsContact = [
     {
