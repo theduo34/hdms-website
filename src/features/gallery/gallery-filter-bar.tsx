@@ -57,47 +57,47 @@ export function GalleryFilterBar({
                         : 'bg-background border-b border-transparent py-4'
                 )}
             >
-                <div className="max-w-[var(--max-width,1400px)] mx-auto px-16 max-lg:px-4">
+                <div className="site-container">
                     {isSearchMode ? (
                         <div
                             className={cn(
                                 'flex items-center gap-3 border rounded-full px-4 py-2 transition-colors duration-200',
                                 stuck
-                                    ? 'border-secondary/30 bg-white/5'
+                                    ? 'border-primary-foreground/20 bg-primary-foreground/5'
                                     : 'border-border bg-muted/60'
                             )}
                         >
                             <Search
                                 className={cn(
-                                    'w-3.5 h-3.5 shrink-0',
-                                    stuck ? 'text-secondary/70' : 'text-muted-foreground'
+                                    'size-4 shrink-0',
+                                    stuck ? 'text-primary-foreground/75' : 'text-foreground/65'
                                 )}
                                 aria-hidden
                             />
                             <input
                                 ref={inputRef}
-                                type="text"
+                                type="search"
                                 value={searchTerm}
                                 onChange={e => onSearch(e.target.value)}
                                 placeholder="Search photos, videos, events…"
                                 className={cn(
-                                    'flex-1 bg-transparent border-none outline-none text-[0.8rem] min-w-0',
-                                    'placeholder:text-muted-foreground/50',
-                                    stuck ? 'text-primary-foreground' : 'text-foreground'
+                                    'min-h-9 min-w-0 flex-1 border-none bg-transparent text-[0.95rem] outline-none',
+                                    stuck ? 'text-primary-foreground placeholder:text-primary-foreground/55' : 'text-foreground placeholder:text-foreground/50'
                                 )}
                                 aria-label="Search gallery"
                             />
                             <button
+                                type="button"
                                 onClick={() => { onSearch(''); onSearchToggle() }}
                                 className={cn(
-                                    'shrink-0 rounded-full p-0.5 transition-colors duration-150',
+                                    'grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-150',
                                     stuck
-                                        ? 'text-secondary/70 hover:text-secondary'
-                                        : 'text-muted-foreground hover:text-foreground'
+                                        ? 'text-primary-foreground/75 hover:text-primary-foreground'
+                                        : 'text-foreground/65 hover:text-foreground'
                                 )}
                                 aria-label="Exit search"
                             >
-                                <X className="w-3.5 h-3.5" />
+                                <X className="size-4" aria-hidden="true" />
                             </button>
                         </div>
                     ) : (
@@ -106,16 +106,15 @@ export function GalleryFilterBar({
                                 {filters.map((f) => (
                                     <button
                                         key={f.id}
+                                        type="button"
                                         onClick={() => onChange(f.id)}
-                                        className="relative shrink-0 flex items-center gap-1.5 px-4 py-2 text-[0.68rem] tracking-[0.12em] uppercase font-medium rounded-full cursor-pointer font-[inherit] bg-transparent border-none whitespace-nowrap"
+                                        aria-pressed={active === f.id}
+                                        className="relative flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[12px] font-bold uppercase tracking-[0.12em]"
                                     >
                                         {active === f.id && (
                                             <motion.span
                                                 layoutId="gallery-sub-pill"
-                                                className={cn(
-                                                    'absolute inset-0 rounded-full',
-                                                    stuck ? 'bg-secondary' : 'bg-primary'
-                                                )}
+                                                className="absolute inset-0 rounded-full bg-secondary"
                                                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                                             />
                                         )}
@@ -123,10 +122,10 @@ export function GalleryFilterBar({
                                             className={cn(
                                                 'relative z-10 transition-colors duration-150',
                                                 active === f.id
-                                                    ? 'text-primary-foreground'
+                                                    ? 'text-secondary-foreground'
                                                     : stuck
-                                                        ? 'text-secondary/80 hover:text-secondary'
-                                                        : 'text-muted-foreground hover:text-foreground'
+                                                        ? 'text-primary-foreground/75 hover:text-primary-foreground'
+                                                        : 'text-foreground/65 hover:text-foreground'
                                             )}
                                         >
                                             {f.label}
@@ -134,12 +133,12 @@ export function GalleryFilterBar({
                                         {f.count !== undefined && (
                                             <span
                                                 className={cn(
-                                                    'relative z-10 text-[0.6rem] transition-colors duration-150',
+                                                    'relative z-10 text-[11px] tabular-nums transition-colors duration-150',
                                                     active === f.id
-                                                        ? 'text-primary-foreground/70'
+                                                        ? 'text-secondary-foreground/75'
                                                         : stuck
-                                                            ? 'text-secondary/50'
-                                                            : 'text-muted-foreground/60'
+                                                            ? 'text-primary-foreground/60'
+                                                            : 'text-foreground/55'
                                                 )}
                                             >
                                                 {f.count}
@@ -150,16 +149,17 @@ export function GalleryFilterBar({
                             </div>
 
                             <button
+                                type="button"
                                 onClick={onSearchToggle}
                                 className={cn(
-                                    'shrink-0 ml-2 p-2 rounded-full transition-colors duration-150',
+                                    'ml-2 grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-150',
                                     stuck
-                                        ? 'text-secondary/70 hover:text-secondary'
-                                        : 'text-muted-foreground hover:text-foreground'
+                                        ? 'text-primary-foreground/75 hover:text-primary-foreground'
+                                        : 'text-foreground/65 hover:text-foreground'
                                 )}
                                 aria-label="Search gallery"
                             >
-                                <Search className="w-3.5 h-3.5" />
+                                <Search className="size-4" aria-hidden="true" />
                             </button>
                         </div>
                     )}
