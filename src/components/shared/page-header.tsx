@@ -40,6 +40,8 @@ interface PageHeaderProps {
     watermark: string
     description?: string
     accentLine?: boolean
+    /** Put both heading lines on one line (line two stays gold) */
+    singleLine?: boolean
     children?: ReactNode
 }
 
@@ -51,6 +53,7 @@ export function PageHeader({
                                watermark,
                                description,
                                accentLine = false,
+                               singleLine = false,
                                children,
                            }: PageHeaderProps) {
     const Icon = ICONS[iconName]
@@ -87,8 +90,16 @@ export function PageHeader({
                         animate={{y: 0, opacity: 1}}
                         transition={{duration: 1, delay: 0.1, ease: EASE}}
                     >
-                        <span className="block">{headingLine1}</span>
-                        <span className="block text-secondary">{headingLine2}</span>
+                        {singleLine ? (
+                            <>
+                                {headingLine1} <span className="text-secondary">{headingLine2}</span>
+                            </>
+                        ) : (
+                            <>
+                                <span className="block">{headingLine1}</span>
+                                <span className="block text-secondary">{headingLine2}</span>
+                            </>
+                        )}
                     </motion.h1>
                 </div>
 

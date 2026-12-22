@@ -218,6 +218,16 @@
     @apply py-10 md:py-14;
   }
 
+  /* One vertical rhythm for the sections of an inner page: same top and bottom padding everywhere */
+  .page-section {
+    @apply py-10 md:py-14;
+  }
+
+  /* Gap between a section's title block (tag + title + intro) and its content */
+  .section-head {
+    @apply mb-10 md:mb-12;
+  }
+
   .section-left {
     @apply w-full ml-0 md:ml-[16%]
   }

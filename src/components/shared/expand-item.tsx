@@ -47,7 +47,7 @@ export function ExpandItem({
             aria-hidden="true"
             className={cn(
               "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-              open ? "rotate-45 bg-primary text-secondary" : "bg-accent text-primary",
+              open ? "rotate-45 bg-foreground/10 text-foreground" : "bg-muted text-foreground",
             )}
           >
             <Plus className="size-5" />

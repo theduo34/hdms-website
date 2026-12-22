@@ -98,7 +98,9 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | `site-container` | Full width up to 1440px, centred, side padding 16 / 32 / 64px (phone / tablet / laptop+). **Same as the navbar** — use it for any full-width wrapper so edges line up with the header and footer. |
 | `section-inner` | Max-width 82rem content block inside a padded `.section` |
 | `.section` | Section padding with the same side padding as `site-container` |
-| `.section-half` | Reduced vertical padding (used between About sections) |
+| `.page-section` | **Standard top/bottom padding for every section of an inner page** (40 / 56px). Use it so all sections are spaced the same |
+| `.section-head` | Standard gap under a section's title block (tag + title + intro), 40 / 48px |
+| `.section-half` | Older reduced padding (news pages); new inner-page sections use `.page-section` |
 | `.section-tag` | Row style used by `SectionTag` |
 | `.num-row` | Numbered row style used by `NumberedList` |
 
