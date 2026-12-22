@@ -39,6 +39,7 @@ interface PageHeaderProps {
     headingLine2: string
     watermark: string
     description?: string
+    /** Gold line at the bottom left of the banner. On by default so every page banner matches. */
     accentLine?: boolean
     /** Put both heading lines on one line (line two stays gold) */
     singleLine?: boolean
@@ -52,7 +53,7 @@ export function PageHeader({
                                headingLine2,
                                watermark,
                                description,
-                               accentLine = false,
+                               accentLine = true,
                                singleLine = false,
                                children,
                            }: PageHeaderProps) {
@@ -61,7 +62,7 @@ export function PageHeader({
     return (
         <header className="relative overflow-hidden bg-muted">
             <span
-                className="absolute right-0 -bottom-4 font-heading font-bold leading-none tracking-tight text-foreground/[0.04] pointer-events-none select-none whitespace-nowrap"
+                className="absolute right-0 -bottom-4 font-display font-bold italic leading-none text-foreground/[0.04] pointer-events-none select-none whitespace-nowrap"
                 style={{fontSize: 'clamp(5rem, 13vw, 10rem)'}}
                 aria-hidden
             >
@@ -84,7 +85,7 @@ export function PageHeader({
 
                 <div className="overflow-hidden">
                     <motion.h1
-                        className="max-w-170 font-heading font-medium leading-[1.02] tracking-[-0.02em] text-foreground"
+                        className="max-w-170 font-display font-bold leading-[0.98] tracking-[-0.01em] text-foreground"
                         style={{fontSize: 'clamp(2.5rem, 5.5vw, 5rem)'}}
                         initial={{y: 90, opacity: 0}}
                         animate={{y: 0, opacity: 1}}
@@ -92,11 +93,11 @@ export function PageHeader({
                     >
                         {singleLine ? (
                             <>
-                                {headingLine1} <span className="text-secondary">{headingLine2}</span>
+                                <span className="italic">{headingLine1}</span> <span className="text-secondary">{headingLine2}</span>
                             </>
                         ) : (
                             <>
-                                <span className="block">{headingLine1}</span>
+                                <span className="block italic">{headingLine1}</span>
                                 <span className="block text-secondary">{headingLine2}</span>
                             </>
                         )}

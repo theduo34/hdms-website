@@ -121,6 +121,8 @@
 @theme inline {
 
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Serif for page banners and section titles (font-display utility), as on the live site banner */
+  --font-display: Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -242,11 +244,11 @@
 
   /* Deprecated: use the section-title utility. Kept identical to it so pages not yet updated stay consistent. */
   .about-heading {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--color-foreground);
     text-wrap: balance;
   }
@@ -339,14 +341,14 @@
 }
 
 /* ── Plain section title (home page) ────────────────────────────────────────
-   Default sans font, bold, near-black. Says what the section is about.
+   Serif (Georgia) bold, near-black. Says what the section is about.
    On dark sections add `text-primary-foreground`. */
 @utility section-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--color-foreground);
   text-wrap: balance;
 }
