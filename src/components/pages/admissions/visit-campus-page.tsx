@@ -13,7 +13,7 @@ export function VisitCampusPage() {
                     label="Admissions - Visit"
                     headingLine1="Visit Our"
                     headingLine2="Campus."
-                    description="Experience Heaven's Dew Montessori first-hand. Come and see our classrooms, meet our teachers, and discover why families across the Eastern Region trust us with their children's education."
+                    description="Experience HDM Heaven's Dew Montessori first-hand. Come and see our classrooms, meet our teachers, and discover why families across the Eastern Region trust us with their children's education."
                     watermark="Visit"
                 />
                 <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] max-w-325 mx-auto px-4 md:px-12 gap-1 items-start">

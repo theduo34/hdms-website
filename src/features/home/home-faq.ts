@@ -5,12 +5,12 @@ import { faqSchema } from "@/lib/faqSchema"
  * so the visible answers always match what search engines are told.
  */
 const HOME_QUESTIONS = [
-  "What age does Heaven's Dew Montessori accept?",
-  "What programmes does Heaven's Dew Montessori offer?",
-  "What are the school hours at Heaven's Dew Montessori?",
-  "How do I enrol my child at Heaven's Dew Montessori?",
+  "What age does HDM Heaven's Dew Montessori accept?",
+  "What programmes does HDM Heaven's Dew Montessori offer?",
+  "What are the school hours at HDM Heaven's Dew Montessori?",
+  "How do I enrol my child at HDM Heaven's Dew Montessori?",
   "What is the difference between a Montessori school and a regular school?",
-  "Does Heaven's Dew Montessori have an after-school programme?",
+  "Does HDM Heaven's Dew Montessori have an after-school programme?",
 ]
 
 export const homeFaqs = HOME_QUESTIONS.flatMap((q) => {

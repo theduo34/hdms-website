@@ -38,13 +38,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.hdm.edu.gh"),
   title: {
     default: "Heaven's Dew Montessori School | Faith, Diligence & Excellence",
-    template: "%s | Heaven's Dew Montessori",
+    template: "%s | HDM Heaven's Dew Montessori",
   },
   description:
     "Heaven's Dew Montessori School (HDM) — Koforidua's best Montessori school offering Preschool, Primary, and Junior High School (JHS) education. Built on Faith, Diligence, and Excellence. Enrol your child today at hdm.edu.gh.",
   keywords: [
     // Identity
-    "Heaven's Dew Montessori",
+    "HDM Heaven's Dew Montessori",
     "Heaven's Dew Montessori School",
     "HDM",
     "HDM School Ghana",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   creator: "Heaven's Dew Montessori School",
   publisher: "Heaven's Dew Montessori School",
   category: "Education",
-  applicationName: "Heaven's Dew Montessori",
+  applicationName: "HDM Heaven's Dew Montessori",
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   openGraph: {
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Heaven's Dew Montessori School | Koforidua's Best Montessori",
     description:
-      "Your child deserves more than a classroom — they deserve a calling. Enrol at Heaven's Dew Montessori, Koforidua, Ghana. Preschool to JHS. Faith, Diligence & Excellence.",
+      "Your child deserves more than a classroom — they deserve a calling. Enrol at HDM Heaven's Dew Montessori, Koforidua, Ghana. Preschool to JHS. Faith, Diligence & Excellence.",
     images: ["/opengraph-image"],
   },
   icons: {
@@ -129,7 +129,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Heaven's Dew Montessori",
+    title: "HDM Heaven's Dew Montessori",
     statusBarStyle: "default",
   },
   alternates: {

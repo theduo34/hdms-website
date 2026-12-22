@@ -111,7 +111,7 @@ export const openDay = {
     year:  '2025',
     details: [
         { icon: 'clock',      label: 'Time',              text: '9:00 AM – 12:00 PM'                                                         },
-        { icon: 'mappin',     label: 'Location',          text: "Heaven's Dew Montessori, Koforidua, Eastern Region"                          },
+        { icon: 'mappin',     label: 'Location',          text: "HDM Heaven's Dew Montessori, Koforidua, Eastern Region"                          },
         { icon: 'users',      label: 'Who Should Attend', text: 'Prospective parents and guardians - children are welcome to join.'           },
         { icon: 'clipboard',  label: 'What to Expect',    text: 'Campus tour, classroom observations, Q&A with teachers and the headmistress.' },
     ],
@@ -139,7 +139,7 @@ export const admissionsContact = [
         icon: 'mappin',
         label: 'Address',
         lines: [
-            { text: "Heaven's Dew Montessori" },
+            { text: "HDM Heaven's Dew Montessori" },
             { text: 'Koforidua, Eastern Region, Ghana' },
         ],
     },

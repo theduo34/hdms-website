@@ -14,7 +14,7 @@ export async function seedStaff(db: SupabaseClient) {
       role:       'Principal',
       department: 'Leadership',
       initials:   'CO',
-      bio:        "Mrs. Owusu leads Heaven's Dew Montessori with a deep commitment to child-centred education and community. Her vision and warmth define the spirit of the school.",
+      bio:        "Mrs. Owusu leads HDM Heaven's Dew Montessori with a deep commitment to child-centred education and community. Her vision and warmth define the spirit of the school.",
       asset_id:   ASSET.STAFF_CHARLOTTE,
       sort_order: 1,
       is_active:  true,

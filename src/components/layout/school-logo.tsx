@@ -25,7 +25,7 @@ export function SchoolLogo({ size = "md", showName = false, className, priority 
         <Link
             href="/"
             onClick={onNavigate}
-            aria-label="Heaven's Dew Montessori, home"
+            aria-label="HDM Heaven's Dew Montessori, home"
             className={cn("flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary", className)}
         >
             <span className={cn("relative block shrink-0 overflow-hidden rounded-full", sizeMap[size])}>

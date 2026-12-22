@@ -73,7 +73,7 @@ export const programmes: Programme[] = [
     sectionLabel: "PRESCHOOL PROGRAMME",
     heading: "Where Learning\nBegins With Wonder",
     description:
-      "Our Preschool programme is the foundation of everything we do at Heaven's Dew Montessori. Designed for children aged 18 months to 5 years, it is a carefully prepared environment where the youngest learners are free to explore, discover, and grow at their own natural pace. Every activity, every material, and every interaction is intentionally designed to nurture curiosity, build confidence, and lay the groundwork for a lifetime of learning.",
+      "Our Preschool programme is the foundation of everything we do at HDM Heaven's Dew Montessori. Designed for children aged 18 months to 5 years, it is a carefully prepared environment where the youngest learners are free to explore, discover, and grow at their own natural pace. Every activity, every material, and every interaction is intentionally designed to nurture curiosity, build confidence, and lay the groundwork for a lifetime of learning.",
     image: "/images/programmes/preschool.jpg",
     stats: {
       ageRange: "18 mo – 5 yrs",
@@ -136,7 +136,7 @@ export const programmes: Programme[] = [
     sectionLabel: "UPPER PRIMARY PROGRAMME",
     heading: "Preparing Leaders\nFor Tomorrow",
     description:
-      "The Upper Primary programme at Heaven's Dew Montessori is designed for students aged 9 to 12 years. At this stage, learners take on greater academic challenges, develop leadership skills, and prepare for the transition to secondary education. Our curriculum emphasizes critical thinking, collaboration, and character development alongside rigorous academic standards.",
+      "The Upper Primary programme at HDM Heaven's Dew Montessori is designed for students aged 9 to 12 years. At this stage, learners take on greater academic challenges, develop leadership skills, and prepare for the transition to secondary education. Our curriculum emphasizes critical thinking, collaboration, and character development alongside rigorous academic standards.",
     image: "/images/programmes/upper-primary.jpg",
     stats: {
       ageRange: "9 – 12 yrs",
@@ -192,7 +192,7 @@ export const programmes: Programme[] = [
     sectionLabel: "SUMMER PROGRAMME",
     heading: "A Summer of\nDiscovery & Fun",
     description:
-      "The Heaven's Dew Montessori Summer Programme offers an exciting blend of academic enrichment and recreational activities during the school holidays. Open to both enrolled students and children from the wider community, our summer programme keeps young minds engaged, active, and inspired throughout the break.",
+      "The HDM Heaven's Dew Montessori Summer Programme offers an exciting blend of academic enrichment and recreational activities during the school holidays. Open to both enrolled students and children from the wider community, our summer programme keeps young minds engaged, active, and inspired throughout the break.",
     image: "/images/programmes/summer.jpg",
     stats: {
       ageRange: "3 – 12 yrs",

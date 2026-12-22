@@ -84,7 +84,7 @@ export default function OGImage() {
             maxWidth: 720,
           }}
         >
-          {"Heaven's Dew Montessori"}
+          {"HDM Heaven's Dew Montessori"}
         </h1>
 
         {/* Tagline */}

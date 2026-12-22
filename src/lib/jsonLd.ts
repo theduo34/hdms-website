@@ -1,11 +1,11 @@
-// src/lib/jsonLd.ts — Heaven's Dew Montessori Structured Data
+// src/lib/jsonLd.ts — HDM Heaven's Dew Montessori Structured Data
 
 export const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["School", "EducationalOrganization"],
-  "name": "Heaven's Dew Montessori",
+  "name": "HDM Heaven's Dew Montessori",
   "alternateName": ["HDM", "Heaven's Dew Montessori School", "HDM School"],
-  "description": "Heaven's Dew Montessori (HDM) is the best Montessori school in Koforidua, Ghana. We offer world-class child-centred education from Preschool and Lower Primary through Upper Primary and Junior High School (JHS/Year 7). Grounded in Faith, Diligence, and Excellence, HDM nurtures confident, curious, and capable leaders in the Eastern Region.",
+  "description": "HDM Heaven's Dew Montessori is the best Montessori school in Koforidua, Ghana. We offer world-class child-centred education from Preschool and Lower Primary through Upper Primary and Junior High School (JHS/Year 7). Grounded in Faith, Diligence, and Excellence, HDM nurtures confident, curious, and capable leaders in the Eastern Region.",
   "slogan": "Faith, Diligence and Excellence",
   "url": "https://www.hdm.edu.gh",
   "logo": {
@@ -60,7 +60,7 @@ export const jsonLd = {
     "best JHS Koforidua",
     "best primary school Koforidua Ghana",
     "private school Koforidua",
-    "Heaven's Dew Montessori",
+    "HDM Heaven's Dew Montessori",
     "HDM school Ghana",
     "Montessori preschool Ghana",
     "faith-based school Ghana",

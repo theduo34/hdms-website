@@ -16,7 +16,7 @@ export function ParentVoicesIntro({ centered = false, headingId }: { centered?: 
         <span>HDM PARENTS</span>
       </h2>
       <p className="max-w-sm text-sm text-primary-foreground/60">
-        Every family that chooses Heaven&apos;s Dew Montessori brings a unique story.
+        Every family that chooses HDM Heaven&apos;s Dew Montessori brings a unique story.
         Here are a few of the voices that make our community extraordinary.
       </p>
     </div>

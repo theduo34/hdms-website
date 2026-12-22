@@ -4,7 +4,7 @@ import { LoginForm } from '@/features/auth/login/login-form'
 
 export const metadata: Metadata = {
   title: 'Sign In | Admin',
-  description: 'Sign in to access the Heaven\'s Dew Montessori admin dashboard.',
+  description: 'Sign in to access the HDM Heaven\'s Dew Montessori admin dashboard.',
 }
 
 export default async function LoginPage({

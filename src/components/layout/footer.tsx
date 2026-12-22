@@ -19,7 +19,7 @@ export function Footer() {
                         {/* Logo + socials take the full first row until desktop; on desktop the four columns spread with equal gaps */}
                         <div className="col-span-2 flex flex-col items-start gap-6 lg:col-span-1">
                             <SchoolLogo showName size="lg" />
-                            <ul className="mt-2 flex flex-wrap items-center gap-3" aria-label="Heaven's Dew Montessori on social media">
+                            <ul className="mt-2 flex flex-wrap items-center gap-3" aria-label="HDM Heaven's Dew Montessori on social media">
                                 {socials.map(({ icon: Icon, href, label }) => (
                                     <li key={label}>
                                         <a
@@ -77,7 +77,7 @@ export function Footer() {
                             backgrounds and beliefs.
                         </p>
                         <p className="shrink-0 whitespace-nowrap text-center text-[10px] text-primary-foreground/60 md:text-[11px] lg:text-right">
-                            {`© ${new Date().getFullYear()} Heaven's Dew Montessori. All rights reserved.`}
+                            {`© ${new Date().getFullYear()} HDM Heaven's Dew Montessori. All rights reserved.`}
                         </p>
                     </div>
                 </div>

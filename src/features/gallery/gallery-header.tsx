@@ -65,7 +65,7 @@ export function GalleryHeader({ activeMain, onMainChange, counts }: Props) {
                     transition={{ duration: 0.7, delay: 0.38, ease: EASE }}
                 >
                     <p className="text-[0.88rem] font-light leading-[1.85]">
-                        A window into everyday life at Heaven&apos;s Dew Montessori: classrooms,
+                        A window into everyday life at HDM Heaven&apos;s Dew Montessori: classrooms,
                         celebrations, campus moments, and the faces of our thriving community.
                     </p>
                 </motion.div>

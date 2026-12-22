@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: data?.headline ?? "News Article",
-    description: data?.excerpt ?? "Read the latest news from Heaven's Dew Montessori.",
+    description: data?.excerpt ?? "Read the latest news from HDM Heaven's Dew Montessori.",
     openGraph: {
       title: data?.headline,
       description: data?.excerpt,

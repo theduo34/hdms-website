@@ -25,7 +25,7 @@ function eventJsonLd(events: CalendarEvent[], today: string) {
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: {
         "@type": "Place",
-        name: e.location ? `${e.location}, Heaven's Dew Montessori` : "Heaven's Dew Montessori",
+        name: e.location ? `${e.location}, HDM Heaven's Dew Montessori` : "HDM Heaven's Dew Montessori",
         address: {
           "@type": "PostalAddress",
           streetAddress: "Atekyem, New Juaben South",
@@ -34,7 +34,7 @@ function eventJsonLd(events: CalendarEvent[], today: string) {
           addressCountry: "GH",
         },
       },
-      organizer: { "@type": "Organization", name: "Heaven's Dew Montessori", url: "https://www.hdm.edu.gh" },
+      organizer: { "@type": "Organization", name: "HDM Heaven's Dew Montessori", url: "https://www.hdm.edu.gh" },
       url: `https://www.hdm.edu.gh/calender?event=${e.id}`,
     }))
 }

@@ -280,7 +280,7 @@ export const calendarEvents: CalendarEvent[] = [
         location: 'Assembly Hall',
         category: 'cultural',
         categoryLabel: 'Cultural',
-        description: "Annual Founders' Day celebration marking the anniversary of Heaven's Dew Montessori. A special assembly and programme for students, staff, and invited guests.",
+        description: "Annual Founders' Day celebration marking the anniversary of HDM Heaven's Dew Montessori. A special assembly and programme for students, staff, and invited guests.",
         isAllDay: false,
         isHighlight: true,
     },

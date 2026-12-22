@@ -2,7 +2,7 @@ export const houseSystemIntro = {
     headline: 'Four Houses.',
     headlineAccent: 'One Family.',
     description:
-        "At Heaven's Dew Montessori, every child belongs - not just to a class or a year group, but to a house. Our house system is the heartbeat of school life, building friendships across year groups, fostering healthy competition, and giving every child a community within the community.",
+        "At HDM Heaven's Dew Montessori, every child belongs - not just to a class or a year group, but to a house. Our house system is the heartbeat of school life, building friendships across year groups, fostering healthy competition, and giving every child a community within the community.",
 }
 
 export const houseActivities = [

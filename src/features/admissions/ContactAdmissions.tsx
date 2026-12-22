@@ -98,12 +98,12 @@ export function ContactAdmissions() {
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        title="Heaven's Dew Montessori - Koforidua, Ghana"
+                        title="HDM Heaven's Dew Montessori - Koforidua, Ghana"
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-primary/85 backdrop-blur-sm px-4 py-2.5">
                         <p className="text-primary-foreground text-[0.72rem] tracking-wide flex items-center gap-2">
                             <MapPin className="w-3 h-3 shrink-0 text-secondary" />
-                            Heaven&apos;s Dew Montessori · Koforidua, Eastern Region
+                            HDM Heaven&apos;s Dew Montessori · Koforidua, Eastern Region
                         </p>
                     </div>
                 </div>

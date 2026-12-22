@@ -221,7 +221,7 @@ export default function GalleryClient() {
                                 </h2>
                                 <p className="text-[0.88rem] font-light leading-[1.8] max-w-[380px] text-secondary-foreground/70">
                                     Follow us on Instagram for stories, reels and behind-the-scenes
-                                    moments from inside Heaven&apos;s Dew Montessori.
+                                    moments from inside HDM Heaven&apos;s Dew Montessori.
                                 </p>
                             </div>
                             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">

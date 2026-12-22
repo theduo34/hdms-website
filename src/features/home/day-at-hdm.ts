@@ -11,7 +11,7 @@ const cloudinary = (id: string) => `https://res.cloudinary.com/dmd0h8mzp/image/u
 
 /** Photos shown beside selected moments of the day, keyed by schedule label. */
 const momentImages: Record<string, DayMoment["image"]> = {
-  "Gates Open & Arrival": { src: cloudinary("school_building_ftvs0v"), alt: "The Heaven's Dew Montessori campus in the morning" },
+  "Gates Open & Arrival": { src: cloudinary("school_building_ftvs0v"), alt: "The HDM Heaven's Dew Montessori campus in the morning" },
   "Morning Work Cycle": { src: cloudinary("home5_iaxp6n"), alt: "Children working with Montessori materials in a classroom" },
   "Break & Morning Snack": { src: cloudinary("home6_nogd8s"), alt: "Pupils playing together during a school activity" },
   "Specialist & Enrichment": { src: cloudinary("home1_dw0ei5"), alt: "A pupil concentrating on a hands-on activity" },

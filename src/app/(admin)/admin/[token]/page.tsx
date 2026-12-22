@@ -10,7 +10,7 @@ import { DashboardRecentActivity } from '@/features/admin/dashboard/dashboard-re
 
 export const metadata: Metadata = {
   title: 'Dashboard | Admin',
-  description: "Heaven's Dew Montessori admin dashboard overview.",
+  description: "HDM Heaven's Dew Montessori admin dashboard overview.",
 }
 
 export default async function AdminDashboardPage({

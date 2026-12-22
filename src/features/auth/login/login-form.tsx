@@ -94,7 +94,7 @@ export function LoginForm({ token }: { token: string }) {
             Nurturing minds,<br />shaping futures.
           </blockquote>
           <p className="text-primary-foreground/50 text-sm leading-relaxed max-w-xs">
-            Heaven&apos;s Dew Montessori — Koforidua, Ghana.
+            HDM Heaven&apos;s Dew Montessori — Koforidua, Ghana.
             A community grounded in Faith, Diligence and Excellence.
           </p>
         </div>
@@ -115,7 +115,7 @@ export function LoginForm({ token }: { token: string }) {
           <div className="flex items-center gap-3">
             <SchoolLogo size="md" />
             <div className="hidden sm:block">
-              <p className="font-bold text-sm leading-none text-foreground">Heaven&apos;s Dew Montessori</p>
+              <p className="font-bold text-sm leading-none text-foreground">HDM Heaven&apos;s Dew Montessori</p>
               <p className="mt-1 text-xs text-muted-foreground">Koforidua, Ghana</p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export function LoginForm({ token }: { token: string }) {
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary/55">HDM Administration</p>
               <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Welcome back</h1>
-              <p className="mt-2 text-sm text-muted-foreground">Sign in to manage the Heaven&apos;s Dew Montessori website.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Sign in to manage the HDM Heaven&apos;s Dew Montessori website.</p>
             </div>
 
           {serverError && (
@@ -217,7 +217,7 @@ export function LoginForm({ token }: { token: string }) {
         </div>
 
         <div className="flex shrink-0 items-center justify-between gap-4 px-1 text-xs text-muted-foreground/55 md:px-4 xl:px-10">
-          <p>© {new Date().getFullYear()} Heaven&apos;s Dew Montessori</p>
+          <p>© {new Date().getFullYear()} HDM Heaven&apos;s Dew Montessori</p>
           <Link href="/contact" className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Contact Us</Link>
         </div>
       </div>

@@ -2,15 +2,15 @@ import {Metadata} from "next";
 
 export const metadata: Metadata = {
     title: "Contact Us",
-    description: "Get in touch with Heaven's Dew Montessori in Koforidua, Ghana. We'd love to answer your questions about admissions, programmes, or anything else.",
+    description: "Get in touch with HDM Heaven's Dew Montessori in Koforidua, Ghana. We'd love to answer your questions about admissions, programmes, or anything else.",
     openGraph: {
         title: "Contact Us",
-        description: "Have a question? Reach out to our admissions team or visit us at our campus in Koforidua. We're here to help your child find their place at Heaven's Dew Montessori.",
+        description: "Have a question? Reach out to our admissions team or visit us at our campus in Koforidua. We're here to help your child find their place at HDM Heaven's Dew Montessori.",
         url: "https://www.hdm.edu.gh/contact",
     },
     twitter: {
         title: "Contact Us",
-        description: "Have a question? Reach out to our admissions team or visit us at our campus in Koforidua. We're here to help your child find their place at Heaven's Dew Montessori.",
+        description: "Have a question? Reach out to our admissions team or visit us at our campus in Koforidua. We're here to help your child find their place at HDM Heaven's Dew Montessori.",
     },
 }
 
