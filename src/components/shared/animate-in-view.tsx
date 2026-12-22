@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, HTMLMotionProps } from "motion/react"
+import { motion, HTMLMotionProps, useReducedMotion } from "motion/react"
 import { ReactNode } from "react"
 
 export interface AnimateInViewProps extends HTMLMotionProps<"div"> {
@@ -25,12 +25,14 @@ export function AnimateInView({
     once = false,
     ...props
 }: AnimateInViewProps) {
+    const prefersReducedMotion = useReducedMotion()
+
     return (
         <motion.div
-            initial={{ opacity: 0, y: yOffset, x: xOffset }}
-            whileInView={{ opacity: 1, y: 0, x: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: yOffset, x: xOffset }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0, x: 0 }}
             viewport={{ once, margin: "-10% 0px -10% 0px" }} // Triggers slightly before 100% visible
-            transition={{ duration, delay, ease: EASE }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration, delay, ease: EASE }}
             className={className}
             {...props}
         >
