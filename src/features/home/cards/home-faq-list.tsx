@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { HomeFaqItem } from "@/features/home/cards/home-faq-item"
+import { ExpandItem } from "@/components/shared/expand-item"
 import { homeFaqs } from "@/features/home/home-faq"
 
 /**
@@ -14,7 +14,7 @@ export function HomeFaqList() {
   return (
     <div className="border-t border-border">
       {homeFaqs.map((faq, i) => (
-        <HomeFaqItem
+        <ExpandItem
           key={faq.question}
           id={`home-faq-${i}`}
           question={faq.question}

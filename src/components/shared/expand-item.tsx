@@ -6,19 +6,24 @@ import { cn } from "@/lib/utils"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-/** One question: a "+" that turns into "×" and an answer that slides open and closed smoothly. */
-export function HomeFaqItem({
+/**
+ * One open/close row: a "+" that turns into "×" and a body that slides open and closed smoothly.
+ * Used by the home FAQ and the About page principles. `number` shows a 01, 02… index before the title.
+ */
+export function ExpandItem({
   id,
   question,
   answer,
   open,
   onToggle,
+  number,
 }: {
   id: string
   question: string
   answer: string
   open: boolean
   onToggle: () => void
+  number?: number
 }) {
   return (
     <div className="border-b border-border">
@@ -30,15 +35,22 @@ export function HomeFaqItem({
           onClick={onToggle}
           className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left font-heading text-lg font-semibold text-foreground md:text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {question}
+          <span className="flex items-baseline gap-4">
+            {number !== undefined && (
+              <span aria-hidden="true" className="w-6 shrink-0 text-sm font-semibold tabular-nums text-foreground/40">
+                {String(number).padStart(2, "0")}
+              </span>
+            )}
+            {question}
+          </span>
           <span
             aria-hidden="true"
             className={cn(
-              "grid size-8 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               open ? "rotate-45 bg-primary text-secondary" : "bg-accent text-primary",
             )}
           >
-            <Plus className="size-4" />
+            <Plus className="size-5" />
           </span>
         </button>
       </h3>
@@ -52,7 +64,7 @@ export function HomeFaqItem({
         className="overflow-hidden"
         inert={!open}
       >
-        <p className="pb-[22px] pl-2 pr-14 text-base leading-relaxed text-foreground/70 md:text-lg">{answer}</p>
+        <p className={cn("pb-[22px] pr-16 text-base leading-relaxed text-foreground/70 md:text-lg", number !== undefined ? "pl-12" : "pl-2")}>{answer}</p>
       </motion.div>
     </div>
   )
