@@ -117,6 +117,8 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | `AnimateInView` | Scroll reveal (`yOffset`, `xOffset`, `duration`, `delay`, `once`). Respects reduced motion. |
 | `CTAButton` | Pill buttons. |
 | `CarouselArrows` + `CarouselButton` | The original "<" ">" carousel buttons — always use these for carousels. |
+| `FormDialog` | Button that opens a form: centred dialog on laptops, bottom sheet on phones. Use for every public form. |
+| `FormInput` / `FormSelect` / `FormTextarea` (`FormField.tsx`) | Labelled fields; `look="rounded"` for the grey pill style (gold border on focus). Pair with `useSimpleForm` + `sendContactMessage` (`src/hooks/use-simple-form.ts`), `FormSuccess`, `FormError`. |
 | `HDMLetters` | Background watermark at `opacity-[0.04]` in dark sections. |
 
 ### Animation
@@ -153,8 +155,9 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Page | Status |
 |------|--------|
 | Home (`/`) | Done |
-| About → Our Story (`/about-us`) | Done |
-| Everything else | To do — apply the checklist below, one page at a time, keeping copy word for word |
+| About → Our Story, Gallery, News & Announcements, Contact Us | Done |
+| Admissions → Apply, Tuition & Fees, Visit Campus | Done |
+| Everything else (Academics, Campus Life, Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
 
 ### Consistency checklist for each page
 
