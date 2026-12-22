@@ -50,7 +50,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
           href={PORTAL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-primary transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
         >
           Visit portal <ArrowRight aria-hidden="true" className="size-4" />
           <span className="sr-only">(opens in a new tab)</span>

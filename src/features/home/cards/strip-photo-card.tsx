@@ -36,16 +36,16 @@ export function StripPhotoCard({
 
       {/* Desktop: reveal on hover or keyboard focus */}
       <div className="absolute inset-3 hidden translate-y-[110%] flex-col items-center justify-center gap-5 rounded-md bg-secondary transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:translate-y-0 group-hover:translate-y-0 md:flex">
-        <p className="text-center text-xl font-bold text-primary">
+        <p className="text-center text-xl font-bold text-foreground">
           {title}
         </p>
         {location && (
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-primary/70">{location}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-foreground/70">{location}</p>
         )}
         <Link
           href="/campus-life/facilities"
           aria-label={`Learn more about ${title}`}
-          className="flex h-11 items-center justify-center rounded-full border border-primary px-6 text-xs font-bold uppercase tracking-widest text-primary transition-colors duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex h-11 items-center justify-center rounded-full border border-primary px-6 text-xs font-bold uppercase tracking-widest text-foreground transition-colors duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           {...linkProps}
         >
           Learn more
@@ -54,13 +54,13 @@ export function StripPhotoCard({
 
       {/* Mobile: always-visible bottom bar */}
       <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between bg-secondary px-3 py-2.5 md:hidden">
-        <p className="mr-2 flex-1 truncate text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+        <p className="mr-2 flex-1 truncate text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">
           {location ?? title}
         </p>
         <Link
           href="/campus-life/facilities"
           aria-label={`Learn more about ${title}`}
-          className="shrink-0 whitespace-nowrap rounded-full border border-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-primary transition-colors duration-200 hover:bg-primary hover:text-primary-foreground"
+          className="shrink-0 whitespace-nowrap rounded-full border border-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors duration-200 hover:bg-primary hover:text-primary-foreground"
           {...linkProps}
         >
           Learn more

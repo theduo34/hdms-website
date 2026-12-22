@@ -28,6 +28,8 @@
   --hdm-navy: oklch(0.26 0.12 262);
   --hdm-navy-light: oklch(0.36 0.10 262);
   --hdm-navy-dark: oklch(0.18 0.08 262);
+  /* Text: near-black with only a hint of the brand hue, so body copy and titles read as black, not blue */
+  --hdm-ink: oklch(0.17 0.006 262);
 
   /* Base neutrals */
   --hdm-white: oklch(1 0 0);
@@ -35,13 +37,13 @@
   --hdm-black: oklch(0.12 0 0);
 
   --background: oklch(0.98 0.005 255);
-  --foreground: var(--hdm-navy-dark);
+  --foreground: var(--hdm-ink);
 
   --primary: var(--hdm-blue-dark);
   --primary-foreground: var(--hdm-white);
 
   --secondary: var(--hdm-yellow);
-  --secondary-foreground: var(--hdm-navy-dark);
+  --secondary-foreground: var(--hdm-ink);
 
   --accent: var(--hdm-cyan);
   --accent-foreground: var(--hdm-navy-dark);
@@ -84,7 +86,7 @@
   --primary-foreground: var(--hdm-white);
 
   --secondary: var(--hdm-yellow-dark);
-  --secondary-foreground: var(--hdm-navy-dark);
+  --secondary-foreground: var(--hdm-ink);
 
   --accent: var(--hdm-cyan);
   --accent-foreground: var(--hdm-navy-dark);
@@ -228,13 +230,15 @@
     @apply px-4 md:px-8 lg:px-16 pt-36 pb-8 md:pb-16
   }
 
+  /* Deprecated: use the section-title utility. Kept identical to it so pages not yet updated stay consistent. */
   .about-heading {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
-    font-weight: 900;
-    font-style: italic;
-    line-height: 0.95;
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.05;
     letter-spacing: -0.02em;
+    color: var(--color-foreground);
+    text-wrap: balance;
   }
 
   .section-tag {

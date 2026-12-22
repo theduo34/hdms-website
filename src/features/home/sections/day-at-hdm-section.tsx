@@ -17,10 +17,10 @@ export function DayAtHdmSection() {
               {dayAtHdmIntro.heading}
             </h2>
             <p className="max-w-md text-base leading-relaxed text-foreground/70">{dayAtHdmIntro.body}</p>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary/70">{dayAtHdmIntro.stages}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/70">{dayAtHdmIntro.stages}</p>
             <Link
               href={dayAtHdmIntro.cta.href}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary underline underline-offset-4 hover:text-primary/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-foreground underline underline-offset-4 hover:text-foreground/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {dayAtHdmIntro.cta.label}
               <ArrowUpRight aria-hidden="true" className="size-4" />

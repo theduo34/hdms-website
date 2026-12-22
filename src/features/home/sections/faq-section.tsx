@@ -13,7 +13,7 @@ export function FaqSection() {
           </h2>
           <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-foreground/70 md:text-xl">
             Can&apos;t find it here?{" "}
-            <Link href="/contact" className="font-bold text-primary underline-offset-4 hover:underline">
+            <Link href="/contact" className="font-bold text-foreground underline underline-offset-4 hover:underline">
               Contact us
             </Link>
             .

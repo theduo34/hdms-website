@@ -76,7 +76,7 @@ export function EventsSection({ events }: { events: CalendarEvent[] }) {
         <div className="mt-10 flex justify-center">
           <CTAButton
             href="/calender"
-            className="w-fit border border-primary bg-transparent py-6 text-primary hover:bg-primary hover:text-primary-foreground"
+            className="w-fit border border-primary bg-transparent py-6 text-foreground hover:bg-primary hover:text-primary-foreground"
           >
             View Full Calendar
           </CTAButton>
