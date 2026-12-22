@@ -18,8 +18,8 @@ import {
 
 /** How many months ahead visitors can page through. Matches the window the server loads. */
 const MONTHS_AHEAD = 3
-/** How many months back visitors can browse past activities. Matches the window the server loads. */
-const MONTHS_BACK = 12
+/** The landing page starts at the current month; past activities live on the full calendar (/calender). */
+const MONTHS_BACK = 0
 
 /**
  * Mini month calendar with event dots, beside the chosen day's events.

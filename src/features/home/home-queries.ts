@@ -29,9 +29,7 @@ export interface HomeData {
   photos: StripPhoto[]
 }
 
-/** Days of events the home calendar loads, starting today. */
-/** Calendar window: a full school year back (so past activities can be browsed) and four months ahead. */
-const EVENT_PAST_DAYS = 365
+/** Calendar window: from the 1st of this month to four months ahead. Past months are on the full calendar. */
 const EVENT_WINDOW_DAYS = 120
 
 function isoDate(d: Date) {
@@ -52,8 +50,7 @@ async function getCalendarEvents(): Promise<CalendarEvent[]> {
   const today = new Date()
   const until = new Date(today)
   until.setDate(until.getDate() + EVENT_WINDOW_DAYS)
-  const from = new Date(today)
-  from.setDate(from.getDate() - EVENT_PAST_DAYS)
+  const from = new Date(today.getFullYear(), today.getMonth(), 1)
 
   // An event that started before today but is still running (end_date >= today) counts as upcoming.
   const { data, error } = await createPublicClient()
