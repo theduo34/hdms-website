@@ -1,92 +1,82 @@
 "use client";
 
-import {Button} from "@/components/ui/button";
-import {AlignJustifyIcon, X} from "lucide-react"
-import {useState} from "react";
-import {NavOverlay} from "@/features/navbar/nav-overlay";
-import {SchoolLogo} from "@/components/layout/school-logo";
-import {CTAButton} from "@/components/shared/cta-button";
-import {usePathname} from "next/navigation";
-import {useIsMobile} from "@/hooks/use-mobile";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { SchoolLogo } from "@/components/layout/school-logo";
+import { NavOverlay } from "@/features/navbar/nav-overlay";
+import { MainNavMenu } from "@/features/navbar/main-nav-menu";
+import { MenuToggleIcon } from "@/features/navbar/menu-toggle-icon";
+import { useHeaderScroll } from "@/hooks/use-header-scroll";
+import { cn } from "@/lib/utils";
 
+const PORTAL_URL = "https://portal.hdm.edu.gh";
+
+/**
+ * Slim sticky header: logo, centred pill navigation, "Visit portal" on the right.
+ * Transparent over the home hero, solid navy with a soft blur once the page scrolls.
+ * Below lg, a round menu button opens the full-screen menu.
+ */
 export function NavBar() {
-    const [open, setOpen] = useState(false)
-    const isMobile = useIsMobile();
-    const pathname = usePathname()
-    const isHome = pathname === "/"
+    const [open, setOpen] = useState(false);
+    const pathname = usePathname();
+    const { atTop } = useHeaderScroll(24);
+    const transparent = pathname === "/" && atTop;
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setOpen(false);
+    }, [pathname]);
+
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+        document.addEventListener("keydown", onKey);
+        document.documentElement.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            document.documentElement.style.overflow = "";
+        };
+    }, [open]);
 
     return (
         <>
-            <header className={`${isHome ? "" : "bg-primary"} absolute top-0 left-0 right-0 z-50 px-4 md:px-16 py-4`}>
-                <nav className="flex items-center justify-between">
-                    <SchoolLogo showName size={isMobile ? "md": "lg"}/>
+            <header
+                className={cn(
+                    "fixed inset-x-0 top-0 z-50 border-b font-heading text-primary-foreground transition-[background-color,border-color,backdrop-filter] duration-300",
+                    transparent
+                        ? "border-transparent bg-transparent"
+                        : "border-primary-foreground/10 bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80",
+                )}
+            >
+                <div className="site-container flex h-14 items-center justify-between gap-4 md:h-[72px]">
+                    <SchoolLogo showName size="sm" priority className="md:[&>span:first-child]:size-12" />
 
-                    <div className="flex flex-row items-center gap-8">
-                        <CTAButton
-                            href="https://portal.hdm.edu.gh"
-                            external
-                            className={"hidden mb:block border-3 h-11 md:h-13 bg-transparent rounded-full px-6 md:px-8 border-primary-foreground hover:bg-primary-foreground hover:text-primary uppercase font-bold"}>
-                            VISIT PORTAL
-                        </CTAButton>
+                    <MainNavMenu />
 
-                        <div className="w-10 md:w-16"/>
+                    <div className="flex items-center gap-1.5">
+                        <a
+                            href={PORTAL_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hidden h-11 items-center rounded-full bg-secondary px-5 text-[15px] font-bold text-primary transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground lg:inline-flex"
+                        >
+                            Visit portal<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <button
+                            type="button"
+                            onClick={() => setOpen(true)}
+                            aria-label="Open menu"
+                            aria-expanded={open}
+                            aria-controls="nav-overlay"
+                            className="grid size-11 place-items-center rounded-full bg-primary-foreground/10 transition-colors hover:bg-primary-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary lg:hidden"
+                        >
+                            <MenuToggleIcon />
+                        </button>
                     </div>
-                </nav>
+                </div>
             </header>
 
-            <div className="fixed top-4 right-4 md:right-16 z-[51]">
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={open ? "Close menu" : "Open menu"}
-                    aria-expanded={open}
-                    aria-controls="nav-overlay"
-                    className={`w-14 h-14 md:w-16 md:h-16 hover:w-20 hover:h-20 md:hover:w-22 md:hover:h-22 rounded-full transition-all duration-300 group relative overflow-hidden ${open ? "bg-primary hover:bg-primary/90 text-primary-foreground" : "bg-secondary hover:bg-secondary/90 text-secondary-foreground"}`}
-                    onClick={() => setOpen(!open)}
-                >
-                    {open ? (
-                        <>
-                            <X
-                                size={30}
-                                strokeWidth={2}
-                                className="absolute transition-all duration-300 opacity-100 group-hover:opacity-0 group-hover:scale-75"
-                            />
-                            <div
-                                className="absolute flex flex-col items-center justify-center leading-none opacity-0 text-primary-foreground scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                                <span
-                                    className="text-[9px] group-hover:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300">Close</span>
-                                <span
-                                    className="text-[9px] group-hover:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300">Menu</span>
-                            </div>
-                        </>
-                    ) : (
-                        <>
-                            <AlignJustifyIcon
-                                size={30}
-                                strokeWidth={2}
-                                className="absolute transition-all duration-300 opacity-100 group-hover:opacity-0 group-hover:scale-75"
-                            />
-                            <div
-                                className="absolute flex flex-col items-center justify-center leading-none opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                                <span
-                                    className="text-[9px] group-hover:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300">Open</span>
-                                <span
-                                    className="text-[9px] group-hover:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300">Menu</span>
-                            </div>
-                        </>
-                    )}
-                </Button>
-            </div>
-
             <NavOverlay open={open} onClose={() => setOpen(false)} />
-
-            {open && (
-                <div
-                    aria-hidden
-                    className="fixed inset-0 z-[49]"
-                    onClick={() => setOpen(false)}
-                />
-            )}
         </>
     );
 }

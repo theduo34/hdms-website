@@ -1,62 +1,88 @@
+import {
+  Bike,
+  BookOpen,
+  Building2,
+  CalendarCheck,
+  CalendarDays,
+  ClipboardPen,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
+  Images,
+  Mail,
+  Newspaper,
+  PartyPopper,
+  Shield,
+  Sun,
+  UserRound,
+  Users,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react"
+
+export type NavChild = {
+  title: string
+  href: string
+  /** One-line description shown in the dropdown and mobile menu. */
+  body: string
+  icon: LucideIcon
+}
+
 export type NavItem = {
   title: string
   href?: string
-  children?: {
-    title: string
-    href: string
-  }[]
+  children?: NavChild[]
+  /** Link at the foot of a dropdown. */
+  footer?: { title: string; href: string }
 }
 
-export const topNavItems: NavItem[] = [
-  { title: "News & Announcements", href: "/news-&-announcements" },
-  { title: "Events", href: "/calender?filter=event" },
-  { title: "Calender", href: "/calender"}
-]
-
+/**
+ * Main navigation: five groups, each named for what a parent is looking for.
+ * The logo links home, so there is no separate "Home" item.
+ */
 export const navItems: NavItem[] = [
   {
-    title: 'Home',
-    href: '/',
-  },
-  {
-    title: 'About',
-    href: '/about-us',
-  },
-  {
-    title: "Admission",
+    title: "About",
     children: [
-      { title: "Apply", href: "/admissions/apply" },
-      { title: "Tuition", href: "/admissions/tuition" },
-      { title: "Visit Campus", href: "/admissions/visit-campus" },
+      { title: "Our Story", href: "/about-us", body: "Our vision, story and Montessori way", icon: BookOpen },
+      { title: "Our Team", href: "/about-us#team", body: "The people who lead HDM", icon: UserRound },
+      { title: "Gallery", href: "/gallery", body: "Photos and videos from school life", icon: Images },
+      { title: "Contact Us", href: "/contact", body: "Visit, call or send us a message", icon: Mail },
     ],
   },
   {
-    title: "Programmes",
-    href: '/programmes',
-    // children: [
-    //   { title: "Curriculum", href: "/curriculum" },
-    //   { title: "Departments", href: "/departments" },
-    // ],
+    title: "Admissions",
+    children: [
+      { title: "Apply", href: "/admissions/apply", body: "Start your child's application", icon: ClipboardPen },
+      { title: "Tuition & Fees", href: "/admissions/tuition", body: "Fees, terms and payment plans", icon: Wallet },
+      { title: "Visit Campus", href: "/admissions/visit-campus", body: "Book a tour and meet our team", icon: CalendarCheck },
+    ],
+    footer: { title: "Admissions questions", href: "/admissions/apply#faqs" },
   },
   {
-    title: "Gallery",
-    href: "/gallery"
+    title: "Academics",
+    children: [
+      { title: "Programmes", href: "/programmes", body: "Little Angels to Junior High School", icon: GraduationCap },
+      { title: "The School Day", href: "/academics/school-day", body: "The rhythm of a day at HDM", icon: Sun },
+      { title: "School Calendar", href: "/calender", body: "Term dates, exams and holidays", icon: CalendarDays },
+    ],
   },
   {
     title: "Campus Life",
     children: [
-      { title: "School Day", href: "/campus-life/school-day" },
-      { title: "Sports & Clubs", href: "/campus-life/sports-and-clubs" },
-      { title: "Facilities", href: "/campus-life/facilities" },
-      { title: "Wellbeing", href: "/campus-life/wellbeing" },
+      { title: "Sports & Clubs", href: "/campus-life/sports-and-clubs", body: "Teams, clubs and activities", icon: Bike },
+      { title: "Facilities", href: "/campus-life/facilities", body: "Classrooms, labs and grounds", icon: Building2 },
+      { title: "Wellbeing", href: "/campus-life/wellbeing", body: "Care, health and pastoral support", icon: HeartPulse },
+      { title: "House System", href: "/campus-life/house-system", body: "Our houses and friendly rivalry", icon: Shield },
     ],
   },
   {
     title: "Community",
     children: [
-      { title: "House System", href: "/community/house-system" },
-      { title: "Parents & Families", href: "/community/parents" },
-      { title: "Service & Outreach", href: "/community/service" },
+      { title: "Parents & Families", href: "/community/parents", body: "Partnering with HDM families", icon: Users },
+      { title: "Service & Outreach", href: "/community/service", body: "Serving Koforidua and beyond", icon: HandHeart },
+      { title: "News & Announcements", href: "/news-&-announcements", body: "The latest from the school", icon: Newspaper },
+      { title: "Events", href: "/calender?filter=event", body: "Celebrations, performances and more", icon: PartyPopper },
     ],
   },
 ]
