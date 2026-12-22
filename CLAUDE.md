@@ -85,11 +85,12 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 
 ### Typography
 
-- **Titles:** `section-title` utility — Inter (`font-heading`), weight 500, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`.
+- **Titles (owner's choice, Dec 2026):** serif. `section-title` utility — Georgia via `font-display` (`--font-display`), bold 700, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`. Other big titles (article headline, "You might also like") use `font-display font-bold`.
+- **Page banners (`PageHeader`):** serif bold like the live site: line one italic, line two gold, gold accent line bottom-left (on by default).
 - **Card / sub headings:** `font-heading font-semibold tracking-tight`.
 - **Small labels:** `text-[11px] font-bold uppercase tracking-[0.3em]` (never smaller than 10px).
 - **Body:** default sans (Geist), `text-foreground/70`–`/80`, `leading-relaxed`.
-- `headingStyle` (Georgia serif italic) is **only** for the home hero `<h1>`, which must stay as originally designed. Don't use it elsewhere.
+- `headingStyle` is the same Georgia serif as an inline style (older code, and the home hero `<h1>`, which stays as designed). In new code use the `font-display` class.
 - `.about-heading` is deprecated (now identical to `section-title`); use `section-title`.
 
 ### Layout & spacing
@@ -141,7 +142,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
 - **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
 - **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen navy drawer sliding from the top, numbered big titles. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and gold text, and its group opens automatically.
-- Header: transparent over the home hero at the top, navy with blur otherwise. Gold "Visit portal" button (`https://portal.hdm.edu.gh`).
+- Header: transparent over the home hero at the top, navy with blur otherwise. Gold "Apply now" button (`/admissions/apply`) in the header and mobile menu. The home hero has no buttons.
 
 ---
 
@@ -157,7 +158,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 
 ### Consistency checklist for each page
 
-1. Titles → `section-title` (keep gold accent words); sub headings → `font-heading font-semibold`; remove serif/italic `headingStyle` and `font-black italic`.
+1. Titles → `section-title` (serif, keep gold accent words); sub headings → `font-heading font-semibold`; replace inline `headingStyle` and `font-black italic` with the shared classes.
 2. Labels → `SectionTag` (inner pages) — no hand-rolled label markup.
 3. Wrappers → `site-container` / `.section` / `section-inner` so edges match the navbar.
 4. No navy text on light backgrounds (`text-primary` → `text-foreground`); gold stays gold; icons default colour.
