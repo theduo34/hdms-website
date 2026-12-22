@@ -33,7 +33,7 @@ export function OurTeam() {
                             <h3 className="font-heading font-semibold leading-tight tracking-tight text-foreground" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
                                 {member.name}
                             </h3>
-                            <p className="mt-1 text-[0.9rem] leading-[1.75] text-foreground/70">{member.bio}</p>
+                            <p className="mt-1 text-[0.95rem] leading-[1.8] text-foreground/75">{member.bio}</p>
                         </div>
                     </article>
                 ))}

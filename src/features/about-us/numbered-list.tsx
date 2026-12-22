@@ -18,9 +18,9 @@ export function NumberedList({ items }: { items: { title: string; desc: string }
             <span className="block font-heading font-medium leading-tight tracking-tight text-foreground" style={{ fontSize: "clamp(1.5rem,3.2vw,2.5rem)" }}>
               {item.title}
             </span>
-            <span className="mt-1.5 block text-[0.9rem] leading-relaxed text-foreground/70 md:hidden">{item.desc}</span>
+            <span className="mt-1.5 block text-[0.95rem] leading-relaxed text-foreground/75 md:hidden">{item.desc}</span>
           </div>
-          <span className="relative z-10 hidden max-w-xs text-right text-[0.9rem] leading-relaxed text-foreground/70 md:block">
+          <span className="relative z-10 hidden max-w-xs text-right text-[0.95rem] leading-relaxed text-foreground/75 md:block">
             {item.desc}
           </span>
         </li>

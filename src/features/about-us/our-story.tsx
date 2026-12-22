@@ -47,7 +47,7 @@ export function OurStory() {
                     </AnimateInView>
                 </div>
 
-                <StoryPhoto src={story.image} alt="Heaven's Dew Montessori campus, Koforidua" caption={story.imageCaption} />
+                <StoryPhoto src={story.image} alt="HDM Heaven's Dew Montessori campus, Koforidua" caption={story.imageCaption} />
             </div>
         </section>
     )

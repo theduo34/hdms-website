@@ -29,7 +29,7 @@ export function VisionMission() {
                             Leading Montessori<br />excellence in Ghana.
                         </h3>
                     </div>
-                    <p className="relative z-10 text-[0.9rem] leading-[1.8] text-primary-foreground/75">{vision.body}</p>
+                    <p className="relative z-10 text-[0.95rem] leading-[1.8] text-primary-foreground/85">{vision.body}</p>
                 </div>
 
                 {/* Mission: gold card */}
@@ -44,7 +44,7 @@ export function VisionMission() {
                             Every child seen,<br />valued, and empowered.
                         </h3>
                     </div>
-                    <p className="relative z-10 text-[0.9rem] leading-[1.8] text-secondary-foreground/80">{mission.body}</p>
+                    <p className="relative z-10 text-[0.95rem] leading-[1.8] text-secondary-foreground/85">{mission.body}</p>
                 </div>
             </AnimateInView>
 
