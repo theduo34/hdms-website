@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Crimson_Pro } from "next/font/google";
+import { Geist, Geist_Mono, Crimson_Pro, Inter } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/provider/motion-provider";
 import { jsonLd } from "@/lib/jsonLd";
 import { faqSchema } from "@/lib/faqSchema";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteLayout } from "@/components/layout/site-layout";
+import { Footer } from "@/components/layout/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +16,13 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Titles and the site header (bold, tight, plain)
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -159,9 +167,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* AI discoverability */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI index" />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${crimsonPro.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${crimsonPro.variable} ${inter.variable} antialiased`}>
         <MotionProvider>
-          <SiteLayout>
+          <SiteLayout footer={<Footer />}>
             {children}
             <Toaster position={"top-center"} richColors />
           </SiteLayout>
