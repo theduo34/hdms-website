@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { motion } from "motion/react"
@@ -10,7 +11,7 @@ import { MobileMenuGroup } from "./mobile-menu-group"
 import { MobileMenuLink } from "./mobile-menu-link"
 
 const EASE = [0.16, 1, 0.3, 1] as const
-const PORTAL_URL = "https://portal.hdm.edu.gh"
+const APPLY_URL = "/admissions/apply"
 
 /** Staggered rise-in for each row as the menu opens. */
 const rowMotion = (i: number) => ({
@@ -46,15 +47,13 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       ))}
 
       <motion.div {...rowMotion(navItems.length)} className="mt-7 flex flex-col gap-4">
-        <a
-          href={PORTAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href={APPLY_URL}
+          onClick={onClose}
           className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
         >
-          Visit portal <ArrowRight aria-hidden="true" className="size-4" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+          Apply now <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
 
         <div className="flex items-center justify-between text-[13px] text-primary-foreground/65">
           <a href={`mailto:${contact.email}`} className="hover:text-primary-foreground">{contact.email}</a>

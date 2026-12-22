@@ -6,7 +6,6 @@ import { NewsSection } from "@/features/home/sections/new-section";
 import { PhotoStrip } from "@/features/home/cards/photo-strip";
 import { HeroVideo } from "@/features/home/cards/hero-video";
 import { AnimateInView } from "@/components/shared/animate-in-view";
-import { CTAButton } from "@/components/shared/cta-button";
 import { headingStyle } from "@/styles/font";
 import type { HomeNewsPost, StripPhoto } from "@/features/home/home-queries";
 
@@ -62,14 +61,6 @@ export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: St
             A Private Montessori School nurturing young minds with Faith, Diligence, and Excellence.
           </p>
 
-          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row md:mt-10">
-            <CTAButton href="/admissions/apply" variant="secondary" className="w-full font-bold sm:w-auto">
-              Apply now
-            </CTAButton>
-            <CTAButton href="/admissions/visit-campus" className="w-full font-bold sm:w-auto">
-              Book a visit
-            </CTAButton>
-          </div>
         </motion.div>
       </div>
 

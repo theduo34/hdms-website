@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SchoolLogo } from "@/components/layout/school-logo";
@@ -9,17 +10,17 @@ import { MenuToggleIcon } from "@/features/navbar/menu-toggle-icon";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { cn } from "@/lib/utils";
 
-const PORTAL_URL = "https://portal.hdm.edu.gh";
+const APPLY_URL = "/admissions/apply";
 
 /**
- * Slim sticky header: logo, centred pill navigation, "Visit portal" on the right.
+ * Slim sticky header: logo, centred pill navigation, "Apply now" on the right.
  * Transparent over the home hero, solid navy with a soft blur once the page scrolls.
  * Below lg, a round menu button opens the full-screen menu.
  */
 export function NavBar() {
     const [open, setOpen] = useState(false);
     const pathname = usePathname();
-    const { atTop } = useHeaderScroll(24);
+    const { atTop, hidden } = useHeaderScroll(24);
     const transparent = pathname === "/" && atTop;
 
     useEffect(() => {
@@ -42,7 +43,9 @@ export function NavBar() {
         <>
             <header
                 className={cn(
-                    "fixed inset-x-0 top-0 z-50 border-b font-heading text-primary-foreground transition-[background-color,border-color,backdrop-filter] duration-300",
+                    "fixed inset-x-0 top-0 z-50 border-b font-heading text-primary-foreground transition-[background-color,border-color,backdrop-filter,transform] duration-300 motion-reduce:transition-none",
+                    // A sticky filter bar has reached the top: slide away so it takes the header's place
+                    hidden && !open && "-translate-y-full",
                     transparent
                         ? "border-transparent bg-transparent"
                         : "border-primary-foreground/10 bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80",
@@ -54,14 +57,12 @@ export function NavBar() {
                     <MainNavMenu />
 
                     <div className="flex items-center gap-1.5">
-                        <a
-                            href={PORTAL_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <Link
+                            href={APPLY_URL}
                             className="hidden h-11 items-center rounded-full bg-secondary px-5 text-[15px] font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground lg:inline-flex"
                         >
-                            Visit portal<span className="sr-only"> (opens in a new tab)</span>
-                        </a>
+                            Apply now
+                        </Link>
                         <button
                             type="button"
                             onClick={() => setOpen(true)}

@@ -34,8 +34,8 @@ export function GalleryFilterBar({
         const sentinel = sentinelRef.current
         if (!sentinel) return
         const observer = new IntersectionObserver(
-            ([entry]) => setStuck(!entry.isIntersecting),
-            { threshold: 1, rootMargin: '-64px 0px 0px 0px' }
+            ([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+            { threshold: 1 }
         )
         observer.observe(sentinel)
         return () => observer.disconnect()
@@ -49,11 +49,12 @@ export function GalleryFilterBar({
         <>
             <div ref={sentinelRef} className="h-px" aria-hidden />
             <div
+                data-header-takeover
                 className={cn(
-                    'sticky top-[var(--nav-height,0.01rem)] z-[30] transition-all duration-300',
+                    'sticky top-0 z-[30] transition-all duration-300',
                     stuck
-                        ? 'bg-primary backdrop-blur-md border-b border-border shadow-sm py-3'
-                        : 'bg-background border-b border-border/50 py-4'
+                        ? 'bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80 border-b border-primary-foreground/10 shadow-sm py-3'
+                        : 'bg-background border-b border-transparent py-4'
                 )}
             >
                 <div className="max-w-[var(--max-width,1400px)] mx-auto px-16 max-lg:px-4">

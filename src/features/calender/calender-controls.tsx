@@ -39,8 +39,8 @@ export function CalenderControls({
         const sentinel = sentinelRef.current
         if (!sentinel) return
         const observer = new IntersectionObserver(
-            ([entry]) => setStuck(!entry.isIntersecting),
-            { threshold: 1, rootMargin: '-64px 0px 0px 0px' }
+            ([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+            { threshold: 1 }
         )
         observer.observe(sentinel)
         return () => observer.disconnect()
@@ -51,11 +51,12 @@ export function CalenderControls({
             <div ref={sentinelRef} className="h-px" aria-hidden />
 
             <div
+                data-header-takeover
                 className={cn(
-                    'sticky top-(--nav-height,0.01rem) z-30 transition-all duration-300',
+                    'sticky top-0 z-30 transition-all duration-300',
                     stuck
-                        ? 'bg-primary shadow-md border-b border-primary/20'
-                        : 'bg-background border-b border-border'
+                        ? 'bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80 border-b border-primary-foreground/10 shadow-md'
+                        : 'bg-background border-b border-transparent'
                 )}
             >
                 {/* Top row: month navigation + view toggle */}
