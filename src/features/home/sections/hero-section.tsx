@@ -6,7 +6,6 @@ import { NewsSection } from "@/features/home/sections/new-section";
 import { PhotoStrip } from "@/features/home/cards/photo-strip";
 import { HeroVideo } from "@/features/home/cards/hero-video";
 import { AnimateInView } from "@/components/shared/animate-in-view";
-import { headingStyle } from "@/styles/font";
 import type { HomeNewsPost, StripPhoto } from "@/features/home/home-queries";
 
 export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: StripPhoto[] }) {
@@ -39,8 +38,7 @@ export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: St
           {/* Rendered visible on first paint: the headline is part of the page's main content (LCP). */}
           <h1
             id="hero-heading"
-            className="flex flex-col items-center gap-2 text-[clamp(2.0rem,4vw,5rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(2.5rem,6vw,5.5rem)]"
-            style={headingStyle}
+            className="flex flex-col items-center gap-2 font-display text-[clamp(2.4rem,5vw,5.75rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(3rem,7vw,6.5rem)]"
           >
             <span className="flex flex-row flex-wrap justify-center gap-[clamp(0.5rem,1.5vw,1rem)]">
               <span className="text-secondary">where</span>
