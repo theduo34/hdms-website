@@ -1,24 +1,40 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) and other coding agents working in this repository. `AGENTS.md` points here: this is the single source of truth. Keep it current when you change a convention.
 
 ## Project
 
-Heaven's Dew Montessori (HDM) school website — Koforidua, Ghana. Built with Next.js App Router + React 19 + TypeScript.
+Heaven's Dew Montessori (HDM) school website — Koforidua, Ghana. Next.js 16 App Router + React 19 (React Compiler) + TypeScript, Tailwind v4, shadcn/ui, `motion`, Lenis, Supabase.
 
 ## Commands
 
 **Package manager: Bun**
 
 ```bash
-bun dev           # Start development server
-bun build         # Production build
-bun start         # Start production server
-bun lint          # Run ESLint
-bun add-component # Add shadcn/ui component (e.g. bun add-component button)
+bun dev                # Start development server
+bun run build          # Production build (also type-checks)
+bun start              # Start production server
+bun x tsc --noEmit     # Type-check only
+bun lint               # ESLint — currently crashes (minimatch/brace-expansion hoisting in the lockfile); use tsc + build
+bun add-component      # Add shadcn/ui component (e.g. bun add-component button)
+bun run db:seed        # Seed the database (idempotent)
+bun run db:sample:add      # Insert SAMPLE news + calendar events (marked, see below)
+bun run db:sample:remove   # Delete every sample row; real content untouched
 ```
 
-No tests are configured in this project.
+No tests are configured. Verify every change with `bun x tsc --noEmit` and `bun run build`.
+
+---
+
+## Ground rules (from the site owner — follow exactly)
+
+1. **Never reword existing copy.** Titles, descriptions, labels, hero text and button text stay word for word unless the user asks for a change. Redesign = layout, type, colour, spacing, accessibility, performance — not words.
+2. **Text colour:** body text and titles are near-black (`text-foreground`, token `--hdm-ink`). Do **not** use navy (`text-primary`) for text on light backgrounds. **Gold accent words stay gold** (`<span className="text-secondary">…</span>` inside titles).
+3. **Icons keep their default colour** (inherit `currentColor`). Don't tint icons gold/cyan or change their colour on hover/open.
+4. **Every `page.tsx` is a server component** and exports `metadata`. Client logic lives in child components.
+5. **One component per file.** Never define a sub-component inline in a parent file.
+6. **Sections the user didn't ask to redesign** keep their design but still get the consistency / SEO / accessibility / performance upgrades below.
+7. Don't commit unless asked. When asked, split work into focused conventional commits.
 
 ---
 
@@ -28,160 +44,141 @@ No tests are configured in this project.
 
 | Folder | Purpose |
 |--------|---------|
-| `src/app/` | Route segments (App Router). Each folder = a page route. |
-| `src/components/layout/` | Site-wide layout: NavBar, Footer, SmoothScroll, SchoolLogo |
-| `src/components/pages/<page>/` | Page-level composition components that wire features together |
-| `src/components/shared/` | Reusable presentational atoms (AnimateInView, CTAButton, HDMLetters, SectionLabel, CarouselButton, social icons) |
-| `src/components/ui/` | shadcn/ui primitives — **do not edit manually**, use `bun add-component` |
-| `src/features/<page>/` | Feature modules: data files (`.ts`) + section-level components |
-| `src/lib/` | Utilities: `utils.ts` (cn helper), `jsonLd.ts`, `faqSchema.ts`, `api.ts` |
-| `src/provider/` | React context providers (`MotionProvider` wraps the whole app) |
-| `src/hooks/` | Custom hooks (`use-mobile.ts`) |
-| `src/styles/` | Font helper (`font.ts` exports `headingStyle`) |
-
-### Data pattern
-
-All page content is **static data** defined in `src/features/<page>/<page>.ts` files (e.g. `src/features/about-us/about.ts`). Section components import directly from these files. `src/lib/api.ts` is a placeholder for future CMS integration via the school's API (`api.hdm.edu.gh`). Images are served from Cloudinary (`res.cloudinary.com/dmd0h8mzp`).
+| `src/app/(main)/` | Public route segments. `src/app/(admin)/`, `src/app/(auth)/` for the dashboard and login. |
+| `src/components/layout/` | Site-wide: `nav-bar.tsx`, `footer.tsx` (server), `back-to-top.tsx`, `site-layout.tsx`, `school-logo.tsx`, `smooth-scroll.tsx` |
+| `src/components/pages/<page>/` | Page composition components (own the `<main>`) |
+| `src/components/shared/` | Reusable atoms — see "Shared building blocks" |
+| `src/components/ui/` | shadcn/ui primitives — **do not edit by hand** (exception: `carousel.tsx` exports `useCarousel`) |
+| `src/features/<page>/` | Data files (`.ts`) + section components for that page |
+| `src/features/navbar/` | Menu data (`nav-data.ts`) and all menu components |
+| `src/features/footer/` | Footer data (`footer-data.ts`) |
+| `src/features/home/` | Home sections, cards, `home-queries.ts` (server data) |
+| `src/lib/` | `utils.ts` (`cn`), `brand-tones.ts`, `jsonLd.ts`, `faqSchema.ts`, `media.ts`, `supabase/*` |
+| `src/hooks/` | `use-header-scroll.ts`, `use-mobile.ts` |
+| `src/styles/font.ts` | `headingStyle` (legacy serif — home hero only) |
 
 ### Root layout
 
-`src/app/layout.tsx` wraps everything in:
+`src/app/layout.tsx`: `MotionProvider` → `SiteLayout` (NavBar + children + `footer` prop) with `<Footer />` passed in so the footer stays a server component. JSON-LD (Organization + FAQ) in `<head>`.
 
-```
-MotionProvider → NavBar → {children} → Footer
-```
+**There is no `<main>` in the layout** — each page component owns its `<main>`. Never add one to the layout.
 
-JSON-LD structured data (Organization + FAQ schemas) is injected in `<head>`. **There is no `<main>` in the layout** — each page component owns its own `<main>` tag (e.g. `about-us-page.tsx`, `home-page.tsx`). Never add a `<main>` back to the layout; it would create nested `<main>` elements which are invalid HTML.
+The header is `position: fixed` (56px phones, 72px from `md`). Anything sticky must sit below it: `top-14 md:top-[72px]` (see `SectionSubNav`), or `top-24` for side navigation.
 
 ---
 
-## Design System
+## Design system
 
-### Colour tokens
+### Colours (three brand colours)
 
-| Token | Usage |
+| Token | Use |
+|-------|-----|
+| `bg-primary` | Navy — dark sections, cards, header. `text-primary-foreground` (white) on it |
+| `bg-secondary` / `text-secondary` | Gold — accents, accent words in titles, active/current indicators, primary buttons |
+| `bg-accent` | Cyan — third brand colour for cards/pills |
+| `text-foreground` | Near-black text (`--hdm-ink`). Use `/70` for body copy, `/60` for muted |
+| `text-secondary-foreground` | Near-black text on gold |
+| `bg-muted` | Light grey cards / page header |
+
+Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/brand-tones.ts`.
+
+### Typography
+
+- **Titles:** `section-title` utility — Inter (`font-heading`), weight 500, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`.
+- **Card / sub headings:** `font-heading font-semibold tracking-tight`.
+- **Small labels:** `text-[11px] font-bold uppercase tracking-[0.3em]` (never smaller than 10px).
+- **Body:** default sans (Geist), `text-foreground/70`–`/80`, `leading-relaxed`.
+- `headingStyle` (Georgia serif italic) is **only** for the home hero `<h1>`, which must stay as originally designed. Don't use it elsewhere.
+- `.about-heading` is deprecated (now identical to `section-title`); use `section-title`.
+
+### Layout & spacing
+
+| Utility / class | Use |
+|-----------------|-----|
+| `site-container` | Full width up to 1440px, centred, side padding 16 / 32 / 64px (phone / tablet / laptop+). **Same as the navbar** — use it for any full-width wrapper so edges line up with the header and footer. |
+| `section-inner` | Max-width 82rem content block inside a padded `.section` |
+| `.section` | Section padding with the same side padding as `site-container` |
+| `.section-half` | Reduced vertical padding (used between About sections) |
+| `.section-tag` | Row style used by `SectionTag` |
+| `.num-row` | Numbered row style used by `NumberedList` |
+
+### Shared building blocks (`src/components/shared/`)
+
+| Component | Use |
+|-----------|-----|
+| `PageHeader` | Banner at the top of every inner page (label + two-line h1, line 2 gold, description). Uses `site-container`. |
+| `SectionTag` | Left-aligned label (gold rule + uppercase text) for inner-page sections. `tone="light"` on navy; `as="h3"` for sub-section titles. |
+| `SectionLabel` | Centred label with a gold rule underneath — home page sections. |
+| `SectionSubNav` | Sticky row of links between the pages of one menu group (Academics / Campus Life / Community). |
+| `AnimateInView` | Scroll reveal (`yOffset`, `xOffset`, `duration`, `delay`, `once`). Respects reduced motion. |
+| `CTAButton` | Pill buttons. |
+| `CarouselArrows` + `CarouselButton` | The original "<" ">" carousel buttons — always use these for carousels. |
+| `HDMLetters` | Background watermark at `opacity-[0.04]` in dark sections. |
+
+### Animation
+
+- `motion` via `MotionProvider` (`reducedMotion="user"`). Standard ease `[0.16, 1, 0.3, 1]`.
+- Lenis smooth scroll is desktop-only and off for reduced motion; it is window-based, so `position: sticky` works as long as no ancestor has `overflow: hidden`.
+- Never add `overflow: hidden` to an ancestor of a sticky element.
+
+---
+
+## Navigation
+
+All menu content lives in `src/features/navbar/nav-data.ts` — the single source for desktop and mobile. Five groups (max five):
+
+| Group | Pages |
 |-------|-------|
-| `bg-primary` / `text-primary` | Dark navy — main dark background, headings on light |
-| `bg-secondary` / `text-secondary` | Golden yellow — accent, highlights, active indicators |
-| `text-primary-foreground` | White text on dark navy |
-| `text-secondary-foreground` | Dark text on yellow |
-| `bg-muted` | Subtle grey card background |
-| `text-foreground/60` | Muted body copy |
+| About | Our Story (`/about-us`), Our Team (`/about-us#team`), Gallery, Contact Us |
+| Admissions | Apply, Tuition & Fees, Visit Campus (+ "Admissions questions" footer link) |
+| Academics | Programmes, The School Day (`/academics/school-day`), School Calendar (`/calender`) |
+| Campus Life | Sports & Clubs, Facilities, Wellbeing, House System (`/campus-life/house-system`) |
+| Community | Parents & Families, Service & Outreach, News & Announcements, Events |
 
-### Heading style (serif)
-
-Always use `headingStyle` from `@/styles/font` for bold italic serif headings — **never** write inline `fontFamily` strings:
-
-```tsx
-import { headingStyle } from "@/styles/font";
-
-<h2 style={headingStyle}>Our Story</h2>
-
-// When combined with other inline styles:
-<span style={{ color: house.bgColor, ...headingStyle }}>One Family.</span>
-```
-
-`headingStyle` = `{ fontFamily: "'Georgia', 'Times New Roman', serif" }`
-
-### CSS utility classes (globals.css)
-
-These classes exist for shared patterns — use them instead of repeating Tailwind:
-
-| Class | Purpose |
-|-------|---------|
-| `.section` | Full section padding (py-16 md:py-24) |
-| `.section-half` | Reduced section padding (py-10 md:py-14) |
-| `.section-left` | Max-width, left-aligned section content |
-| `.section-header` | Large section heading size |
-| `.section-tag` | Small label row (icon + uppercase text) — flex items-center gap-3 mb-8 |
-| `.about-heading` | Giant italic serif heading for About page sections |
-| `.num-row` | Numbered list row with hover reveal (used for values/principles lists) |
-
-### HDMLetters watermark
-
-Use `<HDMLetters>` at `opacity-[0.04]` as a background watermark in dark sections. Pass `variant="centered"` for full-bleed display.
-
-### AnimateInView
-
-Scroll-triggered reveal wrapper — use `yOffset`, `xOffset`, `duration`, `delay` props. Prefer this over manual `useInView` + `motion.div` combinations.
-
-### SectionLabel
-
-Centred uppercase label with decorative lines. Use for section openers on the home page. The About page uses `.section-tag` (a left-aligned alternative) instead.
+- `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
+- **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
+- **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen navy drawer sliding from the top, numbered big titles. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and gold text, and its group opens automatically.
+- Header: transparent over the home hero at the top, navy with blur otherwise. Gold "Visit portal" button (`https://portal.hdm.edu.gh`).
 
 ---
 
-## Styling rules
+## Pages
 
-- **Tailwind CSS v4** via `@tailwindcss/postcss`
-- **shadcn/ui** (New York style, neutral base, CSS variables) — config in `components.json`
-- Use `cn()` from `@/lib/utils` to conditionally merge Tailwind classes — avoid template-string class concatenation
-- Path alias `@/` maps to `src/`
-- Use `clamp()` for fluid typography: `fontSize: 'clamp(2rem, 5vw, 4rem)'`
+### Redesign status
 
----
+| Page | Status |
+|------|--------|
+| Home (`/`) | Done |
+| About → Our Story (`/about-us`) | Done |
+| Everything else | To do — apply the checklist below, one page at a time, keeping copy word for word |
 
-## Fonts
+### Consistency checklist for each page
 
-Three fonts loaded via `next/font/google` in root layout:
+1. Titles → `section-title` (keep gold accent words); sub headings → `font-heading font-semibold`; remove serif/italic `headingStyle` and `font-black italic`.
+2. Labels → `SectionTag` (inner pages) — no hand-rolled label markup.
+3. Wrappers → `site-container` / `.section` / `section-inner` so edges match the navbar.
+4. No navy text on light backgrounds (`text-primary` → `text-foreground`); gold stays gold; icons default colour.
+5. Labels ≥ 10px; body copy ≥ `/70` opacity for contrast.
+6. Repeated markup → a shared component in its own file.
+7. `next/image` with correct `sizes`; `priority` only for above-the-fold images.
+8. Semantic HTML (`section aria-labelledby`, lists as `ul/ol`, `dl` for facts), one `<h1>` per page (from `PageHeader`).
+9. Verify with `bun x tsc --noEmit` and `bun run build`.
 
-- `--font-geist-sans` — Geist Sans (primary sans-serif, body text)
-- `--font-geist-mono` — Geist Mono
-- `--font-crimson-pro` — Crimson Pro (editorial serif via CSS variable)
+### Home page data
 
-For bold italic display headings, use `headingStyle` (Georgia fallback stack) — not Crimson Pro.
+`src/app/page.tsx` is async with `export const revalidate = 300` (ISR, 5 min). It calls `getHomeData()` (`src/features/home/home-queries.ts`), which uses the cookie-free `createPublicClient()` (`src/lib/supabase/public.ts`) so the page stays static. Each query fails soft to an empty list. The home calendar loads from the 1st of the current month to +120 days; visitors can browse 3 months ahead but not back (history lives on `/calender`).
 
----
+### Route notes
 
-## Animation
+- School calendar: `/calender` (folder typo — don't rename without updating imports, nav and sitemap).
+- News: `/news-&-announcements` (ampersand intentional).
+- Moved routes (permanent 308 redirects in `next.config.ts`): `/campus-life/school-day` → `/academics/school-day`, `/community/house-system` → `/campus-life/house-system`.
+- When adding or moving a route, update `src/app/sitemap.ts`, `public/llms.txt`, `nav-data.ts`, the relevant sub-nav and the page's `openGraph.url`.
+- Home experience cards link to About anchors: `#vision`, `#houses`, `#story`, `#montessori`, `#philosophy`. About section ids live in `sideNavSections` (`src/features/about-us/about.ts`).
 
-- `motion` library (Framer Motion v11 successor) via `MotionProvider` in `src/provider/motion-provider.tsx`
-- Lenis (`lenis`) provides smooth scroll — it uses **window-based scrolling**, so `position: sticky` works correctly as long as no ancestor has `overflow: hidden`
-- Standard easing: `[0.16, 1, 0.3, 1]` (spring-like ease-out)
-- `AnimateInView` in `src/components/shared/animate-in-view.tsx` is the reusable scroll-reveal wrapper
+### Sample data
 
-**Important:** Never add `overflow: hidden` to a scroll container or any ancestor of a sticky element — it creates a new scroll context and breaks `position: sticky`.
-
----
-
-## SEO & Accessibility
-
-- Each route exports `const metadata: Metadata` for page-specific titles/descriptions
-- Root layout sets site-wide defaults with `%s | Heaven's Dew Montessori` title template
-- `src/app/sitemap.ts` and `src/app/robots.ts` are auto-generated — keep sitemap URLs in sync with actual `src/app/` route folders
-- `src/app/opengraph-image.tsx` generates OG images
-- `lang="en-GH"` on `<html>` for Ghana English locale
-- Use one `<h1>` per page — never two sibling `<h1>` tags
-- All interactive elements need `aria-label` or visible label text
-- Use semantic HTML: `<section aria-labelledby>`, `<nav aria-label>`, `<button>` (not `<div onClick>`)
-- External links must have `target="_blank" rel="noopener noreferrer"`
-
----
-
-## Images
-
-- Use `next/image` for all images
-- Above-fold / LCP images: add `priority` prop
-- All other images: use `loading="lazy"` (default) — **do not add `priority` to carousel or off-screen images**
-- Always provide a `sizes` prop that matches the rendered layout size
-- Cloudinary images: use transformation params (`c_limit,w_400`) in the URL to control delivery size
-
----
-
-## Performance
-
-- **React Compiler** is enabled (`reactCompiler: true` in `next.config.ts`) — avoid manual `useMemo`/`useCallback` unless profiling shows a real need
-- Prefer server components by default; only add `"use client"` when the component uses hooks, browser APIs, or event handlers
-- Don't import client-heavy libraries (e.g. `motion`) into server components
-
----
-
-## Known route notes
-
-- The school calendar page lives at `/calender` (typo in folder name — do not rename without updating all imports and the sitemap)
-- The news page route is `/news-&-announcements` (ampersand in URL — this is intentional)
-- Admissions sub-routes: `/admissions/apply`, `/admissions/tuition`, `/admissions/visit-campus`
-- Experience cards on the home page link to about-us section anchors: `mission` → `#vision`, `community` → `#houses`, `boarding` → `#story`, `academics` → `#montessori`, `arts` → `#philosophy`
+`supabase/seed/sample-data.ts` inserts demo news posts (slug `sample-…`) and calendar events (id `sample-ev-…`) into the **live** Supabase project. Remove with `bun run db:sample:remove` before real content goes live. Never present sample rows as real school information.
 
 ---
 
