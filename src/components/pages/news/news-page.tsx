@@ -9,7 +9,7 @@ export function NewsPage({ data }: { data: NewsPageData }) {
         <main className="flex min-h-screen w-full flex-col bg-background">
             <NewsHeader />
             <NewsBrowser posts={data.posts} featuredId={data.featuredId} />
-            <NewsInfoSection termDates={data.termDates} announcements={data.announcements} academicYear={data.academicYear} />
+            <NewsInfoSection termDates={data.termDates} spotlight={data.spotlight} announcements={data.announcements} academicYear={data.academicYear} />
         </main>
     )
 }

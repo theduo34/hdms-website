@@ -19,7 +19,7 @@ export function NewsGrid({ posts }: { posts: Post[] }) {
     }
 
     return (
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 md:gap-y-16 lg:grid-cols-3 lg:gap-x-10">
             <AnimatePresence mode="popLayout" initial={false}>
                 {posts.map((post, i) => (
                     <motion.li

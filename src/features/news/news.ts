@@ -32,13 +32,26 @@ export interface Announcement {
     date: string
 }
 
+export type TermStatus = 'past' | 'current' | 'upcoming'
+
 export interface TermRow {
     name: string
-    start: string
-    end: string
+    /** "6 Jan – 28 Mar 2026" */
+    range: string
+    /** "12 weeks" */
     duration: string
-    isCurrent?: boolean
-    isBreak?: boolean
+    status: TermStatus
+    isBreak: boolean
+}
+
+/** The term to highlight: the one running today, else the next one, else the last one. */
+export interface TermSpotlight {
+    term: TermRow
+    /** Current term only: week number and total weeks, for the progress bar */
+    week?: number
+    weeks?: number
+    /** Upcoming term only: days until it starts */
+    daysToStart?: number
 }
 
 export type NewsFilter = PostCategory | 'all'

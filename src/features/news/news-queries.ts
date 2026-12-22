@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { createPublicClient } from '@/lib/supabase/public'
 import { getMediaUrl } from '@/lib/media'
-import type { Announcement, Post, PostCategory, TermRow } from './news'
+import type { Announcement, Post, PostCategory, TermRow, TermSpotlight } from './news'
 
 /**
  * Server-side news data (import only from server components). Uses the cookie-free public client so the news pages are
@@ -60,6 +60,7 @@ export interface NewsPageData {
     featuredId: string | null
     announcements: Announcement[]
     termDates: TermRow[]
+    spotlight: TermSpotlight | null
     academicYear: string | null
 }
 
@@ -80,8 +81,16 @@ async function getPosts(): Promise<{ posts: Post[]; featuredId: string | null }>
 type TermDbRow = { name: string; start_date: string; end_date: string; is_break: boolean }
 
 const isBreakTerm = (row: { name: string; is_break: boolean }) => row.is_break || /break|holiday|vacation/i.test(row.name)
+const DAY = 864e5
+const fmtDayMonth = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: TZ })
 
-async function getTerms(): Promise<{ termDates: TermRow[]; academicYear: string | null }> {
+interface TermsData {
+    termDates: TermRow[]
+    spotlight: TermSpotlight | null
+    academicYear: string | null
+}
+
+async function getTerms(): Promise<TermsData> {
     const { data, error } = await createPublicClient()
         .from('academic_terms')
         .select('name, start_date, end_date, is_break')
@@ -89,36 +98,51 @@ async function getTerms(): Promise<{ termDates: TermRow[]; academicYear: string 
     const rows = (data ?? []) as unknown as TermDbRow[]
     if (error || !rows.length) {
         if (error) console.error('academic terms:', error.message)
-        return { termDates: [], academicYear: null }
+        return { termDates: [], spotlight: null, academicYear: null }
     }
 
-    // "Now" comes from today's date, not a stored flag, so it can never go stale.
+    // Status comes from today's date, not a stored flag, so it can never go stale.
     const today = new Date().toISOString().slice(0, 10)
     const termDates: TermRow[] = rows.map((row) => {
-        const isBreak = isBreakTerm(row)
-        const weeks = Math.round((new Date(row.end_date).getTime() - new Date(row.start_date).getTime()) / (7 * 864e5))
+        const weeks = Math.max(1, Math.round((Date.parse(row.end_date) - Date.parse(row.start_date)) / (7 * DAY)))
         return {
             name: row.name,
-            start: isBreak ? '' : fmtShort(row.start_date),
-            end: isBreak ? `${fmtShort(row.start_date)} – ${fmtShort(row.end_date)}` : fmtShort(row.end_date),
+            range: `${fmtDayMonth(row.start_date)} – ${fmtShort(row.end_date)}`,
             duration: `${weeks} week${weeks === 1 ? '' : 's'}`,
-            isCurrent: row.start_date <= today && today <= row.end_date,
-            isBreak,
+            status: today < row.start_date ? 'upcoming' : today > row.end_date ? 'past' : 'current',
+            isBreak: isBreakTerm(row),
         }
     })
 
+    // Highlight: the term running today, else the next one, else the last one
+    const idx = (() => {
+        const current = rows.findIndex((r, i) => termDates[i].status === 'current')
+        if (current >= 0) return current
+        const next = rows.findIndex((r, i) => termDates[i].status === 'upcoming')
+        return next >= 0 ? next : rows.length - 1
+    })()
+    const row = rows[idx]
+    const term = termDates[idx]
+    const spotlight: TermSpotlight = { term }
+    if (term.status === 'current') {
+        spotlight.weeks = Math.max(1, Math.ceil((Date.parse(row.end_date) - Date.parse(row.start_date) + DAY) / (7 * DAY)))
+        spotlight.week = Math.min(spotlight.weeks, Math.floor((Date.parse(today) - Date.parse(row.start_date)) / (7 * DAY)) + 1)
+    } else if (term.status === 'upcoming') {
+        spotlight.daysToStart = Math.ceil((Date.parse(row.start_date) - Date.parse(today)) / DAY)
+    }
+
     const firstYear = rows[0].start_date.slice(0, 4)
     const lastYear = rows[rows.length - 1].end_date.slice(0, 4)
-    return { termDates, academicYear: firstYear === lastYear ? firstYear : `${firstYear} / ${lastYear}` }
+    return { termDates, spotlight, academicYear: firstYear === lastYear ? firstYear : `${firstYear} / ${lastYear}` }
 }
 
 export async function getNewsPageData(): Promise<NewsPageData> {
-    const [{ posts, featuredId }, { termDates, academicYear }] = await Promise.all([getPosts(), getTerms()])
+    const [{ posts, featuredId }, { termDates, spotlight, academicYear }] = await Promise.all([getPosts(), getTerms()])
     const announcements: Announcement[] = posts
         .filter((p) => p.category === 'announcement')
-        .slice(0, 5)
+        .slice(0, 3) // latest three; the rest are one click away
         .map(({ id, slug, headline, excerpt, publishedAt, date }) => ({ id, slug, headline, excerpt, publishedAt, date }))
-    return { posts, featuredId, announcements, termDates, academicYear }
+    return { posts, featuredId, announcements, termDates, spotlight, academicYear }
 }
 
 /** One article by slug. Cached per request, so metadata and the page share one query. */

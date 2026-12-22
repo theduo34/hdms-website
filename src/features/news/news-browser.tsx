@@ -44,7 +44,7 @@ export function NewsBrowser({ posts, featuredId }: { posts: Post[]; featuredId: 
             <NewsFilterBar active={active} filters={filters} onChange={onChange} />
             <section aria-label="Posts" className="site-container page-section">
                 {featured && (
-                    <div className="mb-8">
+                    <div className="mb-16 md:mb-20">
                         <NewsFeatured post={featured} />
                     </div>
                 )}
