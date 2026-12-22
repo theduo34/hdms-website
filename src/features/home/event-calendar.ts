@@ -54,3 +54,7 @@ export const formatLongDay = (iso: string) => longDay.format(parseIso(iso))
 export const formatMonthYear = (iso: string) => monthYear.format(parseIso(iso))
 export const formatShortMonth = (iso: string) => shortMonth.format(parseIso(iso))
 export const dayOfMonth = (iso: string) => parseIso(iso).getUTCDate()
+
+/** "19 Dec – 10 Jan" for an event that spans several days. */
+export const formatSpan = (from: string, to: string) =>
+  `${dayOfMonth(from)} ${formatShortMonth(from)} – ${dayOfMonth(to)} ${formatShortMonth(to)}`

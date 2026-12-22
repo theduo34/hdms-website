@@ -123,7 +123,7 @@ export function EventsCalendar({ events, today }: { events: CalendarEvent[]; tod
 
         {dayEvents.length > 0 ? (
           <ul className="flex flex-col gap-3">
-            {dayEvents.map((e) => <EventListItem key={e.id} event={e} />)}
+            {dayEvents.map((e) => <EventListItem key={e.id} event={e} day={selected} />)}
           </ul>
         ) : (
           <>

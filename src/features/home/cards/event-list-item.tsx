@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { Clock, MapPin } from "lucide-react"
+import { CalendarRange, Clock, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getCategoryStyle, type CalendarEvent } from "@/features/calender/calender"
-import { dayOfMonth, formatShortMonth } from "@/features/home/event-calendar"
+import { dayOfMonth, formatShortMonth, formatSpan } from "@/features/home/event-calendar"
 
 function timeLabel(event: CalendarEvent) {
   if (event.isAllDay) return "All day"
@@ -10,10 +10,16 @@ function timeLabel(event: CalendarEvent) {
   return event.endTime ? `${event.time} – ${event.endTime}` : event.time
 }
 
-/** One event row: gold date block, title, time, place and category. */
-export function EventListItem({ event }: { event: CalendarEvent }) {
+/**
+ * One event row: gold date block, title, time, place and category.
+ * `day` is the calendar day being shown: the date block uses it, so an event that started earlier
+ * (e.g. a holiday running 19 Dec – 10 Jan) still reads as happening on the selected day, with its full span below.
+ */
+export function EventListItem({ event, day }: { event: CalendarEvent; day?: string }) {
   const style = getCategoryStyle(event.category)
   const time = timeLabel(event)
+  const shownDate = day ?? event.date
+  const multiDay = !!event.endDate && event.endDate !== event.date
 
   return (
     <li className="relative flex gap-4 rounded-2xl border border-border bg-background p-4 transition-colors hover:border-primary/40">
@@ -21,8 +27,8 @@ export function EventListItem({ event }: { event: CalendarEvent }) {
         aria-hidden="true"
         className="flex size-14 shrink-0 flex-col items-center justify-center rounded-tl-2xl rounded-br-2xl bg-secondary text-secondary-foreground"
       >
-        <span className="text-[10px] font-bold uppercase leading-none tracking-wider">{formatShortMonth(event.date)}</span>
-        <span className="mt-0.5 text-2xl font-black leading-none">{dayOfMonth(event.date)}</span>
+        <span className="text-[10px] font-bold uppercase leading-none tracking-wider">{formatShortMonth(shownDate)}</span>
+        <span className="mt-0.5 text-2xl font-black leading-none">{dayOfMonth(shownDate)}</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -35,6 +41,12 @@ export function EventListItem({ event }: { event: CalendarEvent }) {
           </Link>
         </h4>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-foreground/65">
+          {multiDay && (
+            <span className="flex items-center gap-1.5">
+              <CalendarRange aria-hidden="true" className="size-3.5 shrink-0" />
+              {formatSpan(event.date, event.endDate!)}
+            </span>
+          )}
           {time && (
             <span className="flex items-center gap-1.5">
               <Clock aria-hidden="true" className="size-3.5 shrink-0" />
