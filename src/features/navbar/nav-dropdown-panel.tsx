@@ -6,7 +6,7 @@ import { MenuIconTile } from "./menu-icon-tile"
 
 /**
  * Desktop dropdown contents: icon, title and one-line description for each page, plus a footer link.
- * The current page is marked in gold, the same way as in the mobile menu. The panel box is drawn by MainNavMenu.
+ * White, like the mobile menu; the current page gets a gold bar and bold text (gold text is unreadable on white). The panel box is drawn by MainNavMenu.
  */
 export function NavDropdownPanel({
   item,
@@ -31,14 +31,14 @@ export function NavDropdownPanel({
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex items-center gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-primary-foreground/8 focus-visible:bg-primary-foreground/8 focus-visible:outline-none",
-                  active && "bg-primary-foreground/[0.06]",
+                  "group relative flex items-center gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                  active && "bg-foreground/[0.04] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-full before:bg-secondary",
                 )}
               >
                 <MenuIconTile icon={icon} />
                 <span className="min-w-0">
-                  <span className={cn("block text-[15px] font-semibold", active && "text-secondary")}>{title}</span>
-                  <span className="block truncate text-[13px] text-primary-foreground/60">{body}</span>
+                  <span className={cn("block text-[15px]", active ? "font-bold" : "font-semibold")}>{title}</span>
+                  <span className="block truncate text-[13px] text-foreground/70">{body}</span>
                 </span>
               </Link>
             </li>
@@ -49,7 +49,7 @@ export function NavDropdownPanel({
         <Link
           href={item.footer.href}
           onClick={onNavigate}
-          className="mt-1 flex items-center justify-between rounded-xl border-t border-primary-foreground/10 px-3.5 pb-2.5 pt-3 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/8 focus-visible:bg-primary-foreground/8 focus-visible:outline-none"
+          className="mt-1 flex items-center justify-between rounded-xl border-t border-foreground/10 px-3.5 pb-2.5 pt-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           {item.footer.title}
           <ArrowRight aria-hidden="true" className="size-4" />

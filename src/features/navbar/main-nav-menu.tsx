@@ -107,7 +107,7 @@ export function MainNavMenu() {
                 <motion.div
                   layout
                   transition={{ layout: { duration: 0.3, ease: EASE } }}
-                  className="overflow-hidden rounded-[18px] border border-primary-foreground/10 bg-primary p-2 text-primary-foreground shadow-2xl shadow-black/30"
+                  className="overflow-hidden rounded-[18px] border border-foreground/10 bg-background p-2 text-foreground shadow-2xl shadow-black/20"
                 >
                   <motion.div
                     key={current.title}
