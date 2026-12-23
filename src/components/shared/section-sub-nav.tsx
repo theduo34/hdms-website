@@ -7,37 +7,36 @@ import { cn } from "@/lib/utils"
 export type SubNavItem = { label: string; href: string }
 
 /**
- * Sticky row of links between the pages of one menu group (Academics, Campus Life, Community).
- * Sticks just below the fixed site header (56px, 72px from md).
+ * Row of links between the pages of one menu group (Academics, Campus Life, Community), right under the
+ * page banner. Not sticky: pages with their own sticky filter bar would otherwise stack two bars.
+ * The current page is near-black with a gold underline, like the Gallery tabs.
  */
 export function SectionSubNav({ items, label }: { items: SubNavItem[]; label: string }) {
   const pathname = usePathname()
 
   return (
-    <nav
-      className="sticky top-14 z-40 border-b border-white/10 bg-primary/95 backdrop-blur-md md:top-[72px]"
-      aria-label={label}
-    >
-      <div className="site-container scrollbar-none flex items-center overflow-x-auto">
-        {items.map((item) => {
+    <nav aria-label={label} className="site-container">
+      <ul className="flex items-end overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.map((item, i) => {
           const active = pathname === item.href
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex-shrink-0 whitespace-nowrap border-b-2 px-4 py-4 text-[0.6rem] font-bold uppercase tracking-[0.22em] transition-all duration-300 md:px-5",
-                active
-                  ? "border-secondary text-secondary"
-                  : "border-transparent text-white/35 hover:border-white/15 hover:text-white/65",
-              )}
-            >
-              {item.label}
-            </Link>
+            <li key={item.href} className="shrink-0">
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative flex min-h-12 items-center px-5 py-3 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors md:px-7",
+                  i === 0 && "pl-0 md:pl-0",
+                  active ? "text-foreground" : "text-foreground/60 hover:text-foreground",
+                )}
+              >
+                {item.label}
+                {active && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] rounded-t-full bg-secondary" />}
+              </Link>
+            </li>
           )
         })}
-      </div>
+      </ul>
     </nav>
   )
 }
