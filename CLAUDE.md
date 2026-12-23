@@ -64,7 +64,7 @@ No tests are configured. Verify every change with `bun x tsc --noEmit` and `bun 
 
 **There is no `<main>` in the layout** — each page component owns its `<main>`. Never add one to the layout.
 
-The header is `position: fixed` (56px phones, 72px from `md`). Anything sticky must sit below it: `top-14 md:top-[72px]` (see `SectionSubNav`), or `top-24` for side navigation.
+The header is `position: fixed` (56px phones, 72px from `md`). Anything sticky must sit below it: `top-14 md:top-[72px]`, or `top-24` for side navigation. Filter bars that stick at `top-0` take the header’s place (`data-header-takeover`, see News/Gallery/Calendar).
 
 ---
 
@@ -113,7 +113,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | `PageHeader` | Banner at the top of every inner page (label + two-line h1, line 2 gold, description). Uses `site-container`. |
 | `SectionTag` | Left-aligned label (gold rule + uppercase text) for inner-page sections. `tone="light"` on navy; `as="h3"` for sub-section titles. |
 | `SectionLabel` | Centred label with a gold rule underneath — home page sections. |
-| `SectionSubNav` | Sticky row of links between the pages of one menu group (Academics / Campus Life / Community). |
+| `SectionSubNav` | Row of links between the pages of one menu group (Academics / Campus Life / Community), right under the banner. Light, gold underline on the current page; not sticky. |
 | `AnimateInView` | Scroll reveal (`yOffset`, `xOffset`, `duration`, `delay`, `once`). Respects reduced motion. |
 | `CTAButton` | Pill buttons. |
 | `CarouselArrows` + `CarouselButton` | The original "<" ">" carousel buttons — always use these for carousels. |
@@ -157,7 +157,8 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Home (`/`) | Done |
 | About → Our Story, Gallery, News & Announcements, Contact Us | Done |
 | Admissions → Apply, Tuition & Fees, Visit Campus | Done |
-| Everything else (Academics, Campus Life, Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
+| Academics → Programmes, The School Day, School Calendar | Done |
+| Everything else (Campus Life, Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
 
 ### Consistency checklist for each page
 
@@ -177,7 +178,8 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 
 ### Route notes
 
-- School calendar: `/calender` (folder typo — don't rename without updating imports, nav and sitemap).
+- School calendar: `/calender` — events and terms load on the server (`calender-queries.ts`, ISR 5 min, refreshed by the admin calendar API). Gold backgrounds are not used for sections; closing bands use `bg-muted`.
+- The `/calender` folder name is a typo — don't rename it without updating imports, nav and sitemap.
 - News: `/news-&-announcements` (ampersand intentional).
 - Moved routes (permanent 308 redirects in `next.config.ts`): `/campus-life/school-day` → `/academics/school-day`, `/community/house-system` → `/campus-life/house-system`.
 - When adding or moving a route, update `src/app/sitemap.ts`, `public/llms.txt`, `nav-data.ts`, the relevant sub-nav and the page's `openGraph.url`.
