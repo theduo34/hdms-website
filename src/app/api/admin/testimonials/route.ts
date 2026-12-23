@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 import { z } from 'zod'
 
@@ -17,6 +18,12 @@ const createSchema = z.object({
   is_active:   z.boolean().optional(),
   sort_order:  z.number().int().optional(),
 })
+
+/** Pages that show testimonials: refresh them after any change. */
+function revalidateTestimonials() {
+  revalidatePath('/')
+  revalidatePath('/community/parents')
+}
 
 export async function GET(req: NextRequest) {
   const { db, err, json } = await apiGuard(req, 'testimonials', 'read')
@@ -63,6 +70,7 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateTestimonials()
   return json!(data, 201)
 }
 
@@ -85,6 +93,7 @@ export async function PATCH(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateTestimonials()
   return json!(data)
 }
 
@@ -97,5 +106,6 @@ export async function DELETE(req: NextRequest) {
 
   const { error } = await db!.from('parent_testimonials').delete().eq('id', id)
   if (error) return json!({ error: error.message }, 500)
+  revalidateTestimonials()
   return json!({ success: true })
 }

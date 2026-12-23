@@ -1,38 +1,18 @@
-"use client"
+import { servicePhilosophyQuote } from "./community"
 
-import { useService } from "@/hooks/use-community"
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
-
+/** The service philosophy as a large serif quote. */
 export function ServicePhilosophySection() {
-  const { quote } = useService()
-
   return (
-    <section aria-label="Service philosophy quote" className="section-container bg-white">
-      <AnimateInView yOffset={20} duration={0.8}>
-        <div
-          className="font-black italic leading-none select-none text-secondary/12 -mb-8"
-          style={{ ...headingStyle, fontSize: "clamp(8rem, 20vw, 16rem)", lineHeight: 0.8 }}
-          aria-hidden
-        >
-          &ldquo;
-        </div>
-
+    <section aria-label="Service philosophy quote" className="site-container page-section">
+      <figure className="max-w-5xl">
         <blockquote>
-          <p
-            className="font-black italic text-primary leading-[1.0] tracking-[-0.02em]"
-            style={{ ...headingStyle, fontSize: "clamp(1.8rem, 4vw, 3.5rem)" }}
-          >
-            {quote}
-          </p>
-
-          <footer className="mt-10">
-            <p className="text-[0.62rem] tracking-[0.3em] uppercase font-bold">
-              HDM Service and Outreach Philosophy
-            </p>
-          </footer>
+          <p className="font-display text-[clamp(1.8rem,4vw,3.3rem)] font-bold italic leading-[1.15] text-foreground">&ldquo;{servicePhilosophyQuote}&rdquo;</p>
         </blockquote>
-      </AnimateInView>
+        <figcaption className="mt-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/70">
+          <span aria-hidden="true" className="block h-px w-6 bg-secondary" />
+          HDM Service and Outreach Philosophy
+        </figcaption>
+      </figure>
     </section>
   )
 }

@@ -17,7 +17,6 @@ export function ServicePage() {
           headingLine2="Outreach."
           watermark="Service"
           description="HDM Heaven's Dew Montessori believes education must go beyond the classroom walls. We raise children who give back - to their school, their community, and their nation."
-          accentLine
         />
         <CommunitySubNav />
         <ServicePhilosophySection />

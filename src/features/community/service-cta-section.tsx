@@ -1,39 +1,24 @@
-"use client"
-
-import { AnimateInView } from "@/components/shared/animate-in-view"
 import { CTAButton } from "@/components/shared/cta-button"
-import { headingStyle } from "@/styles/font"
 
+/** Closing band on the banner grey: contact the school or join the PTA. */
 export function ServiceCTASection() {
   return (
-    <section aria-label="Service and community call to action" className="section-container bg-muted">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
-        <AnimateInView yOffset={20} duration={0.7}>
-          <h2
-            className="font-black italic text-primary leading-[0.95] tracking-[-0.02em] mb-6"
-            style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3.2rem)" }}
-          >
-            Be Part of the HDM Community.
+    <section aria-labelledby="service-cta-heading" className="bg-muted">
+      <div className="site-container page-section flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <div>
+          <h2 id="service-cta-heading" className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.1] text-foreground">
+            Be Part of the <span className="text-secondary">HDM Community.</span>
           </h2>
-          <p className="text-sm leading-relaxed max-w-md">
-            Whether you are a prospective family, a current parent, or someone who shares our values, there is a place for you at Heaven&#39;s Dew Montessori.
+          <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.75] text-foreground/75">
+            Whether you are a prospective family, a current parent, or someone who shares our values, there is a place for you at HDM Heaven&apos;s Dew Montessori.
           </p>
-        </AnimateInView>
-
-        <AnimateInView yOffset={16} delay={0.15} duration={0.6}>
-          <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-4">
-            <CTAButton href="/admissions" variant="primary">
-              Contact Us
-            </CTAButton>
-            <CTAButton
-              href="/community/parents"
-              variant="primary"
-              className="border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground"
-            >
-              Join the PTA
-            </CTAButton>
-          </div>
-        </AnimateInView>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <CTAButton href="/contact" variant="secondary">Contact Us</CTAButton>
+          <CTAButton href="/community/parents#pta" variant="outline-white" className="border-foreground/25 text-foreground hover:border-foreground/60 hover:bg-transparent hover:text-foreground">
+            Join the PTA
+          </CTAButton>
+        </div>
       </div>
     </section>
   )
