@@ -1,0 +1,20 @@
+/** Every public page, with a one-line summary. Used by llms.txt and the sitemap so the two never disagree. */
+export const SITE_PAGES: { path: string; title: string; summary: string; priority: number; changeFrequency: 'daily' | 'weekly' | 'monthly' }[] = [
+    { path: '/', title: 'Home', summary: 'Overview of the school, news, upcoming events and parent voices.', priority: 1, changeFrequency: 'weekly' },
+    { path: '/about-us', title: 'Our Story', summary: 'History, vision and mission, leadership, Montessori philosophy, houses, anthem and pledge.', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/programmes', title: 'Programmes', summary: 'Preschool, Reception & Lower Primary, Upper Primary, After School and Summer programmes: ages, hours, curriculum and classes.', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/academics/school-day', title: 'The School Day', summary: 'Daily timetable, the three-hour Montessori work cycle and meals.', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/calender', title: 'School Calendar', summary: 'Term dates, holidays, exams and school events.', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/admissions/apply', title: 'Apply', summary: 'How to apply in four steps, required documents, online application and admissions FAQs.', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/admissions/tuition', title: 'Tuition & Fees', summary: 'Indicative registration, termly and annual fees by class.', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/admissions/visit-campus', title: 'Visit Campus', summary: 'Next Open Day, booking and how to reach the admissions team.', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/campus-life/sports-and-clubs', title: 'Sports & Clubs', summary: 'Sports, physical education and after-school clubs.', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/campus-life/facilities', title: 'Facilities', summary: 'Classrooms, library, ICT lab, playground, sports field, dining hall and medical room.', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/campus-life/wellbeing', title: 'Wellbeing', summary: 'Pastoral care, health and safety, nutrition.', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/campus-life/house-system', title: 'House System', summary: 'The four houses and house activities.', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/community/parents', title: 'Parents & Families', summary: 'Parent partnership, the PTA, ways to get involved and testimonials.', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/community/service', title: 'Service & Outreach', summary: 'Community initiatives and the cultural calendar.', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/news-&-announcements', title: 'News & Announcements', summary: 'School news, announcements and term dates.', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/gallery', title: 'Gallery', summary: 'Photos, videos and event albums.', priority: 0.6, changeFrequency: 'weekly' },
+    { path: '/contact', title: 'Contact Us', summary: 'Phone, email, location, office hours and a message form.', priority: 0.7, changeFrequency: 'monthly' },
+]

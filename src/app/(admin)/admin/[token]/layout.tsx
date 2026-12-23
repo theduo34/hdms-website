@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { getCurrentAdmin } from '@/lib/admin/auth'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
 import { SessionGuard } from '@/components/admin/session-guard'
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar'
 import { Toaster } from '@/components/ui/sonner'
+
+/** The dashboard must never appear in search results or link previews. */
+export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export default async function AdminTokenLayout({
   children,
