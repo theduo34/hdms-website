@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     },
 }
 
+// Rebuilt daily so the academic year in the banner stays current
+export const revalidate = 86400
+
 import { ApplyPage } from "@/components/pages/admissions/apply-page";
 
 export default function Apply() {

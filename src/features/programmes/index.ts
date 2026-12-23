@@ -1,4 +1,8 @@
-﻿export interface CurriculumItem {
+// School photos on the CDN (the old /images/programmes/*.jpg files never existed).
+// TODO(owner): replace with a photo of each programme; After School and Summer share one for now.
+const photo = (id: string) => `https://res.cloudinary.com/dmd0h8mzp/image/upload/c_fill,ar_3:2,w_1400,q_auto,f_auto/v1/${id}`
+
+export interface CurriculumItem {
   title: string
   description: string
 }
@@ -29,6 +33,7 @@ export interface Programme {
   heading: string
   description: string
   image: string
+  imageAlt: string
   stats: ProgrammeStats
   curriculum: CurriculumItem[]
   classes: ClassInfo[]
@@ -74,7 +79,8 @@ export const programmes: Programme[] = [
     heading: "Where Learning\nBegins With Wonder",
     description:
       "Our Preschool programme is the foundation of everything we do at HDM Heaven's Dew Montessori. Designed for children aged 18 months to 5 years, it is a carefully prepared environment where the youngest learners are free to explore, discover, and grow at their own natural pace. Every activity, every material, and every interaction is intentionally designed to nurture curiosity, build confidence, and lay the groundwork for a lifetime of learning.",
-    image: "/images/programmes/preschool.jpg",
+    image: photo("home1_dw0ei5"),
+    imageAlt: "A pupil concentrating on a hands-on Montessori activity",
     stats: {
       ageRange: "18 mo – 5 yrs",
       classes: "Little Angels – Nursery",
@@ -106,7 +112,8 @@ export const programmes: Programme[] = [
     heading: "Building Strong\nFoundations",
     description:
       "Our Reception and Lower Primary programme bridges the transition from early childhood into structured learning. Children aged 5 to 9 years develop foundational literacy, numeracy, and critical thinking skills within a supportive Montessori environment. Each classroom is thoughtfully prepared to encourage independent exploration while building the academic confidence needed for higher learning.",
-    image: "/images/programmes/lower-primary.jpg",
+    image: photo("home5_iaxp6n"),
+    imageAlt: "Children working with Montessori materials in a classroom",
     stats: {
       ageRange: "5 – 9 yrs",
       classes: "Reception – Year 3",
@@ -137,7 +144,8 @@ export const programmes: Programme[] = [
     heading: "Preparing Leaders\nFor Tomorrow",
     description:
       "The Upper Primary programme at HDM Heaven's Dew Montessori is designed for students aged 9 to 12 years. At this stage, learners take on greater academic challenges, develop leadership skills, and prepare for the transition to secondary education. Our curriculum emphasizes critical thinking, collaboration, and character development alongside rigorous academic standards.",
-    image: "/images/programmes/upper-primary.jpg",
+    image: photo("Career_Day_bdnpcu"),
+    imageAlt: "Upper Primary pupils at HDM Career Day",
     stats: {
       ageRange: "9 – 12 yrs",
       classes: "Year 4 – Year 6",
@@ -167,7 +175,8 @@ export const programmes: Programme[] = [
     heading: "Beyond the\nClassroom",
     description:
       "Our After School programme extends the learning experience beyond regular school hours. Through a variety of clubs and extracurricular activities, students develop well-rounded skills, discover new interests, and build lasting friendships. Activities run on Thursdays and Fridays, offering both free and premium options to suit every family.",
-    image: "/images/programmes/after-school.jpg",
+    image: photo("home6_nogd8s"),
+    imageAlt: "Pupils taking part in an after-school activity",
     stats: {
       ageRange: "All Ages",
       classes: "Clubs & Activities",
@@ -193,7 +202,8 @@ export const programmes: Programme[] = [
     heading: "A Summer of\nDiscovery & Fun",
     description:
       "The HDM Heaven's Dew Montessori Summer Programme offers an exciting blend of academic enrichment and recreational activities during the school holidays. Open to both enrolled students and children from the wider community, our summer programme keeps young minds engaged, active, and inspired throughout the break.",
-    image: "/images/programmes/summer.jpg",
+    image: photo("home6_nogd8s"),
+    imageAlt: "Pupils playing together during a school activity",
     stats: {
       ageRange: "3 – 12 yrs",
       classes: "Mixed Groups",

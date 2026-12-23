@@ -1,68 +1,33 @@
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
+import { SectionTag } from "@/components/shared/section-tag"
 import { clubActivities } from "@/features/programmes"
-import { Check } from "lucide-react"
 
+/** After School clubs in two lists (free and premium), each with the day it runs. */
 export function ProgrammeClubsSection() {
   return (
-    <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
-      <div className="max-w-6xl mx-auto">
-        <AnimateInView yOffset={20}>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[2px] rounded-full bg-secondary" />
-            <span className="text-[10px] tracking-[0.3em] font-bold text-secondary">
-              CLUB ACTIVITIES
-            </span>
+    <section aria-labelledby="clubs-heading" className="page-section border-t border-border">
+      <div className="section-head">
+        <SectionTag label="Club Activities" />
+        <h2 id="clubs-heading" className="section-title">
+          Club <span className="text-secondary">Activities</span>
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+        {clubActivities.map((category) => (
+          <div key={category.title}>
+            <div className="mb-3 flex items-baseline justify-between gap-4">
+              <h3 className="font-display text-[1.6rem] font-bold leading-tight text-foreground">{category.title}</h3>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-foreground/60">{category.day}</p>
+            </div>
+            <ul className="border-t border-border">
+              {category.clubs.map((club) => (
+                <li key={club.name} className="border-b border-border py-4">
+                  <p className="font-heading text-[1.05rem] font-semibold text-foreground">{club.name}</p>
+                  <p className="mt-0.5 text-[0.95rem] leading-[1.6] text-foreground/70">{club.description}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-        </AnimateInView>
-
-        <AnimateInView yOffset={20} delay={0.1}>
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.1] mb-12 text-foreground"
-            style={headingStyle}
-          >
-            Club{" "}
-            <span style={{ fontStyle: "italic" }} className="text-secondary-foreground">
-              Activities
-            </span>
-          </h2>
-        </AnimateInView>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {clubActivities.map((category, catIndex) => (
-            <AnimateInView key={category.title} yOffset={20} delay={catIndex * 0.1}>
-              <div className="rounded-xl border border-border bg-card p-6 md:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary text-primary-foreground">
-                    {category.day}
-                  </span>
-                  <h3
-                    className="text-xl sm:text-2xl font-black text-foreground"
-                    style={headingStyle}
-                  >
-                    {category.title}
-                  </h3>
-                </div>
-
-                <div className="space-y-5">
-                  {category.clubs.map((club) => (
-                    <div key={club.name} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-secondary" />
-                      <div>
-                        <p className="text-sm sm:text-base font-bold text-foreground">
-                          {club.name}
-                        </p>
-                        <p className="text-xs sm:text-sm text-muted-foreground">
-                          {club.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </AnimateInView>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
   )

@@ -1,51 +1,24 @@
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
-import type { CurriculumItem } from "@/features/programmes"
+import { SectionTag } from "@/components/shared/section-tag"
+import type { Programme } from "@/features/programmes"
 
-type Props = {
-  curriculum: CurriculumItem[]
-}
-
-export function ProgrammeCurriculumSection({ curriculum }: Props) {
+/** What the programme covers: subject and a sentence each, in three columns of plain text. */
+export function ProgrammeCurriculumSection({ programme }: { programme: Programme }) {
   return (
-    <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
-      <div className="max-w-6xl mx-auto">
-        <AnimateInView yOffset={20}>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[2px] rounded-full bg-secondary" />
-            <span className="text-[10px] tracking-[0.3em] font-bold text-secondary">
-              CURRICULUM
-            </span>
-          </div>
-        </AnimateInView>
-
-        <AnimateInView yOffset={20} delay={0.1}>
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.1] mb-12 text-foreground"
-            style={headingStyle}
-          >
-            What Your Child{" "}
-            <span style={{ fontStyle: "italic" }} className="text-secondary-foreground">
-              Will Explore
-            </span>
-          </h2>
-        </AnimateInView>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-          {curriculum.map((item, i) => (
-            <AnimateInView key={item.title} yOffset={15} delay={i * 0.06}>
-              <div className="py-4 border-t border-border">
-                <h3 className="text-sm sm:text-base font-bold text-foreground mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </AnimateInView>
-          ))}
-        </div>
+    <section aria-labelledby={`${programme.id}-curriculum`} className="page-section border-t border-border">
+      <div className="section-head">
+        <SectionTag label="Curriculum" />
+        <h2 id={`${programme.id}-curriculum`} className="section-title">
+          What Your Child <span className="text-secondary">Will Explore</span>
+        </h2>
       </div>
+      <ul className="grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+        {programme.curriculum.map((item) => (
+          <li key={item.title} className="border-t border-border py-6">
+            <h3 className="mb-2 font-heading text-[1.1rem] font-semibold tracking-tight text-foreground">{item.title}</h3>
+            <p className="text-[0.98rem] leading-[1.7] text-foreground/75">{item.description}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

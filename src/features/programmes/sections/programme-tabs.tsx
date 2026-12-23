@@ -1,69 +1,71 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "motion/react"
-import { programmes } from "@/features/programmes"
-import { ProgrammeDetailSection } from "./programme-detail-section"
-import { ProgrammeStatsBar } from "./programme-stats-bar"
-import { ProgrammeCurriculumSection } from "./programme-curriculum-section"
-import { ProgrammeClassesSection } from "./programme-classes-section"
-import { ProgrammeClubsSection } from "./programme-clubs-section"
-import { ProgrammeCtaSection } from "./programme-cta-section"
+import { useEffect, useState, type ReactNode } from "react"
+import { LayoutGroup, motion } from "motion/react"
+import { cn } from "@/lib/utils"
 
-export function ProgrammeTabs() {
-  const [activeTab, setActiveTab] = useState(0)
-  const current = programmes[activeTab]
+type Tab = { id: string; label: string }
+
+/**
+ * Programme switcher. Every panel is already in the page (server-rendered, good for search); the tabs
+ * show one at a time. The chosen programme goes in the address (#upper-primary) so it can be shared.
+ */
+export function ProgrammeTabs({ tabs, panels }: { tabs: Tab[]; panels: ReactNode[] }) {
+  const [active, setActive] = useState(0)
+
+  // Open the programme named in the address, if any
+  useEffect(() => {
+    const fromHash = tabs.findIndex((t) => `#${t.id}` === window.location.hash)
+    if (fromHash > 0) setActive(fromHash)
+  }, [tabs])
+
+  const choose = (i: number) => {
+    setActive(i)
+    window.history.replaceState(null, "", `#${tabs[i].id}`)
+  }
 
   return (
     <>
-      {/* Tab Bar */}
-      <nav className="sticky top-0 z-30 bg-background border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <div className="flex overflow-x-auto scrollbar-hide gap-1">
-            {programmes.map((prog, i) => (
-              <button
-                key={prog.id}
-                onClick={() => setActiveTab(i)}
-                className={`
-                  relative whitespace-nowrap px-4 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors
-                  ${
-                    i === activeTab
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }
-                `}
-              >
-                {prog.tabLabel}
-                {i === activeTab && (
-                  <motion.span
-                    layoutId="tab-underline"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-secondary"
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                )}
-              </button>
-            ))}
+      <div className="site-container pt-8 md:pt-10">
+        <LayoutGroup id="programme-tabs">
+          <div role="tablist" aria-label="Programmes" className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {tabs.map((tab, i) => {
+              const selected = i === active
+              return (
+                <button
+                  key={tab.id}
+                  id={`tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`panel-${tab.id}`}
+                  onClick={() => choose(i)}
+                  className={cn(
+                    "relative flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
+                    selected ? "text-secondary-foreground" : "bg-muted text-foreground/70 hover:text-foreground",
+                  )}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="programme-tab-pill"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-secondary"
+                      transition={{ type: "spring", bounce: 0.18, duration: 0.5 }}
+                    />
+                  )}
+                  <span className="relative">{tab.label}</span>
+                </button>
+              )
+            })}
           </div>
-        </div>
-      </nav>
+        </LayoutGroup>
+      </div>
 
-      {/* Tab Content */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <ProgrammeDetailSection programme={current} />
-          <ProgrammeStatsBar stats={current.stats} />
-          <ProgrammeCurriculumSection curriculum={current.curriculum} />
-          <ProgrammeClassesSection classes={current.classes} />
-          {current.id === "after-school" && <ProgrammeClubsSection />}
-          <ProgrammeCtaSection programme={current} />
-        </motion.div>
-      </AnimatePresence>
+      {panels.map((panel, i) => (
+        <div key={tabs[i].id} id={`panel-${tabs[i].id}`} role="tabpanel" aria-labelledby={`tab-${tabs[i].id}`} hidden={i !== active}>
+          {panel}
+        </div>
+      ))}
     </>
   )
 }
