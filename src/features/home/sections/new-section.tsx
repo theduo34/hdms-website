@@ -47,7 +47,7 @@ export function NewsSection({
           <Carousel opts={{ align: "start", loop: posts.length > 2 }} aria-label="Latest news">
             <div className="grid grid-cols-1 items-start gap-12 md:ms-16 lg:grid-cols-[260px_1fr]">
               <div className="flex items-center justify-center">
-                <h2 id="news-heading" className="section-title text-center text-primary-foreground">
+                <h2 id="news-heading" className="section-title uppercase text-center text-primary-foreground">
                   Latest News
                 </h2>
               </div>
@@ -70,7 +70,7 @@ export function NewsSection({
           </Carousel>
         ) : (
           <div className="text-center">
-            <h2 id="news-heading" className="section-title text-primary-foreground">
+            <h2 id="news-heading" className="section-title uppercase text-primary-foreground">
               Latest News
             </h2>
             <Link href="/news-&-announcements" className="mt-6 inline-block text-sm font-bold text-secondary underline underline-offset-4">

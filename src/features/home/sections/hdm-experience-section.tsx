@@ -22,7 +22,7 @@ export function HdmExperienceSection() {
             <Carousel opts={{ align: "start", loop: true }} aria-label="The HDM experience" className="relative z-10">
                 <div className="section-left flex flex-col items-center gap-12 md:flex-row md:items-start">
                     <AnimateInView xOffset={-50} yOffset={0} duration={1} once className="shrink-0 md:w-[24rem] md:pt-4">
-                        <h2 id="experience-heading" className="section-title mb-6 text-center md:text-start">
+                        <h2 id="experience-heading" className="section-title uppercase mb-6 text-center md:text-start">
                             The world is yours
                         </h2>
                         <p className="mx-auto max-w-sm text-center text-[15px] font-medium leading-relaxed text-foreground/80 md:mx-0 md:text-start">
