@@ -25,5 +25,6 @@ export function getAcademicYear() {
   const now = new Date()
   const year = now.getFullYear()
   const startYear = now.getMonth() >= 8 ? year : year - 1
-  return { label: `Academic Year ${year - 1 } / ${year}`, endYear: startYear  }
+  // The school year starts in September: Dec 2026 → 2026 / 2027, May 2027 → 2026 / 2027
+  return { label: `Academic Year ${startYear} / ${startYear + 1}`, endYear: startYear + 1 }
 }
