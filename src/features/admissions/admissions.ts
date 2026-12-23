@@ -57,30 +57,36 @@ export const requirementsParent = [
     'Emergency contact details for at least two persons',
 ]
 
+/** Class names as on the Programmes page (plus Year 7 / JHS 1). */
 export const programmeOptions = [
-    'Toddler Programme (18 months – 3 years)',
-    'Nursery (3 – 4 years)',
-    'Kindergarten 1 (4 – 5 years)',
-    'Kindergarten 2 (5 – 6 years)',
-    'Primary 1 (Year 1)',
-    'Primary 2 (Year 2)',
-    'Primary 3 (Year 3)',
-    'Primary 4 (Year 4)',
-    'Primary 5 (Year 5)',
-    'Primary 6 (Year 6)',
+    'Little Angels',
+    'Play Group Gold',
+    'Play Group Pearl',
+    'Nursery 1',
+    'Nursery 2',
+    'Reception',
+    'Year 1',
+    'Year 2',
+    'Year 3',
+    'Year 4',
+    'Year 5',
+    'Year 6',
+    'Year 7 (JHS 1)',
 ]
 
+// TODO(owner): confirm which fee applies to which class - the figures were written for
+// Toddler / Nursery / Kindergarten / Primary and are mapped to the class names unchanged.
 export const feesData = [
-    { programme: 'Toddler',      range: '18 months – 3 yrs', registration: 'GHS 500', termly: 'GHS 1,800', annual: 'GHS 5,400' },
-    { programme: 'Nursery',      range: '3 – 4 years',        registration: 'GHS 500', termly: 'GHS 2,000', annual: 'GHS 6,000' },
-    { programme: 'Kindergarten', range: '4 – 6 years',        registration: 'GHS 500', termly: 'GHS 2,200', annual: 'GHS 6,600' },
-    { programme: 'Primary',      range: 'Years 1 – 6',        registration: 'GHS 600', termly: 'GHS 2,400', annual: 'GHS 7,200' },
+    { programme: 'Little Angels & Play Group', range: '18 months – 3 yrs', registration: 'GHS 500', termly: 'GHS 1,800', annual: 'GHS 5,400' },
+    { programme: 'Nursery 1 – 2',              range: '3 – 4 years',        registration: 'GHS 500', termly: 'GHS 2,000', annual: 'GHS 6,000' },
+    { programme: 'Reception',                  range: '4 – 6 years',        registration: 'GHS 500', termly: 'GHS 2,200', annual: 'GHS 6,600' },
+    { programme: 'Year 1 – Year 6',            range: 'Primary',            registration: 'GHS 600', termly: 'GHS 2,400', annual: 'GHS 7,200' },
 ]
 
 export const faqs = [
     {
         question: 'At what age can my child start at HDM?',
-        answer: "We welcome children from 18 months in our Toddler Programme. Our earliest intake is for children who have reached 18 months by the start of the academic term they are applying for.",
+        answer: "We welcome children from 18 months in our Little Angels class. Our earliest intake is for children who have reached 18 months by the start of the academic term they are applying for.",
     },
     {
         question: 'Is there an admissions test or assessment?',
