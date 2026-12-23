@@ -81,6 +81,8 @@ The header is `position: fixed` (56px phones, 72px from `md`). Anything sticky m
 | `text-secondary-foreground` | Near-black text on gold |
 | `bg-muted` | Light grey cards / page header |
 
+Header, footer and the filter bars that replace the header are solid `bg-primary` (no transparency) so their navy matches.
+
 Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/brand-tones.ts`.
 
 ### Typography
@@ -160,7 +162,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Admissions → Apply, Tuition & Fees, Visit Campus | Done |
 | Academics → Programmes, The School Day, School Calendar | Done |
 | Campus Life → Sports & Clubs, Facilities, Wellbeing, House System | Done |
-| Community → Parents & Families, Service & Outreach (Events links to the calendar) | Done |
+| Community → Parents & Families, Service & Outreach | Done |
 
 ### Consistency checklist for each page
 
