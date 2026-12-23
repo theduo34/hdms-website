@@ -88,6 +88,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 ### Typography
 
 - **Titles (owner's choice, Dec 2026):** serif. `section-title` utility — Georgia via `font-display` (`--font-display`), bold 700, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`. Other big titles (article headline, "You might also like") use `font-display font-bold`.
+- **Home section titles** are always CAPITALS: add `uppercase` next to `section-title` (don't retype the words).
 - **Page banners (`PageHeader`):** serif bold like the live site: line one italic, line two gold, gold accent line bottom-left (on by default).
 - **Card / sub headings:** `font-heading font-semibold tracking-tight`.
 - **Small labels:** `text-[11px] font-bold uppercase tracking-[0.3em]` (never smaller than 10px).
@@ -120,7 +121,8 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | `AnimateInView` | Scroll reveal (`yOffset`, `xOffset`, `duration`, `delay`, `once`). Respects reduced motion. |
 | `CTAButton` | Pill buttons. |
 | `CarouselArrows` + `CarouselButton` | The original "<" ">" carousel buttons — always use these for carousels. |
-| `FormDialog` | Button that opens a form: centred dialog on laptops, bottom sheet on phones. Use for every public form. |
+| `ResponsiveDialog` | **The only pop-up shell** (public site and admin): centred dialog on laptops, bottom sheet on phones, never taller than `80dvh`. Title stays fixed, content scrolls. Never build a pop-up from `ui/dialog` or `ui/sheet` directly. Delete confirmations keep `AlertDialog`; the gallery lightbox and mobile menu are full-screen by design. |
+| `FormDialog` | Button that opens a form in `ResponsiveDialog`. Use for every public form. |
 | `FormInput` / `FormSelect` / `FormTextarea` (`FormField.tsx`) | Labelled fields; `look="rounded"` for the grey pill style (gold border on focus). Pair with `useSimpleForm` + `sendContactMessage` (`src/hooks/use-simple-form.ts`), `FormSuccess`, `FormError`. |
 | `HDMLetters` | Background watermark at `opacity-[0.04]` in dark sections. |
 
@@ -146,7 +148,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
 - **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
-- **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen navy drawer sliding from the top, numbered big titles. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and gold text, and its group opens automatically.
+- **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen white drawer sliding from the top, with a navy top bar that matches the header, and numbered big titles in near-black. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and bold near-black text (gold text is unreadable on white), its group title has a gold underline, and the group opens automatically.
 - Header: transparent over the home hero at the top, navy with blur otherwise. Gold "Apply now" button (`/admissions/apply`) in the header and mobile menu. The home hero has no buttons.
 
 ---
