@@ -33,19 +33,20 @@ export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: St
 
         <motion.div
           style={reduceMotion ? undefined : { y: yText, opacity: opacityText }}
-          className="relative z-10 mx-auto -mt-6 flex w-full max-w-7xl md:-mt-4 flex-col items-center justify-center px-6 text-center md:px-12"
+          className="relative z-10 mx-auto -mt-6 flex w-full max-w-7xl md:-mt-4 flex-col items-center justify-center px-4 text-center md:px-12"
         >
+          {/* Always two lines ("where the dew" / "of heaven falls…"): the size scales with the screen width so a line never wraps. */}
           {/* Rendered visible on first paint: the headline is part of the page's main content (LCP). */}
           <h1
             id="hero-heading"
-            className="flex flex-col items-center gap-2 font-display text-[clamp(2.4rem,5vw,5.75rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(3rem,7vw,6.5rem)]"
+            className="flex flex-col items-center gap-2 font-display text-[clamp(1.5rem,8vw,5.75rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(3rem,7vw,6.5rem)]"
           >
-            <span className="flex flex-row flex-wrap justify-center gap-[clamp(0.5rem,1.5vw,1rem)]">
+            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.5rem,1.5vw,1rem)]">
               <span className="text-secondary">where</span>
               <span>the</span>
               <span className="text-secondary">dew</span>
             </span>
-            <span className="flex flex-row flex-wrap justify-center gap-[clamp(0.5rem,1.5vw,1rem)]">
+            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.5rem,1.5vw,1rem)]">
               <span>of</span>
               <span className="text-secondary">heaven</span>
               <span>
@@ -55,7 +56,8 @@ export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: St
             </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-base font-medium tracking-wide text-primary-foreground/90 md:mt-10 md:text-lg lg:text-xl">
+          {/* Two balanced lines: at most ~46 characters a line, and on phones the size scales with the screen so it still fits in two */}
+          <p className="mt-8 max-w-[46ch] text-balance text-[clamp(0.8125rem,3.7vw,1.25rem)] font-medium tracking-wide text-primary-foreground/90 md:mt-10 md:text-lg lg:text-xl">
             A Private Montessori School nurturing young minds with Faith, Diligence, and Excellence.
           </p>
 
