@@ -88,6 +88,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 ### Typography
 
 - **Titles (owner's choice, Dec 2026):** serif. `section-title` utility — Georgia via `font-display` (`--font-display`), bold 700, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`. Other big titles (article headline, "You might also like") use `font-display font-bold`.
+- **Go easy on navy (owner's choice):** no full-width navy sections on the home page. Use `bg-background` / `bg-muted`; navy is for the header, footer, buttons and single cards.
 - **Home section titles** are always CAPITALS: add `uppercase` next to `section-title` (don't retype the words).
 - **Page banners (`PageHeader`):** serif bold like the live site: line one italic, line two gold, gold accent line bottom-left (on by default).
 - **Card / sub headings:** `font-heading font-semibold tracking-tight`.
@@ -119,7 +120,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | `SectionLabel` | Centred label with a gold rule underneath — home page sections. |
 | `SectionSubNav` | Row of links between the pages of one menu group (Academics / Campus Life / Community), right under the banner. Light, gold underline on the current page; not sticky. |
 | `AnimateInView` | Scroll reveal (`yOffset`, `xOffset`, `duration`, `delay`, `once`). Respects reduced motion. |
-| `CTAButton` | Pill buttons. |
+| `CTAButton` | Pill buttons. On light sections use `variant="outline"` (navy outline, e.g. "View Full Calendar"). |
 | `CarouselArrows` + `CarouselButton` | The original "<" ">" carousel buttons — always use these for carousels. |
 | `ResponsiveDialog` | **The only pop-up shell** (public site and admin): centred dialog on laptops, bottom sheet on phones, never taller than `80dvh`. Title stays fixed, content scrolls. Never build a pop-up from `ui/dialog` or `ui/sheet` directly. Delete confirmations keep `AlertDialog`; the gallery lightbox and mobile menu are full-screen by design. |
 | `FormDialog` | Button that opens a form in `ResponsiveDialog`. Use for every public form. |
@@ -146,7 +147,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Campus Life | Sports & Clubs, Facilities, Wellbeing, House System (`/campus-life/house-system`) |
 | Community | Parents & Families, Service & Outreach |
 
-- **Footer hover** (`.site-footer` in `globals.css`, CSS only): on hover the navy panel draws in and gold shows left, right and bottom. At rest no gold shows, except on touch screens. Owner's choice: keep it.
+- **Footer hover** (`.site-footer` in `globals.css`, CSS only): on hover the navy panel draws in and gold shows left, right and bottom. At rest no gold shows, on phones too (a tap on the footer reveals it). Owner's choice: keep it.
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
 - **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text is gold. The dropdown is white with near-black text; its current item has a gold bar and bold text. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
 - **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen white drawer sliding from the top, with a navy top bar that matches the header, and numbered big titles in near-black. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and bold near-black text (gold text is unreadable on white), its group title has a gold underline, and the group opens automatically.
