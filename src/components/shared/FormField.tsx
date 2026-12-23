@@ -29,7 +29,7 @@ export const FormInput = forwardRef<HTMLInputElement, React.ComponentProps<'inpu
         const autoId = useId()
         const fieldId = id ?? autoId
         return (
-            <div className="flex flex-col gap-2">
+            <div className="min-w-0 flex flex-col gap-2">
                 <label htmlFor={fieldId} className={LABEL}>{label}</label>
                 <Input
                     ref={ref}

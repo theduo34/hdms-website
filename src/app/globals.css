@@ -296,6 +296,26 @@
     @apply w-full px-4 py-4 sm:px-6 sm:py-6 max-w-7xl mx-auto;
   }
 
+  /* iPhones draw date/time fields as a native control with its own width and height, so they
+     overflow and don't match the other fields. Turn that off so they size like any other input. */
+  input[type="date"],
+  input[type="time"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* Only iPhone/iPad Safari supports this property, so other browsers keep their picker icon */
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"],
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="time"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
   /* Push native date/time picker icon to the far right of the input */
   input[type="date"]::-webkit-calendar-picker-indicator,
   input[type="time"]::-webkit-calendar-picker-indicator {
