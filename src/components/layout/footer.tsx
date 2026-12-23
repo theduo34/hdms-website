@@ -9,7 +9,7 @@ const link = "rounded-sm transition-opacity hover:opacity-75 focus-visible:outli
 /**
  * Site footer. A server component: no JavaScript except the small "Back to top" button.
  * On hover the navy panel draws in and the gold behind it shows on the left, right and bottom
- * (`.site-footer` in globals.css). Touch screens have no hover, so they always show the gold strip.
+ * (`.site-footer` in globals.css). On phones a tap on the footer does the same.
  */
 export function Footer() {
     return (
