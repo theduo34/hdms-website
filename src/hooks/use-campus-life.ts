@@ -1,7 +1,4 @@
 import {
-  schoolDaySchedule,
-  workCyclePillars,
-  mealsInfo,
   sportsActivities,
   learningSpaces,
   outdoorSpaces,
@@ -10,14 +7,6 @@ import {
   healthFacts,
   nutritionFacts,
 } from '@/features/campus-life/campus-life'
-
-export function useSchoolDay() {
-  return {
-    schedule: schoolDaySchedule,
-    pillars: workCyclePillars,
-    meals: mealsInfo,
-  }
-}
 
 export function useSportsClubs() {
   return {

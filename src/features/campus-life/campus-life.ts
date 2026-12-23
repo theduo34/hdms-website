@@ -1,9 +1,3 @@
-export const schoolDaySideNavSections = [
-    {id: 'schedule', label: 'Daily Schedule'},
-    {id: 'work-cycle', label: 'Work Cycle'},
-    {id: 'meals', label: 'Meals'},
-]
-
 export const sportsSideNavSections = [
     {id: 'sports', label: 'Sports & PE'},
     {id: 'clubs', label: 'After-School Clubs'},
