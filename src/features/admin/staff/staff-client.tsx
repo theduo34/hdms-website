@@ -22,9 +22,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription,
 } from '@/components/ui/form'
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
-} from '@/components/ui/dialog'
+import { DialogFooter } from '@/components/ui/dialog'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -391,110 +390,108 @@ export function StaffClient() {
         )}
       </main>
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>{editingId ? 'Edit Staff Member' : 'Add Staff Member'}</DialogTitle>
-            <DialogDescription>
-              {editingId ? 'Update this staff member\'s details.' : 'Add a new teacher or staff member to the directory.'}
-            </DialogDescription>
-          </DialogHeader>
-
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-2">
-              <div className="grid grid-cols-2 gap-3">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Full Name *</FormLabel>
-                      <FormControl>
-                        <Input {...field} placeholder="Mrs. Ama Asante" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="role"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Role / Title *</FormLabel>
-                      <FormControl>
-                        <Input {...field} placeholder="Class Teacher" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
+      <ResponsiveDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        title={editingId ? 'Edit Staff Member' : 'Add Staff Member'}
+        description={editingId ? 'Update this staff member\'s details.' : 'Add a new teacher or staff member to the directory.'}
+        showDescription
+        size="sm"
+      >
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-2">
+            <div className="grid grid-cols-2 gap-3">
               <FormField
                 control={form.control}
-                name="department"
+                name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Department</FormLabel>
+                    <FormLabel>Full Name *</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="e.g. Preschool, Upper Primary, Administration" />
+                      <Input {...field} placeholder="Mrs. Ama Asante" />
                     </FormControl>
-                    <FormDescription className="text-[11px]">
-                      Used for grouping and filtering on the website.
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
-                name="bio"
+                name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Bio</FormLabel>
+                    <FormLabel>Role / Title *</FormLabel>
                     <FormControl>
-                      <Textarea {...field} rows={3} placeholder="Short biography shown on the About page…" />
+                      <Input {...field} placeholder="Class Teacher" />
                     </FormControl>
-                    <FormDescription className="text-right text-[11px]">
-                      {field.value.length} characters
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+            </div>
 
-              <FormField
-                control={form.control}
-                name="is_active"
-                render={({ field }) => (
-                  <FormItem className="flex items-center gap-3 rounded-lg border border-border p-3">
-                    <FormControl>
-                      <Switch checked={field.value} onCheckedChange={field.onChange} id="staff-active" />
-                    </FormControl>
-                    <div>
-                      <FormLabel htmlFor="staff-active" className="cursor-pointer !mt-0 font-medium">
-                        Active
-                      </FormLabel>
-                      <p className="text-xs text-muted-foreground">Visible on the public website</p>
-                    </div>
-                  </FormItem>
-                )}
-              />
+            <FormField
+              control={form.control}
+              name="department"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Department</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g. Preschool, Upper Primary, Administration" />
+                  </FormControl>
+                  <FormDescription className="text-[11px]">
+                    Used for grouping and filtering on the website.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <DialogFooter className="pt-2">
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting
-                    ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
-                    : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update' : 'Add Member'}</>}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
+            <FormField
+              control={form.control}
+              name="bio"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Bio</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={3} placeholder="Short biography shown on the About page…" />
+                  </FormControl>
+                  <FormDescription className="text-right text-[11px]">
+                    {field.value.length} characters
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="is_active"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-3 rounded-lg border border-border p-3">
+                  <FormControl>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} id="staff-active" />
+                  </FormControl>
+                  <div>
+                    <FormLabel htmlFor="staff-active" className="cursor-pointer !mt-0 font-medium">
+                      Active
+                    </FormLabel>
+                    <p className="text-xs text-muted-foreground">Visible on the public website</p>
+                  </div>
+                </FormItem>
+              )}
+            />
+
+            <DialogFooter className="pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                  ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
+                  : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update' : 'Add Member'}</>}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </ResponsiveDialog>
     </>
   )
 }

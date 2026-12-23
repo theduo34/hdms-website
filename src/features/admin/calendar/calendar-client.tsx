@@ -19,7 +19,7 @@ import { Switch } from '@/components/ui/switch'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -590,24 +590,21 @@ export function CalendarClient() {
         </Tabs>
       </main>
 
-      <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditingEvent(null) }}>
-        <DialogContent className="max-w-lg flex flex-col max-h-[90vh]">
-          <DialogHeader className="flex-shrink-0">
-            <DialogTitle>{editingEvent ? 'Edit Event' : 'New Calendar Event'}</DialogTitle>
-            <DialogDescription>
-              {editingEvent ? 'Update the details for this event.' : 'Add a new event to the academic calendar.'}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="overflow-y-auto flex-1 pr-1 -mr-1">
-            <EventForm
-              key={editingEvent?.id ?? 'new'}
-              defaultValues={editingEvent ?? {}}
-              onSave={saveEvent}
-              onCancel={() => { setDialogOpen(false); setEditingEvent(null) }}
-            />
-          </div>
-        </DialogContent>
-      </Dialog>
+      <ResponsiveDialog
+        open={dialogOpen}
+        onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditingEvent(null) }}
+        title={editingEvent ? 'Edit Event' : 'New Calendar Event'}
+        description={editingEvent ? 'Update the details for this event.' : 'Add a new event to the academic calendar.'}
+        showDescription
+        size="md"
+      >
+        <EventForm
+          key={editingEvent?.id ?? 'new'}
+          defaultValues={editingEvent ?? {}}
+          onSave={saveEvent}
+          onCancel={() => { setDialogOpen(false); setEditingEvent(null) }}
+        />
+      </ResponsiveDialog>
     </>
   )
 }

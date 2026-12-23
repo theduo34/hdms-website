@@ -2,9 +2,7 @@
 
 import { useState, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { useIsMobile } from '@/hooks/use-mobile'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import { cn } from '@/lib/utils'
 
 const TRIGGER = {
@@ -27,11 +25,10 @@ interface Props {
 }
 
 /**
- * A button that opens a form: a centred pop-up on laptops and tablets, a panel that slides up
- * from the bottom on phones (like aimsachieversnetwork.com). Used by Contact and Admissions.
+ * A button that opens a form in the shared pop-up (`ResponsiveDialog`: dialog on laptops, bottom
+ * sheet on phones). Used by Contact and Admissions.
  */
 export function FormDialog({ triggerLabel, triggerVariant = 'secondary', triggerClassName, label, title, description, children }: Props) {
-    const isMobile = useIsMobile()
     const [open, setOpen] = useState(false)
 
     const trigger = (
@@ -48,36 +45,17 @@ export function FormDialog({ triggerLabel, triggerVariant = 'secondary', trigger
         </button>
     )
 
-    const Title = isMobile ? SheetTitle : DialogTitle
-    const Description = isMobile ? SheetDescription : DialogDescription
-    const heading = (
-        <div className="mb-6 pr-10">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/60">{label}</p>
-            <Title className="font-display text-[1.75rem] font-bold leading-tight text-foreground md:text-[2rem]">{title}</Title>
-            <Description className="sr-only">{description}</Description>
-        </div>
-    )
-
-    if (isMobile) {
-        return (
-            <Sheet open={open} onOpenChange={setOpen}>
-                <SheetTrigger asChild>{trigger}</SheetTrigger>
-                <SheetContent side="bottom" className="max-h-[92dvh] overflow-y-auto rounded-t-3xl px-5 pb-8 pt-4">
-                    <span aria-hidden="true" className="mx-auto mb-5 block h-1.5 w-12 rounded-full bg-foreground/15" />
-                    {heading}
-                    {children}
-                </SheetContent>
-            </Sheet>
-        )
-    }
-
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>{trigger}</DialogTrigger>
-            <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-3xl p-8 sm:max-w-2xl md:p-10">
-                {heading}
-                {children}
-            </DialogContent>
-        </Dialog>
+        <ResponsiveDialog
+            open={open}
+            onOpenChange={setOpen}
+            trigger={trigger}
+            label={label}
+            title={title}
+            description={description}
+            size="lg"
+        >
+            {children}
+        </ResponsiveDialog>
     )
 }

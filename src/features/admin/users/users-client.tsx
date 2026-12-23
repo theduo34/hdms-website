@@ -18,7 +18,8 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
+import { DialogFooter } from '@/components/ui/dialog'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -279,26 +280,61 @@ export function UsersClient() {
         )}
       </main>
 
-      <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>Invite Admin</DialogTitle>
-            <DialogDescription>
-              An email invitation will be sent. The account starts unverified — verify it after they accept.
-            </DialogDescription>
-          </DialogHeader>
+      <ResponsiveDialog
+        open={inviteOpen}
+        onOpenChange={setInviteOpen}
+        title="Invite Admin"
+        description="An email invitation will be sent. The account starts unverified — verify it after they accept."
+        showDescription
+        size="sm"
+      >
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onInvite)} className="space-y-4 py-1">
+            <FormField
+              control={form.control}
+              name="display_name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Full Name *</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g. Mrs. Ama Asante" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onInvite)} className="space-y-4 py-1">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address *</FormLabel>
+                  <FormControl>
+                    <Input type="email" {...field} placeholder="user@hdm.edu.gh" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-3">
               <FormField
                 control={form.control}
-                name="display_name"
+                name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name *</FormLabel>
-                    <FormControl>
-                      <Input {...field} placeholder="e.g. Mrs. Ama Asante" />
-                    </FormControl>
+                    <FormLabel>Role *</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {allowedRoles.map((r) => (
+                          <SelectItem key={r} value={r}>{ROLE_CONFIG[r].label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -306,80 +342,43 @@ export function UsersClient() {
 
               <FormField
                 control={form.control}
-                name="email"
+                name="department_tag"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Address *</FormLabel>
-                    <FormControl>
-                      <Input type="email" {...field} placeholder="user@hdm.edu.gh" />
-                    </FormControl>
+                    <FormLabel>Department *</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {DEPARTMENT_TAGS.map((d) => (
+                          <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+            </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <FormField
-                  control={form.control}
-                  name="role"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Role *</FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <FormControl>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {allowedRoles.map((r) => (
-                            <SelectItem key={r} value={r}>{ROLE_CONFIG[r].label}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+            <FormDescription className="text-[11px]">
+              {ROLE_CONFIG[watchedRole as AdminRole]?.description}
+            </FormDescription>
 
-                <FormField
-                  control={form.control}
-                  name="department_tag"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Department *</FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <FormControl>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {DEPARTMENT_TAGS.map((d) => (
-                            <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <FormDescription className="text-[11px]">
-                {ROLE_CONFIG[watchedRole as AdminRole]?.description}
-              </FormDescription>
-
-              <DialogFooter className="pt-2">
-                <Button type="button" variant="outline" onClick={() => setInviteOpen(false)}>
-                  Cancel
-                </Button>
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting
-                    ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Sending...</>
-                    : <><Mail className="w-3.5 h-3.5 mr-2" /> Send Invitation</>}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
+            <DialogFooter className="pt-2">
+              <Button type="button" variant="outline" onClick={() => setInviteOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                  ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Sending...</>
+                  : <><Mail className="w-3.5 h-3.5 mr-2" /> Send Invitation</>}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </ResponsiveDialog>
     </>
   )
 }

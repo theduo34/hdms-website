@@ -16,9 +16,8 @@ import { Progress } from '@/components/ui/progress'
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage,
 } from '@/components/ui/form'
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
-} from '@/components/ui/dialog'
+import { DialogFooter } from '@/components/ui/dialog'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { DropZone } from '@/features/admin/campus/drop-zone'
 import { getMediaUrl } from '@/lib/media'
@@ -270,102 +269,100 @@ export function TestimonialsClient() {
         )}
       </main>
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>{editingId ? 'Edit Testimonial' : 'Add Testimonial'}</DialogTitle>
-            <DialogDescription>
-              {editingId ? 'Update this parent testimonial.' : 'Add a new parent voice to feature on the website.'}
-            </DialogDescription>
-          </DialogHeader>
-
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-1">
-              <div className="space-y-1.5">
-                <Label>Photo</Label>
-                <DropZone
-                  preview={imagePreview}
-                  onFile={handleImageFile}
-                  onClear={() => { setImageFile(null); setImagePreview(null); setPendingAssetId(null) }}
-                  disabled={isSubmitting}
-                  height={150}
-                />
-                {uploadProgress > 0 && uploadProgress < 100 && (
-                  <Progress value={uploadProgress} className="h-1.5" />
-                )}
-              </div>
-
-              <FormField
-                control={form.control}
-                name="parent_name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Parent Name *</FormLabel>
-                    <FormControl>
-                      <Input {...field} placeholder="e.g. Abena Mensah" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+      <ResponsiveDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        title={editingId ? 'Edit Testimonial' : 'Add Testimonial'}
+        description={editingId ? 'Update this parent testimonial.' : 'Add a new parent voice to feature on the website.'}
+        showDescription
+        size="md"
+      >
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-1">
+            <div className="space-y-1.5">
+              <Label>Photo</Label>
+              <DropZone
+                preview={imagePreview}
+                onFile={handleImageFile}
+                onClear={() => { setImageFile(null); setImagePreview(null); setPendingAssetId(null) }}
+                disabled={isSubmitting}
+                height={150}
               />
+              {uploadProgress > 0 && uploadProgress < 100 && (
+                <Progress value={uploadProgress} className="h-1.5" />
+              )}
+            </div>
 
-              <FormField
-                control={form.control}
-                name="child_year"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Child Year Level</FormLabel>
-                    <FormControl>
-                      <Input {...field} placeholder="e.g. Year 3, Little Angels, Year 1 & Year 4" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <FormField
+              control={form.control}
+              name="parent_name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Parent Name *</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g. Abena Mensah" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <FormField
-                control={form.control}
-                name="quote"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Quote *</FormLabel>
-                    <FormControl>
-                      <Textarea {...field} rows={4} placeholder="What do they say about HDM?" />
-                    </FormControl>
-                    <p className="text-right text-[11px] text-muted-foreground">{field.value.length}/1000</p>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <FormField
+              control={form.control}
+              name="child_year"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Child Year Level</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g. Year 3, Little Angels, Year 1 & Year 4" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <FormField
-                control={form.control}
-                name="is_active"
-                render={({ field }) => (
-                  <FormItem className="flex items-center gap-3 rounded-lg border border-border p-3">
-                    <FormControl>
-                      <Switch checked={field.value} onCheckedChange={field.onChange} />
-                    </FormControl>
-                    <div className="flex flex-col gap-0.5">
-                      <FormLabel className="!mt-0">Published</FormLabel>
-                      <p className="text-xs text-muted-foreground">Show this testimonial on the website</p>
-                    </div>
-                  </FormItem>
-                )}
-              />
+            <FormField
+              control={form.control}
+              name="quote"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Quote *</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={4} placeholder="What do they say about HDM?" />
+                  </FormControl>
+                  <p className="text-right text-[11px] text-muted-foreground">{field.value.length}/1000</p>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <DialogFooter className="pt-2">
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting
-                    ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
-                    : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update' : 'Add Testimonial'}</>}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
+            <FormField
+              control={form.control}
+              name="is_active"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-3 rounded-lg border border-border p-3">
+                  <FormControl>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
+                  </FormControl>
+                  <div className="flex flex-col gap-0.5">
+                    <FormLabel className="!mt-0">Published</FormLabel>
+                    <p className="text-xs text-muted-foreground">Show this testimonial on the website</p>
+                  </div>
+                </FormItem>
+              )}
+            />
+
+            <DialogFooter className="pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                  ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
+                  : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update' : 'Add Testimonial'}</>}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </ResponsiveDialog>
     </>
   )
 }

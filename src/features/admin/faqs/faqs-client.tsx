@@ -19,9 +19,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription,
 } from '@/components/ui/form'
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
-} from '@/components/ui/dialog'
+import { DialogFooter } from '@/components/ui/dialog'
+import { ResponsiveDialog } from '@/components/shared/responsive-dialog'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -307,62 +306,60 @@ export function FAQsClient() {
         )}
       </main>
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>{editingId ? 'Edit FAQ' : 'Add FAQ'}</DialogTitle>
-            <DialogDescription>
-              {editingId
+      <ResponsiveDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        title={editingId ? 'Edit FAQ' : 'Add FAQ'}
+        description={editingId
                 ? 'Update this question and answer.'
                 : 'This FAQ will appear on the admissions page.'}
-            </DialogDescription>
-          </DialogHeader>
+        showDescription
+        size="md"
+      >
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-2">
+            <FormField
+              control={form.control}
+              name="question"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Question *</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g. What age groups do you accept?" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-2">
-              <FormField
-                control={form.control}
-                name="question"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Question *</FormLabel>
-                    <FormControl>
-                      <Input {...field} placeholder="e.g. What age groups do you accept?" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <FormField
+              control={form.control}
+              name="answer"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Answer *</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={5} placeholder="Write a clear, helpful answer for parents and prospective families…" />
+                  </FormControl>
+                  <FormDescription className="text-right text-[11px]">
+                    {field.value.length} characters
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <FormField
-                control={form.control}
-                name="answer"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Answer *</FormLabel>
-                    <FormControl>
-                      <Textarea {...field} rows={5} placeholder="Write a clear, helpful answer for parents and prospective families…" />
-                    </FormControl>
-                    <FormDescription className="text-right text-[11px]">
-                      {field.value.length} characters
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <DialogFooter className="pt-2">
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting
-                    ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
-                    : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update FAQ' : 'Add FAQ'}</>}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
+            <DialogFooter className="pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                  ? <><Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> Saving…</>
+                  : <><Save className="w-3.5 h-3.5 mr-2" />{editingId ? 'Update FAQ' : 'Add FAQ'}</>}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </ResponsiveDialog>
     </>
   )
 }
