@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 
 export const dynamic = 'force-dynamic'
@@ -47,6 +48,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
     const { error } = await db!.from('campus_facilities').update(update).eq('id', id)
     if (error) return json!({ error: error.message }, 500)
+    revalidatePath('/campus-life/facilities')
     return json!({ ok: true })
 }
 
@@ -73,6 +75,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
         }
         await db!.from('media_assets').delete().eq('id', row.asset_id)
     }
+
+    revalidatePath('/campus-life/facilities')
 
     return json!({ ok: true })
 }

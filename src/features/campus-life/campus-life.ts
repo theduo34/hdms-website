@@ -1,3 +1,13 @@
+/** A campus facility. Managed in Admin → Campus; the lists below are only a fallback if the database is unreachable. */
+export interface FacilityItem {
+    id?: string
+    name: string
+    description: string
+    /** Photo URL, or "" when there is none */
+    image: string
+    alt?: string
+}
+
 export const sportsSideNavSections = [
     {id: 'sports', label: 'Sports & PE'},
     {id: 'clubs', label: 'After-School Clubs'},
@@ -100,76 +110,70 @@ export const sportsActivities = [
     {
         name: 'Football',
         description: "Boys' and girls' teams compete in inter-school leagues across the Eastern Region.",
-        image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80',
     },
     {
         name: 'Athletics',
         description: 'Track and field events - sprints, relays, long jump, and shot put for all year groups.',
-        image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',
     },
     {
         name: 'Basketball',
         description: 'Weekly sessions building teamwork, coordination, and competitive spirit.',
-        image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80',
     },
     {
         name: 'Swimming',
         description: 'Swimming lessons and recreational sessions available for all year groups.',
-        image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80',
     },
     {
         name: 'Table Tennis',
         description: 'Available in the recreation area during break and in After School hours.',
-        image: 'https://images.unsplash.com/photo-1611251135345-18c56206b863?w=600&q=80',
     },
     {
         name: 'Physical Education',
         description: 'Structured PE lessons every week for all year groups, building fitness and motor skills.',
-        image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80',
     },
 ]
 
-export const learningSpaces = [
+export const learningSpaces: FacilityItem[] = [
     {
         name: 'Montessori Classrooms',
         description: 'Prepared environments filled with authentic Montessori materials, designed to invite independent exploration and deep concentration.',
-        image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80',
+        image: "",
     },
     {
         name: 'Library & Reading Corner',
         description: 'A calm, well-stocked reading space with over 1,000 curated titles - from picture books for Little Angels to chapter books for Year 6.',
-        image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=700&q=80',
+        image: "",
     },
     {
         name: 'ICT Laboratory',
         description: 'A modern computer lab providing digital literacy, coding basics, and educational technology from Reception through Year 6.',
-        image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=700&q=80',
+        image: "",
     },
 ]
 
-export const outdoorSpaces = [
+export const outdoorSpaces: FacilityItem[] = [
     {
         name: 'Playground',
         description: 'Spacious outdoor play areas with climbing structures, a sand pit, and shaded zones - designed for active, imaginative play.',
-        image: 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=700&q=80',
+        image: "",
     },
     {
         name: 'Sports Field',
         description: 'A full-size grass pitch used for football, athletics, and whole-school sports events. Home of our inter-school competitions.',
-        image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=700&q=80',
+        image: "",
     },
 ]
 
-export const supportSpaces = [
+export const supportSpaces: FacilityItem[] = [
     {
         name: 'Dining Hall',
         description: 'A bright, welcoming dining space where children enjoy freshly prepared meals together - building community and good habits around the table.',
-        image: 'https://images.unsplash.com/photo-1567521464027-f127ff144326?w=700&q=80',
+        image: "",
     },
     {
         name: 'Medical Room',
         description: "A dedicated health room staffed by a qualified nurse during school hours, ensuring every child's wellbeing is always attended to.",
-        image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80',
+        image: "",
     },
 ]
 

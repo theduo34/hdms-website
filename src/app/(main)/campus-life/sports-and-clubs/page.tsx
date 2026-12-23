@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Sports & Clubs",
   description: "Explore the sports programme and after-school clubs at HDM Heaven's Dew Montessori - from football and athletics to robotics, drama, and Taekwondo in Koforidua, Ghana.",
+  alternates: { canonical: "/campus-life/sports-and-clubs" },
   openGraph: {
     title: "Sports & Clubs",
     description: "From the football pitch to the art room, discover how HDM nurtures well-rounded, active, and confident children through sports and enrichment clubs.",

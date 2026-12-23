@@ -16,7 +16,6 @@ export function HouseSystemPage() {
           headingLine2="One Family."
           watermark="Houses"
           description="Every child who joins HDM Heaven's Dew Montessori becomes part of something bigger than a classroom. They join a house - a community within the community - where friendships, competition, and belonging are built for life."
-          accentLine
         />
         <CampusLifeSubNav />
         <HouseOverviewSection />

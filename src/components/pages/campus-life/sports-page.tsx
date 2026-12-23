@@ -15,7 +15,6 @@ export function SportsPage() {
           headingLine2="Activities."
           watermark="Sports"
           description="Life at HDM extends well beyond the classroom. From the football pitch to the art room, our sports programme and after-school clubs nurture well-rounded, energetic, and confident children."
-          accentLine
         />
         <CampusLifeSubNav />
         <SportGallerySection />
