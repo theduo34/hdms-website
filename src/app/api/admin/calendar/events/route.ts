@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 import { z } from 'zod'
 
@@ -24,6 +25,13 @@ const CATEGORY_LABELS: Record<string, string> = {
   exam: 'Exam',
   sports: 'Sports',
   cultural: 'Cultural',
+}
+
+/** Pages that show calendar events: refresh them after any change. */
+function revalidateCalendar() {
+  revalidatePath('/')
+  revalidatePath('/calender')
+  revalidatePath('/admissions/visit-campus')
 }
 
 export async function GET(req: NextRequest) {
@@ -66,6 +74,7 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateCalendar()
   return json!(data, 201)
 }
 
@@ -92,6 +101,7 @@ export async function PATCH(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateCalendar()
   return json!(data)
 }
 
@@ -104,5 +114,6 @@ export async function DELETE(req: NextRequest) {
 
   const { error } = await db!.from('calendar_events').delete().eq('id', id)
   if (error) return json!({ error: error.message }, 500)
+  revalidateCalendar()
   return json!({ success: true })
 }

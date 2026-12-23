@@ -1,46 +1,48 @@
 "use client"
 
-import { motion, AnimatePresence } from "motion/react"
-import { DesktopMenu } from "./desktop-menu"
+import { AnimatePresence, motion } from "motion/react"
+import { X } from "lucide-react"
+import { SchoolLogo } from "@/components/layout/school-logo"
 import { MobileMenu } from "./mobile-menu"
-import { useIsMobile } from "@/hooks/use-mobile"
 
-type Props = {
-  open: boolean
-  onClose: () => void
-}
+const EASE_IN = [0.16, 1, 0.3, 1] as const
+const EASE_OUT = [0.7, 0, 0.84, 0] as const
 
-export function NavOverlay({ open, onClose }: Props) {
-  const isMobile = useIsMobile()
-
-  const desktopVariants = {
-    initial: { clipPath: "circle(0% at 95% 0%)" },
-    animate: { clipPath: "circle(100% at 95% 0%)" },
-    exit:    { clipPath: "circle(0% at 95% 0%)" },
-  }
-
-  const mobileVariants = {
-    initial: { clipPath: "circle(0% at 95% 0%)" },
-    animate: { clipPath: "circle(150% at 95% 0%)" },
-    exit:    { clipPath: "circle(0% at 95% 0%)" },
-  }
-
-  const variants = isMobile ? mobileVariants : desktopVariants
-
+/** Full-screen navy menu that slides down from the top on phones and tablets. */
+export function NavOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={variants.initial}
-          animate={variants.animate}
-          exit={variants.exit}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          className={`fixed z-50 overflow-hidden bg-secondary flex items-center md:justify-end ${
-            !isMobile ? "top-0 right-0 bottom-0 md:w-[65%]" : "inset-0 w-full justify-center"
-          }`}
+          id="nav-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          initial={{ y: "-100%" }}
+          animate={{ y: 0, transition: { duration: 0.7, ease: EASE_IN } }}
+          exit={{ y: "-100%", transition: { duration: 0.5, ease: EASE_OUT, delay: 0.1 } }}
+          className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-primary text-primary-foreground lg:hidden"
         >
-          <DesktopMenu onClose={onClose} />
+          <div className="flex h-14 shrink-0 items-center justify-between px-4 md:h-[72px] md:px-8">
+            <SchoolLogo showName size="sm" onNavigate={onClose} className="md:[&>span:first-child]:size-12" />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              autoFocus
+              className="grid size-11 place-items-center rounded-full bg-primary-foreground/10 transition-colors hover:bg-primary-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </button>
+          </div>
+
           <MobileMenu onClose={onClose} />
+
+          {/* Decorative gold ring rising from the bottom edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[560px] left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full border border-secondary/35 shadow-[0_0_0_40px_color-mix(in_oklch,var(--color-secondary)_4%,transparent),0_0_0_80px_color-mix(in_oklch,var(--color-secondary)_3%,transparent)]"
+          />
         </motion.div>
       )}
     </AnimatePresence>

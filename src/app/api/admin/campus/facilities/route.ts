@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 
 export const dynamic = 'force-dynamic'
@@ -96,6 +97,8 @@ export async function POST(req: NextRequest) {
         .single()
 
     if (facErr || !facility) return json!({ error: 'Failed to create facility' }, 500)
+
+    revalidatePath('/campus-life/facilities')
 
     return json!({ asset, facility }, 201)
 }

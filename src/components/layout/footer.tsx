@@ -1,187 +1,91 @@
-"use client"
-
-import { motion, useInView } from "motion/react"
-import { useRef, useState } from "react"
 import Link from "next/link"
 import { SchoolLogo } from "@/components/layout/school-logo"
-import { InstagramIcon, LinkedinIcon, TiktokIcon, YoutubeIcon } from "@/components/shared/social-icons"
-import { headingStyle } from "@/styles/font"
+import { BackToTop } from "@/components/layout/back-to-top"
+import { connectLinks, contact, exploreLinks, socials } from "@/features/footer/footer-data"
 
-const socials = [
-    { icon: TiktokIcon,    href: "https://www.tiktok.com/@heavensdewmontessori?_r=1&_t=ZS-95nsOu3u4Qy", label: "TikTok"    },
-    { icon: InstagramIcon, href: "https://instagram.com",          label: "Instagram" },
-    { icon: YoutubeIcon,   href: "https://www.youtube.com/@HDMHeavensDewMontessori",            label: "YouTube"   },
-    { icon: LinkedinIcon,  href: "https://linkedin.com",           label: "LinkedIn"  },
-]
+const heading = "mb-1 text-[15px] font-bold uppercase tracking-widest text-primary-foreground"
+const link = "rounded-sm transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
 
-const exploreLinks = [
-    { label: "About Us",        href: "/about-us"    },
-    { label: "Our Programmes",  href: "/programmes"  },
-    { label: "School Calendar", href: "/calender"    },
-    { label: "News & Updates",  href: "/news-&-announcements" },
-]
-
-const connectLinks = [
-    { label: "Admissions",    href: "/admissions/apply"        },
-    { label: "Apply Now",     href: "/admissions/apply"  },
-    { label: "Contact Us",    href: "/contact"           },
-]
-
-const EASE = [0.16, 1, 0.3, 1] as const
-
+/**
+ * Site footer. A server component: no JavaScript except the small "Back to top" button.
+ * The gold strip is always there, so nothing moves when the pointer enters the footer.
+ */
 export function Footer() {
-    const ref = useRef<HTMLElement>(null)
-    const isInView = useInView(ref, { once: true, margin: "-60px" })
-    const [hovered, setHovered] = useState(false)
-
     return (
-        <motion.footer
-            ref={ref}
-            className="relative bg-secondary overflow-hidden flex flex-col w-full"
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            initial={{ padding: "0rem 0rem 0rem 0rem", marginTop: "0rem" }}
-            animate={{
-                paddingLeft: hovered ? "1rem" : "0rem",
-                paddingRight: hovered ? "1rem" : "0rem",
-                paddingBottom: hovered ? "4.5rem" : "0rem",
-                marginTop: hovered ? "-2.5rem" : "0rem"
-            }}
-            transition={{ duration: 0.8, ease: EASE }}
-        >
-            <div className="absolute bottom-0 left-0 w-full h-[4.5rem] flex items-center justify-center z-0">
-                <button
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="font-black italic uppercase tracking-[0.25em] text-[15px] md:text-[17px] text-primary hover:opacity-75 active:scale-95 transition-all duration-300"
-                    style={headingStyle}
-                >
-                    BACK TO TOP
-                </button>
-            </div>
-
-            <motion.div
-                className="bg-primary w-full relative z-10 flex flex-col justify-between pt-24 pb-12 px-4 md:px-16 2xl:px-24"
-                initial={{ borderBottomLeftRadius: "0px", borderBottomRightRadius: "0px" }}
-                animate={{
-                    borderBottomLeftRadius: hovered ? "2.5rem" : "0px",
-                    borderBottomRightRadius: hovered ? "2.5rem" : "0px",
-                }}
-                transition={{ duration: 0.8, ease: EASE }}
-            >
-                <div className="max-w-7xl mx-auto w-full flex flex-col justify-between">
-                    <div className="flex flex-col md:flex-row justify-between md:justify-around gap-16 md:gap-8 mb-16 px-4 md:px-0">
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.7, ease: EASE }}
-                            className="flex flex-col items-start gap-6 shrink-0"
-                        >
+        <footer className="flex w-full flex-col bg-secondary">
+            <div className="relative z-10 w-full rounded-b-[2.5rem] bg-primary pb-12 pt-24">
+                <div className="site-container flex flex-col">
+                    <div className="mb-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-14 lg:flex lg:justify-between lg:gap-12">
+                        {/* Logo + socials take the full first row until desktop; on desktop the four columns spread with equal gaps */}
+                        <div className="col-span-2 flex flex-col items-start gap-6 lg:col-span-1">
                             <SchoolLogo showName size="lg" />
-                            <div className="flex items-center gap-4 flex-wrap justify-center md:justify-start mt-2">
+                            <ul className="mt-2 flex flex-wrap items-center gap-3" aria-label="HDM Heaven's Dew Montessori on social media">
                                 {socials.map(({ icon: Icon, href, label }) => (
-                                    <Link
-                                        key={label}
-                                        href={href}
-                                        aria-label={label}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-10 h-10 rounded-full border border-primary-foreground/30 flex items-center justify-center text-primary-foreground flex-shrink-0 hover:text-primary hover:bg-primary-foreground hover:border-primary-foreground transition-all duration-300"
-                                    >
-                                        <Icon className="w-5 h-5" />
-                                    </Link>
+                                    <li key={label}>
+                                        <a
+                                            href={href}
+                                            aria-label={`${label} (opens in a new tab)`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground transition-colors duration-300 hover:border-primary-foreground hover:bg-primary-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                                        >
+                                            <Icon className="size-5" />
+                                        </a>
+                                    </li>
                                 ))}
-                            </div>
-                        </motion.div>
-
-                        <div className="flex flex-col md:flex-row justify-between md:justify-around w-full gap-16 md:gap-8">
-                            <motion.div
-                                initial={{ opacity: 0, y: 24 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-                                className="flex flex-col gap-6 items-start md:text-left"
-                            >
-                                <h3 className="text-[15px] font-bold text-primary-foreground tracking-widest uppercase mb-1">
-                                    Contact
-                                </h3>
-                                <div className="flex flex-col gap-1.5 text-sm text-primary-foreground/90 font-medium">
-                                    <p>Atekyem, New Juaben South</p>
-                                    <p>Koforidua, E/R</p>
-                                    <p>Ghana</p>
-                                    <a href="tel:+233244974052" className="mt-4 hover:opacity-75 transition-opacity">
-                                        +233 24 497 4052  ||  +233 55 460 3653
-                                    </a>
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 24 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-                                className="flex flex-col gap-6 items-start"
-                            >
-                                <h3 className="text-[15px] font-bold text-primary-foreground tracking-widest uppercase mb-1">
-                                    Explore
-                                </h3>
-                                <ul className="flex flex-col gap-3 text-sm text-primary-foreground/90 font-medium">
-                                    {exploreLinks.map(({ label, href }) => (
-                                        <li key={label}>
-                                            <Link href={href} className="hover:opacity-75 transition-opacity">
-                                                {label}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 24 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
-                                className="flex flex-col gap-6 items-start md:text-left"
-                            >
-                                <h3 className="text-[15px] font-bold text-primary-foreground tracking-widest uppercase mb-1">
-                                    Connect
-                                </h3>
-                                <ul className="flex flex-col gap-3 text-sm text-primary-foreground/90 font-medium">
-                                    {connectLinks.map(({ label, href }) => (
-                                        <li key={label}>
-                                            <Link href={href} className="hover:opacity-75 transition-opacity">
-                                                {label}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </motion.div>
+                            </ul>
                         </div>
+
+                        <div className="flex flex-col items-start gap-6">
+                            <h2 className={heading}>Contact</h2>
+                            <address className="flex flex-col gap-1.5 text-sm font-medium not-italic text-primary-foreground/90">
+                                {contact.address.map((line) => <span key={line}>{line}</span>)}
+                                <span className="mt-4 flex flex-col gap-1.5 sm:block">
+                                    {contact.phones.map((p, i) => (
+                                        <span key={p.tel}>
+                                            {i > 0 && <span aria-hidden="true" className="hidden whitespace-pre sm:inline">  ||  </span>}
+                                            <a href={`tel:${p.tel}`} className={link}>{p.display}</a>
+                                        </span>
+                                    ))}
+                                </span>
+                            </address>
+                        </div>
+
+                        {/* Below desktop, Explore sits at the right edge, opposite Contact */}
+                        <nav aria-label="Explore" className="flex flex-col items-end gap-6 text-right lg:items-start lg:text-left">
+                            <h2 className={heading}>Explore</h2>
+                            <ul className="flex flex-col items-end gap-3 lg:items-start text-sm font-medium text-primary-foreground/90">
+                                {exploreLinks.map(({ label, href }) => (
+                                    <li key={label}><Link href={href} className={link}>{label}</Link></li>
+                                ))}
+                            </ul>
+                        </nav>
+
+                        <nav aria-label="Connect" className="flex flex-col items-start gap-6">
+                            <h2 className={heading}>Connect</h2>
+                            <ul className="flex flex-col gap-3 text-sm font-medium text-primary-foreground/90">
+                                {connectLinks.map(({ label, href }) => (
+                                    <li key={label}><Link href={href} className={link}>{label}</Link></li>
+                                ))}
+                            </ul>
+                        </nav>
                     </div>
 
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-primary-foreground/10">
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={isInView ? { opacity: 1 } : {}}
-                            transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-                            className="flex-1"
-                        >
-                            <p className="text-[10px] md:text-[11px] text-primary-foreground/60 leading-relaxed max-w-3xl text-center md:text-left">
-                                Heaven&apos;s Dew Montessori School affirms its non-discriminatory policy and is
-                                committed to creating and maintaining an inclusive community that welcomes people of
-                                diverse backgrounds and beliefs.
-                            </p>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={isInView ? { opacity: 1 } : {}}
-                            transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
-                            className="shrink-0 text-center md:text-right"
-                        >
-                            <p className="text-[10px] md:text-[11px] text-primary-foreground/60">
-                                {`© ${new Date().getFullYear()} Heaven's Dew Montessori. All rights reserved.`}
-                            </p>
-                        </motion.div>
+                    <div className="flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/10 pt-8 lg:flex-row lg:items-start lg:gap-16">
+                        <p className="max-w-3xl text-center text-[10px] leading-relaxed text-primary-foreground/60 md:text-[11px] lg:text-left">
+                            Heaven&apos;s Dew Montessori School does not discriminate and welcomes people of all
+                            backgrounds and beliefs.
+                        </p>
+                        <p className="shrink-0 whitespace-nowrap text-center text-[10px] text-primary-foreground/60 md:text-[11px] lg:text-right">
+                            {`© ${new Date().getFullYear()} HDM Heaven's Dew Montessori. All rights reserved.`}
+                        </p>
                     </div>
                 </div>
-            </motion.div>
-        </motion.footer>
+            </div>
+
+            <div className="flex h-18 items-center justify-center">
+                <BackToTop />
+            </div>
+        </footer>
     )
 }

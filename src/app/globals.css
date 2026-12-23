@@ -28,6 +28,8 @@
   --hdm-navy: oklch(0.26 0.12 262);
   --hdm-navy-light: oklch(0.36 0.10 262);
   --hdm-navy-dark: oklch(0.18 0.08 262);
+  /* Text: near-black with only a hint of the brand hue, so body copy and titles read as black, not blue */
+  --hdm-ink: oklch(0.17 0.006 262);
 
   /* Base neutrals */
   --hdm-white: oklch(1 0 0);
@@ -35,13 +37,13 @@
   --hdm-black: oklch(0.12 0 0);
 
   --background: oklch(0.98 0.005 255);
-  --foreground: var(--hdm-navy-dark);
+  --foreground: var(--hdm-ink);
 
   --primary: var(--hdm-blue-dark);
   --primary-foreground: var(--hdm-white);
 
   --secondary: var(--hdm-yellow);
-  --secondary-foreground: var(--hdm-navy-dark);
+  --secondary-foreground: var(--hdm-ink);
 
   --accent: var(--hdm-cyan);
   --accent-foreground: var(--hdm-navy-dark);
@@ -84,7 +86,7 @@
   --primary-foreground: var(--hdm-white);
 
   --secondary: var(--hdm-yellow-dark);
-  --secondary-foreground: var(--hdm-navy-dark);
+  --secondary-foreground: var(--hdm-ink);
 
   --accent: var(--hdm-cyan);
   --accent-foreground: var(--hdm-navy-dark);
@@ -117,6 +119,10 @@
 }
 
 @theme inline {
+
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Serif for page banners and section titles (font-display utility), as on the live site banner */
+  --font-display: Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -201,16 +207,27 @@
     @apply flex flex-col gap-4 md:gap-8 mb-4 md:mb-8;
   }
 
+  /* Side padding matches the navbar (site-container), so content lines up with the logo and button */
   .section {
-    @apply w-full px-4 md:px-8 py-12 sm:py-18;
+    @apply w-full px-4 md:px-8 lg:px-16 py-12 sm:py-18;
   }
 
   .section-container {
-    @apply w-full px-4 md:px-16 py-12 sm:py-18;
+    @apply w-full px-4 md:px-8 lg:px-16 py-12 sm:py-18;
   }
 
   .section-half {
     @apply py-10 md:py-14;
+  }
+
+  /* One vertical rhythm for the sections of an inner page: same top and bottom padding everywhere */
+  .page-section {
+    @apply py-10 md:py-14;
+  }
+
+  /* Gap between a section's title block (tag + title + intro) and its content */
+  .section-head {
+    @apply mb-10 md:mb-12;
   }
 
   .section-left {
@@ -222,16 +239,18 @@
   }
 
   .page-header {
-    @apply px-4 md:px-16 pt-36 pb-8 md:pb-16
+    @apply px-4 md:px-8 lg:px-16 pt-36 pb-8 md:pb-16
   }
 
+  /* Deprecated: use the section-title utility. Kept identical to it so pages not yet updated stay consistent. */
   .about-heading {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
-    font-weight: 900;
-    font-style: italic;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+    text-wrap: balance;
   }
 
   .section-tag {
@@ -295,4 +314,62 @@
     font-family: 'Georgia', 'Times New Roman', serif;
     font-size: clamp(3rem, 5vw, 4.5rem);
   }
+}
+/* ── Marquee (home photo strip) ─────────────────────────────────────────────
+   Track holds the items twice; sliding it by half its width loops seamlessly.
+   Pure CSS: no JavaScript loop, pauses on hover/focus, and stops entirely for
+   "reduce motion" (the strip becomes a normal horizontal scroller instead). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+
+  &:where([data-paused="true"] *, [data-paused="true"]) { animation-play-state: paused; }
+  @media (hover: hover) {
+    &:hover { animation-play-state: paused; }
+  }
+  &:focus-within { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* ── Plain section title (home page) ────────────────────────────────────────
+   Serif (Georgia) bold, near-black. Says what the section is about.
+   On dark sections add `text-primary-foreground`. */
+@utility section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+  text-wrap: balance;
+}
+
+/* ── Site container ──────────────────────────────────────────────────────────
+   One width rule for the navbar, sections and footer: full width up to 1440px,
+   centred, with 16px / 32px / 64px side padding (phone / tablet / laptop+). */
+@utility site-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 4);
+  @media (width >= 48rem) { padding-inline: calc(var(--spacing) * 8); }
+  @media (width >= 64rem) { padding-inline: calc(var(--spacing) * 16); }
+}
+
+/* Content inside a .section (which already has the side padding). Caps the width
+   at the container's inner width (1440px minus 2 x 64px) so the left and right
+   edges line up with the navbar on every screen size. */
+@utility section-inner {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/metadata'
 import { createClient } from '@supabase/supabase-js'
 import { GalleryEventAlbum } from '@/features/gallery/gallery-event-album'
 import { SmoothScroll } from '@/components/layout/smooth-scroll'
@@ -24,21 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         .eq('id', id)
         .single()
 
-    if (!data) return { title: 'Event Not Found' }
+    if (!data) return { title: 'Event Not Found', robots: { index: false } }
     const row = data as { title: string; description: string | null }
-    return {
+    return pageMetadata(`/gallery/events/${id}`, {
         title: row.title,
-        description: row.description ?? undefined,
-        openGraph: {
-            title:       row.title,
-            description: row.description ?? undefined,
-            url:         `https://www.hdm.edu.gh/gallery/events/${id}`,
-        },
-        twitter: {
-            title:       row.title,
-            description: row.description ?? undefined,
-        },
-    }
+        description: row.description ?? `Photos from ${row.title} at HDM Heaven's Dew Montessori, Koforidua.`,
+    })
 }
 
 export default async function EventAlbumPage({ params }: { params: Promise<{ id: string }> }) {

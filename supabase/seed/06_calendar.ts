@@ -1,8 +1,8 @@
 // supabase/seed/06_calendar.ts
-// Seeds academic_terms and calendar_events from the calender.ts feature file.
+// Seeds academic_terms and calendar_events from calendar-seed-data.ts.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { academicTerms, calendarEvents } from '../../src/features/calender/calender'
+import { academicTerms, calendarEvents } from './calendar-seed-data'
 
 export async function seedCalendar(db: SupabaseClient) {
   console.log('  → seeding academic_terms...')

@@ -1,58 +1,31 @@
-"use client"
-
-import { motion, useInView } from "motion/react"
-import { useRef } from "react"
+import { YouTubeEmbed } from "@next/third-parties/google"
+import { AnimateInView } from "@/components/shared/animate-in-view"
 import { SectionLabel } from "@/components/shared/section-label"
-import { headingStyle } from "@/styles/font"
-import { EventsSection } from "@/features/home/sections/event-section";
-import { NextStepSection } from "@/features/home/sections/next-steps-section";
+
+const FILM_ID = "r97tWyMyJDk"
 
 export function StudentExperienceSection() {
-    const sectionRef = useRef<HTMLDivElement>(null)
-    const isInView = useInView(sectionRef, { once: true, margin: "-80px" })
-
     return (
-        <section
-            ref={sectionRef}
-            id="student-experience"
-            aria-labelledby="student-experience-heading"
-            className="section bg-background"
-        >
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center text-center"
-            >
+        <section id="student-experience" aria-labelledby="student-experience-heading" className="section bg-background">
+            <AnimateInView yOffset={20} duration={0.6} once className="flex flex-col items-center text-center">
                 <SectionLabel label="LIFE ON & OFF CAMPUS" textColor="var(--color-foreground)" />
                 <h2
                     id="student-experience-heading"
-                    className="my-8 section-header uppercase text-primary leading-[0.9]"
-                    style={headingStyle}
+                    className="section-title my-8"
                 >
                     THE STUDENT EXPERIENCE
                 </h2>
-            </motion.div>
+            </AnimateInView>
 
-
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="mx-auto w-full md:w-[60%] rounded-2xl overflow-hidden bg-accent"
-                style={{ aspectRatio: "16/9" }}
-            >
-                <iframe
-                    src="https://www.youtube.com/embed/r97tWyMyJDk"
-                    title="The Student Experience at Heaven's Dew Montessori"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                    className="w-full h-full"
+            {/* Lightweight preview: the full YouTube player only loads when the visitor presses play */}
+            <AnimateInView yOffset={30} duration={0.7} delay={0.15} once className="mx-auto w-full overflow-hidden rounded-2xl bg-accent md:w-[60%]">
+                <YouTubeEmbed
+                    videoid={FILM_ID}
+                    playlabel="Play: The Student Experience at HDM Heaven's Dew Montessori"
+                    params="rel=0"
+                    style="max-width: 100%;"
                 />
-            </motion.div>
-            <EventsSection />
-            <NextStepSection />
+            </AnimateInView>
         </section>
     )
 }

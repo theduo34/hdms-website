@@ -6,7 +6,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import Link from 'next/link'
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage,
 } from '@/components/ui/form'
@@ -55,7 +56,7 @@ export function LoginForm({ token }: { token: string }) {
       setServerError(
         signInError.message === 'Invalid login credentials'
           ? 'Incorrect email or password.'
-          : signInError.message,
+           : 'We could not sign you in. Check your details and try again.',
       )
       return
     }
@@ -76,7 +77,7 @@ export function LoginForm({ token }: { token: string }) {
     <div className="min-h-screen flex">
 
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-[45%] xl:w-[40%] flex-col justify-between p-12 bg-primary relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 xl:p-16 bg-primary relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-[0.07] bg-secondary -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-[0.07] bg-secondary translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
@@ -93,7 +94,7 @@ export function LoginForm({ token }: { token: string }) {
             Nurturing minds,<br />shaping futures.
           </blockquote>
           <p className="text-primary-foreground/50 text-sm leading-relaxed max-w-xs">
-            Heaven&apos;s Dew Montessori — Koforidua, Ghana.
+            HDM Heaven&apos;s Dew Montessori — Koforidua, Ghana.
             A community grounded in Faith, Diligence and Excellence.
           </p>
         </div>
@@ -109,25 +110,36 @@ export function LoginForm({ token }: { token: string }) {
       </div>
 
       {/* Right panel */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-background">
-        <div className="lg:hidden flex items-center gap-3 mb-10">
-          <SchoolLogo size="md" />
-          <div>
-            <p className="font-bold text-sm text-foreground leading-none">Heaven&apos;s Dew Montessori</p>
-            <p className="text-xs text-muted-foreground mt-0.5">Koforidua, Ghana</p>
+      <div className="flex min-h-screen flex-1 flex-col rounded-t-[2rem] bg-background px-5 py-6 md:px-10 md:py-8 lg:rounded-l-[2.5rem] lg:rounded-t-none">
+        <div className="flex shrink-0 items-center justify-between md:px-4 xl:px-10">
+          <div className="flex items-center gap-3">
+            <SchoolLogo size="md" />
+            <div className="hidden sm:block">
+              <p className="font-bold text-sm leading-none text-foreground">HDM Heaven&apos;s Dew Montessori</p>
+              <p className="mt-1 text-xs text-muted-foreground">Koforidua, Ghana</p>
+            </div>
           </div>
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-muted/35 px-3.5 py-2 text-xs font-medium text-foreground transition-[color,background-color,border-color] duration-200 hover:border-primary/30 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>Back to HDM</span>
+          </Link>
         </div>
 
-        <div className="w-full max-w-sm space-y-8">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground">Welcome back</h1>
-            <p className="mt-1 text-muted-foreground text-sm">Sign in to continue.</p>
-          </div>
+        <div className="flex flex-1 items-center justify-center py-14">
+          <div className="w-full max-w-md space-y-8">
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary/55">HDM Administration</p>
+              <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Welcome back</h1>
+              <p className="mt-2 text-sm text-muted-foreground">Sign in to manage the HDM Heaven&apos;s Dew Montessori website.</p>
+            </div>
 
           {serverError && (
-            <div className="flex items-start gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
-              <AlertCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
-              <p className="text-sm text-destructive">{serverError}</p>
+            <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
+              <AlertCircle aria-hidden="true" className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
+              <p aria-live="polite" className="text-sm text-destructive">{serverError}</p>
             </div>
           )}
 
@@ -171,9 +183,8 @@ export function LoginForm({ token }: { token: string }) {
                         <button
                           type="button"
                           onClick={() => setShowPassword((v) => !v)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
-                          tabIndex={-1}
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -202,9 +213,12 @@ export function LoginForm({ token }: { token: string }) {
             </form>
           </Form>
 
-          <p className="text-center text-xs text-muted-foreground/40">
-            Heaven&apos;s Dew Montessori · Koforidua, Ghana
-          </p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center justify-between gap-4 px-1 text-xs text-muted-foreground/55 md:px-4 xl:px-10">
+          <p>© {new Date().getFullYear()} HDM Heaven&apos;s Dew Montessori</p>
+          <Link href="/contact" className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Contact Us</Link>
         </div>
       </div>
     </div>

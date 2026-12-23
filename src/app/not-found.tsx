@@ -1,84 +1,39 @@
-"use client"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { SectionTag } from "@/components/shared/section-tag"
 
-import { CTAButton } from "@/components/shared/cta-button"
-import { AlertTriangle } from "lucide-react"
-import { headingStyle } from "@/styles/font"
+export const metadata: Metadata = {
+    title: "Page not found",
+    robots: { index: false },
+}
 
-export default function Error({ reset }: { error: Error; reset: () => void }) {
+/** 404 for the whole site, including news articles that don't exist (notFound()). */
+export default function NotFound() {
     return (
-        <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-
-            <span
-                className="absolute select-none pointer-events-none font-black italic text-destructive opacity-[0.04]"
-                style={{
-                    ...headingStyle,
-                    fontSize: "clamp(80px, 22vw, 260px)",
-                    top: "50%", left: "50%",
-                    transform: "translate(-50%,-50%)",
-                    lineHeight: 1,
-                    whiteSpace: "nowrap",
-                }}
-            >
-                ERROR
-            </span>
-
-            <div className="relative z-10 w-full max-w-md flex flex-col items-center justify-center gap-6 text-center px-10 py-14 rounded-3xl bg-destructive/5 border border-destructive/15">
-
-                <div
-                    className="flex items-center justify-center w-16 h-16 rounded-full bg-destructive shrink-0"
-                    style={{ animation: "float 3s ease-in-out infinite" }}
-                >
-                    <div style={{ animation: "spin 8s linear infinite" }}>
-                        <AlertTriangle size={32} className="text-destructive-foreground" strokeWidth={1.5} />
-                    </div>
-                </div>
-
-                <span className="text-[10px] font-black tracking-[0.18em] uppercase px-4 py-1.5 rounded-full bg-destructive/10 text-destructive border border-destructive/20">
-                    Something went wrong
-                </span>
-
-                <h1
-                    className="text-5xl md:text-7xl font-black italic uppercase leading-[0.9] text-foreground"
-                    style={headingStyle}
-                >
-                    Our{" "}
-                    <span className="text-destructive">bad.</span>
+        <main className="flex min-h-screen w-full items-center bg-background">
+            <div className="site-container py-32">
+                <SectionTag label="Error 404" />
+                <h1 className="section-title">
+                    Page not <span className="text-secondary">found.</span>
                 </h1>
-
-                <div className="w-10 h-0.5 rounded-full bg-destructive/40" />
-
-                <p className="text-foreground/45 text-sm leading-relaxed max-w-xs">
-                    An unexpected error occurred. Please try again or head back home.
+                <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-foreground/75">
+                    The page you are looking for has moved or no longer exists.
                 </p>
-
-                <div className="flex flex-col sm:flex-row gap-3 w-full items-center">
-                    <button
-                        onClick={reset}
-                        className="w-full sm:w-auto py-4 px-10 rounded-full bg-destructive text-destructive-foreground font-black text-[11px] tracking-[0.14em] uppercase transition-all ease-in-out duration-300 hover:opacity-85 hover:scale-105"
-                    >
-                        Try again
-                    </button>
-                    <CTAButton
+                <div className="mt-10 flex flex-wrap gap-3">
+                    <Link
                         href="/"
-                        className="w-full sm:w-auto py-4 px-10 bg-transparent border-2 border-destructive/30 text-destructive rounded-full font-black text-[11px] tracking-[0.14em] uppercase transition-all ease-in-out duration-300 hover:border-destructive hover:scale-105"
+                        className="inline-flex min-h-11 items-center rounded-full bg-secondary px-6 text-[13px] font-bold uppercase tracking-[0.12em] text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         Back to home
-                    </CTAButton>
+                    </Link>
+                    <Link
+                        href="/news-&-announcements"
+                        className="inline-flex min-h-11 items-center rounded-full border border-foreground/20 px-6 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                        News &amp; Announcements
+                    </Link>
                 </div>
-
             </div>
-
-            <style>{`
-                @keyframes spin {
-                    from { transform: rotate(0deg); }
-                    to   { transform: rotate(360deg); }
-                }
-                @keyframes float {
-                    0%, 100% { transform: translateY(0px); }
-                    50%      { transform: translateY(-10px); }
-                }
-            `}</style>
-
-        </div>
+        </main>
     )
 }

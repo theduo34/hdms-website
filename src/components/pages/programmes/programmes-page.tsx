@@ -1,15 +1,20 @@
 import { SmoothScroll } from "@/components/layout/smooth-scroll"
+import { AcademicsSubNav } from "@/features/academics/academics-sub-nav"
+import { programmes } from "@/features/programmes"
 import { ProgrammesHeroSection } from "@/features/programmes/sections/programmes-hero-section"
+import { ProgrammePanel } from "@/features/programmes/sections/programme-panel"
 import { ProgrammeTabs } from "@/features/programmes/sections/programme-tabs"
 
-export function ProgrammesPage() {
+export function ProgrammesPage({ years }: { years: string }) {
     return (
-        <main className="flex items-start justify-start w-full min-h-screen bg-background text-foreground font-sans">
+        <main className="min-h-screen w-full">
             <SmoothScroll>
-                <div className="flex w-full flex-col bg-background">
-                    <ProgrammesHeroSection />
-                    <ProgrammeTabs />
-                </div>
+                <ProgrammesHeroSection />
+                <AcademicsSubNav />
+                <ProgrammeTabs
+                    tabs={programmes.map((p) => ({ id: p.id, label: p.tabLabel }))}
+                    panels={programmes.map((p) => <ProgrammePanel key={p.id} programme={p} years={years} />)}
+                />
             </SmoothScroll>
         </main>
     )

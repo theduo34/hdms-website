@@ -1,14 +1,15 @@
-"use client";
+import { NewsHeader } from '@/features/news/news-header'
+import { NewsBrowser } from '@/features/news/news-browser'
+import { NewsInfoSection } from '@/features/news/news-info-section'
+import type { NewsPageData } from '@/features/news/news-queries'
 
-import { Suspense } from 'react'
-import NewsClient from "@/features/news/news-client";
-
-export function NewsPage() {
+/** News & Announcements: banner, filterable posts, then term dates and announcements. All data comes from the server. */
+export function NewsPage({ data }: { data: NewsPageData }) {
     return (
-        <main className="flex flex-col w-full min-h-screen">
-            <Suspense>
-                <NewsClient />
-            </Suspense>
+        <main className="flex min-h-screen w-full flex-col bg-background">
+            <NewsHeader />
+            <NewsBrowser posts={data.posts} featuredId={data.featuredId} />
+            <NewsInfoSection termDates={data.termDates} spotlight={data.spotlight} announcements={data.announcements} academicYear={data.academicYear} />
         </main>
-    );
+    )
 }

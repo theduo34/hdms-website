@@ -2,34 +2,16 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Images, Video, Loader2 } from 'lucide-react'
-import { headingStyle } from '@/styles/font'
+import { ArrowLeft, Images, Video } from 'lucide-react'
 import { formatDate } from '@/lib/format-date'
 import { useGalleryEvent } from '@/hooks/gallery/use-gallery-event'
+import { SectionTag } from '@/components/shared/section-tag'
+import { AlbumSkeleton } from './album-skeleton'
+import { AlbumStat } from './album-stat'
+import { GalleryEmpty } from './gallery-empty'
+import { GalleryLoadMore } from './gallery-load-more'
 
-function AlbumSkeleton() {
-    return (
-        <div className="flex flex-col w-full min-h-screen">
-            <div className="h-[55vh] min-h-[400px] bg-muted animate-pulse" />
-            <div className="max-w-[var(--max-width,1400px)] mx-auto w-full px-16 max-lg:px-4 py-12">
-                <div className="space-y-4 mb-12 max-w-[560px]">
-                    <div className="h-3 w-32 bg-muted rounded animate-pulse" />
-                    <div className="h-5 bg-muted rounded animate-pulse" />
-                    <div className="h-5 w-4/5 bg-muted rounded animate-pulse" />
-                </div>
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-3">
-                    {Array.from({ length: 9 }).map((_, i) => (
-                        <div
-                            key={i}
-                            className="break-inside-avoid mb-3 bg-muted animate-pulse"
-                            style={{ height: `${200 + (i % 3) * 80}px`, animationDelay: `${i * 60}ms` }}
-                        />
-                    ))}
-                </div>
-            </div>
-        </div>
-    )
-}
+const BACK_LINK = 'inline-flex min-h-11 items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors duration-200'
 
 export function GalleryEventAlbum({ eventId }: { eventId: string }) {
     const { event, photos, total, hasMore, loading, loadingMore, notFound, loadMore } = useGalleryEvent(eventId)
@@ -38,13 +20,10 @@ export function GalleryEventAlbum({ eventId }: { eventId: string }) {
 
     if (notFound || !event) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-                <p className="text-[0.9rem] text-muted-foreground font-light">Event not found.</p>
-                <Link
-                    href="/gallery?tab=events"
-                    className="inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase text-secondary hover:text-secondary/80 transition-colors duration-200"
-                >
-                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden />
+            <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 pt-14 md:pt-[72px]">
+                <p className="text-[0.95rem] text-foreground/70">Event not found.</p>
+                <Link href="/gallery?tab=events" className={`${BACK_LINK} text-foreground/75 hover:text-foreground`}>
+                    <ArrowLeft className="size-3.5" aria-hidden="true" />
                     Back to Events
                 </Link>
             </div>
@@ -52,93 +31,48 @@ export function GalleryEventAlbum({ eventId }: { eventId: string }) {
     }
 
     return (
-        <div className="flex flex-col w-full min-h-screen">
-            {/* Hero banner */}
-            <div className="relative h-[55vh] min-h-[400px] overflow-hidden">
-                <Image
-                    src={event.coverImage}
-                    alt={event.alt}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    priority
-                    unoptimized
-                    sizes="100vw"
-                    className="brightness-[0.85]"
-                />
+        <div className="flex min-h-screen w-full flex-col">
+            {/* Cover banner */}
+            <div className="relative h-[55vh] min-h-[400px] overflow-hidden bg-primary">
+                <Image src={event.coverImage} alt={event.alt} fill priority unoptimized sizes="100vw" className="object-cover brightness-[0.85]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-                <div className="absolute bottom-0 left-0 right-0 px-16 max-lg:px-4 pb-12">
-                    <Link
-                        href="/gallery?tab=events"
-                        className="inline-flex items-center gap-2 text-white/50 hover:text-white text-[0.62rem] tracking-[0.16em] uppercase font-bold mb-6 transition-colors duration-200"
-                    >
-                        <ArrowLeft className="w-3 h-3" aria-hidden />
+                <div className="site-container absolute inset-x-0 bottom-0 pb-10 md:pb-12">
+                    <Link href="/gallery?tab=events" className={`${BACK_LINK} mb-4 text-white/80 hover:text-white`}>
+                        <ArrowLeft className="size-3.5" aria-hidden="true" />
                         All Events
                     </Link>
-                    <p className="text-[0.58rem] tracking-[0.24em] uppercase font-bold text-secondary mb-2.5">
-                        {formatDate(event.eventDate)}
+                    <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.2em] text-secondary">
+                        <time dateTime={event.eventDate}>{formatDate(event.eventDate)}</time>
                     </p>
-                    <h1
-                        className="font-black text-white leading-[0.93] max-w-[680px]"
-                        style={{ ...headingStyle, fontSize: 'clamp(2rem, 5vw, 4rem)' }}
-                    >
+                    <h1 className="max-w-[760px] font-display font-bold leading-[1.02] text-white text-balance" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}>
                         {event.title}
                     </h1>
                 </div>
             </div>
 
-            <div className="max-w-[var(--max-width,1400px)] mx-auto w-full px-16 max-lg:px-4 py-12">
-                {/* Meta row */}
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 pb-10 border-b border-border mb-10">
-                    <div className="flex items-start gap-6 max-w-[560px]">
-                        <div className="w-8 h-px bg-secondary/60 shrink-0 mt-[0.6rem]" aria-hidden />
-                        <p className="text-[0.9rem] font-light leading-[1.85]">
-                            {event.description}
-                        </p>
-                    </div>
-
-                    <div className="flex items-center gap-8 shrink-0">
-                        <div>
-                            <span
-                                className="block font-black text-foreground tabular-nums leading-none mb-1"
-                                style={{ ...headingStyle, fontSize: '2rem' }}
-                            >
-                                {event.photoCount}
-                            </span>
-                            <span className="flex items-center gap-1.5 text-[0.58rem] tracking-[0.18em] uppercase text-muted-foreground font-medium">
-                                <Images className="w-3 h-3" aria-hidden />
-                                Photos
-                            </span>
+            <div className="site-container page-section">
+                {/* Description and counts */}
+                <div className="mb-10 flex flex-col gap-8 border-b border-border pb-10 md:flex-row md:items-start md:justify-between">
+                    {event.description && (
+                        <div className="flex max-w-[600px] items-start gap-5">
+                            <span className="mt-[0.75rem] h-px w-8 shrink-0 bg-secondary" aria-hidden="true" />
+                            <p className="text-[1.05rem] leading-[1.8] text-foreground/75">{event.description}</p>
                         </div>
-                        {event.videoCount > 0 && (
-                            <div>
-                                <span
-                                    className="block font-black text-foreground tabular-nums leading-none mb-1"
-                                    style={{ ...headingStyle, fontSize: '2rem' }}
-                                >
-                                    {event.videoCount}
-                                </span>
-                                <span className="flex items-center gap-1.5 text-[0.58rem] tracking-[0.18em] uppercase text-muted-foreground font-medium">
-                                    <Video className="w-3 h-3" aria-hidden />
-                                    Videos
-                                </span>
-                            </div>
-                        )}
-                    </div>
+                    )}
+                    <dl className="flex shrink-0 items-center gap-10">
+                        <AlbumStat value={event.photoCount} label="Photos" icon={Images} />
+                        {event.videoCount > 0 && <AlbumStat value={event.videoCount} label="Videos" icon={Video} />}
+                    </dl>
                 </div>
 
-                {/* Album label */}
-                <div className="flex items-center gap-3 mb-8">
-                    <span className="block w-4 h-px bg-secondary shrink-0" aria-hidden />
-                    <span className="text-[10px] tracking-[0.3em] font-bold uppercase">Album</span>
-                </div>
+                <SectionTag label="Album" as="h3" className="mb-8" />
 
-                {/* Photo grid */}
                 {photos.length > 0 ? (
                     <>
-                        <div className="columns-1 sm:columns-2 lg:columns-3 gap-3">
+                        <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
                             {photos.map((photo, i) => (
-                                <div key={photo.id} className="break-inside-avoid mb-3">
+                                <li key={photo.id} className="mb-4 break-inside-avoid overflow-hidden rounded-xl bg-muted">
                                     <Image
                                         src={photo.src}
                                         alt={photo.alt}
@@ -149,37 +83,13 @@ export function GalleryEventAlbum({ eventId }: { eventId: string }) {
                                         loading={i < 6 ? 'eager' : 'lazy'}
                                         unoptimized
                                     />
-                                </div>
+                                </li>
                             ))}
-                        </div>
-
-                        {/* Load more / count row */}
-                        <div className="mt-12 flex flex-col items-center gap-4">
-                            <p className="text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground">
-                                Showing {photos.length} of {total} photos
-                            </p>
-                            {hasMore && (
-                                <button
-                                    onClick={loadMore}
-                                    disabled={loadingMore}
-                                    className="inline-flex items-center gap-2.5 bg-primary text-primary-foreground text-[0.68rem] font-bold tracking-[0.14em] uppercase px-8 py-3.5 hover:bg-primary/90 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                                >
-                                    {loadingMore ? (
-                                        <>
-                                            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden />
-                                            Loading…
-                                        </>
-                                    ) : (
-                                        'Load More Photos'
-                                    )}
-                                </button>
-                            )}
-                        </div>
+                        </ul>
+                        <GalleryLoadMore shown={photos.length} total={total} noun="photos" hasMore={hasMore} loadingMore={loadingMore} onLoadMore={loadMore} />
                     </>
                 ) : (
-                    <p className="py-24 text-center text-muted-foreground text-[0.9rem] font-light">
-                        No photos in this album yet.
-                    </p>
+                    <GalleryEmpty>No photos in this album yet.</GalleryEmpty>
                 )}
             </div>
         </div>

@@ -10,6 +10,9 @@ export interface Post {
     slug: string
     category: PostCategory
     categoryLabel: string
+    /** ISO timestamp, for <time dateTime> and structured data */
+    publishedAt: string
+    /** Display date, e.g. "6 September 2026" */
     date: string
     image: string
     imageAlt: string
@@ -25,24 +28,41 @@ export interface Announcement {
     slug: string
     headline: string
     excerpt: string
+    publishedAt: string
     date: string
 }
 
+export type TermStatus = 'past' | 'current' | 'upcoming'
+
 export interface TermRow {
     name: string
-    start: string
-    end: string
+    /** "6 Jan – 28 Mar 2026" */
+    range: string
+    /** "12 weeks" */
     duration: string
-    isCurrent?: boolean
-    isBreak?: boolean
+    status: TermStatus
+    isBreak: boolean
 }
 
-export function categoryBadgeClass(cat: PostCategory): string {
-    const map: Record<PostCategory, string> = {
-        news:         'bg-accent text-accent-foreground',
-        announcement: 'bg-destructive text-destructive-foreground',
-        event:        'bg-primary text-primary-foreground',
-        press:        'bg-muted text-foreground',
-    }
-    return map[cat]
+/** The term to highlight: the one running today, else the next one, else the last one. */
+export interface TermSpotlight {
+    term: TermRow
+    /** Current term only: week number and total weeks, for the progress bar */
+    week?: number
+    weeks?: number
+    /** Upcoming term only: days until it starts */
+    daysToStart?: number
 }
+
+export type NewsFilter = PostCategory | 'all'
+
+export const NEWS_FILTERS: { id: NewsFilter; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'news', label: 'News' },
+    { id: 'announcement', label: 'Announcements' },
+    { id: 'event', label: 'Events' },
+    { id: 'press', label: 'Press' },
+]
+
+export const NEWS_PATH = '/news-&-announcements'
+export const postHref = (slug: string) => `${NEWS_PATH}/${slug}`

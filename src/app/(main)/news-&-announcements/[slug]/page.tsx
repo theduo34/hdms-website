@@ -1,33 +1,62 @@
-import { NewsDetailPage } from "@/components/pages/news/news-detail-page";
-import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getMediaUrl } from "@/lib/media";
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
+import { JsonLd } from "@/components/shared/json-ld"
+import { breadcrumbSchema, newsArticleSchema } from "@/lib/structured-data"
+import { notFound } from "next/navigation"
+import { NewsDetailPage } from "@/components/pages/news/news-detail-page"
+import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/features/news/news-queries"
+import { postHref } from "@/features/news/news"
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params
-  const db = await createClient()
-  const { data } = await db
-    .from('news_posts')
-    .select('headline, excerpt, cover:media_assets!cover_asset_id(storage_path)')
-    .eq('slug', slug)
-    .single() as unknown as {
-      data: { headline: string; excerpt: string; cover: { storage_path: string | null } | null } | null
-    }
+/** Articles are pre-built and refreshed at most every 5 minutes; new slugs render on first visit. */
+export const revalidate = 300
 
-  const image = data?.cover?.storage_path ? getMediaUrl(data.cover.storage_path) : undefined
+type Props = { params: Promise<{ slug: string }> }
 
-  return {
-    title: data?.headline ?? "News Article",
-    description: data?.excerpt ?? "Read the latest news from Heaven's Dew Montessori.",
-    openGraph: {
-      title: data?.headline,
-      description: data?.excerpt,
-      images: image ? [{ url: image }] : [],
-    },
-  }
+export async function generateStaticParams() {
+  const slugs = await getAllPostSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
-export default async function NewsArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  return <NewsDetailPage article={slug} />
+  const post = await getPostBySlug(slug)
+  if (!post) return { title: "Article not found", robots: { index: false } }
+
+  const url = postHref(post.slug)
+  return pageMetadata(url, {
+    title: post.headline,
+    description: post.excerpt || "Read the latest news from HDM Heaven's Dew Montessori.",
+    openGraph: {
+      type: "article",
+      title: post.headline,
+      description: post.excerpt,
+      publishedTime: post.publishedAt,
+      section: post.categoryLabel,
+      // The article's own photo when it has one, otherwise the school share image with the headline
+      ...(post.image ? { images: [{ url: post.image, alt: post.imageAlt }] } : {}),
+    },
+  })
+}
+
+export default async function NewsArticlePage({ params }: Props) {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
+  if (!post) notFound()
+
+  const related = await getRelatedPosts(post)
+  const path = postHref(post.slug)
+  return (
+    <>
+      <JsonLd
+        data={[
+          newsArticleSchema({ ...post, path }),
+          breadcrumbSchema([
+            { name: "News & Announcements", path: "/news-&-announcements" },
+            { name: post.headline, path },
+          ]),
+        ]}
+      />
+      <NewsDetailPage post={post} related={related} />
+    </>
+  )
 }

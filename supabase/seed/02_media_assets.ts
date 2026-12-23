@@ -53,7 +53,7 @@ export async function seedMediaAssets(db: SupabaseClient) {
     asset(ASSET.P11, 'Inter-House Sports Day 2025',              'Inter-House Sports Day 2025',       1200, 800,  { event_name: 'Inter-House Sports Day 2025', year: 2025, tags: ['student-activities', 'sports-day', '2025'] }),
     asset(ASSET.P12, 'Athlete racing at HDM Sports Day',         'Green House Takes the Lead',        700,  1050, { event_name: 'Inter-House Sports Day 2025', year: 2025, tags: ['student-activities', 'sports-day', '2025'] }),
     asset(ASSET.P13, 'Relay race at HDM Sports Competition',     'The Relay',                         1200, 675,  { event_name: 'Inter-House Sports Day 2025', year: 2025, tags: ['student-activities', 'relay', '2025'] }),
-    asset(ASSET.P14, "Heaven's Dew Montessori school building",  'Our School – Main Campus',          1200, 800,  { location: 'Main Campus, Koforidua', tags: ['campus', 'building'] }),
+    asset(ASSET.P14, "HDM Heaven's Dew Montessori school building",  'Our School – Main Campus',          1200, 800,  { location: 'Main Campus, Koforidua', tags: ['campus', 'building'] }),
     asset(ASSET.P15, 'School entrance and gardens',              'Welcome to HDM',                    900,  1125, { location: 'School Entrance', tags: ['campus', 'entrance'] }),
     asset(ASSET.P16, 'Families touring campus at Open Day',      'January Open Day 2025',             1200, 800,  { event_name: 'Open Day January 2025', year: 2025, tags: ['campus', 'open-day', '2025'] }),
     asset(ASSET.P17, 'Families exploring classrooms on Open Day','Open Day – Family Tours',           900,  900,  { event_name: 'Open Day January 2025', year: 2025, tags: ['campus', 'open-day', '2025'] }),

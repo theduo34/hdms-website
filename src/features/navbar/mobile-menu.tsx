@@ -1,77 +1,68 @@
 "use client"
 
 import Link from "next/link"
-import { navItems, topNavItems } from "./nav-data"
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion"
-import {CTAButton} from "@/components/shared/cta-button";
+import { usePathname } from "next/navigation"
+import { useState } from "react"
+import { motion } from "motion/react"
+import { ArrowRight, Phone } from "lucide-react"
+import { contact } from "@/features/footer/footer-data"
+import { isActivePath, isGroupActive, navItems } from "./nav-data"
+import { MobileMenuGroup } from "./mobile-menu-group"
+import { MobileMenuLink } from "./mobile-menu-link"
 
-type Props = { onClose: () => void }
+const EASE = [0.16, 1, 0.3, 1] as const
+const APPLY_URL = "/admissions/apply"
 
-export function MobileMenu({ onClose }: Props) {
-    return (
-        <div className="md:hidden w-full flex flex-col gap-4 h-full pt-16 px-6">
-            <Accordion type="single" collapsible>
-                {navItems.map((item) => {
-                    if (!item.children) {
-                        return (
-                            <Link
-                                key={item.title}
-                                href={item.href ?? "#"}
-                                onClick={onClose}
-                                className="block py-4 border-b text-lg font-semibold"
-                            >
-                                {item.title}
-                            </Link>
-                        )
-                    }
+/** Staggered rise-in for each row as the menu opens. */
+const rowMotion = (i: number) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.3 + 0.06 * i } },
+  exit: { opacity: 0, y: 12, transition: { duration: 0.2 } },
+})
 
-                    return (
-                        <AccordionItem value={item.title} key={item.title}>
-                            <AccordionTrigger className="text-lg font-semibold">
-                                {item.title}
-                            </AccordionTrigger>
-                            <AccordionContent>
-                                <div className="flex flex-col gap-2 pb-4 pl-4">
-                                    {item.children.map((child) => (
-                                        <Link
-                                            key={child.title}
-                                            href={child.href}
-                                            onClick={onClose}
-                                            className="text-base opacity-80"
-                                        >
-                                            {child.title}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </AccordionContent>
-                        </AccordionItem>
-                    )
-                })}
-            </Accordion>
+export function MobileMenu({ onClose }: { onClose: () => void }) {
+  const pathname = usePathname()
+  // The group holding the current page starts open
+  const [openGroup, setOpenGroup] = useState<string | null>(
+    () => navItems.find((i) => i.children && isGroupActive(pathname, i))?.title ?? null,
+  )
 
-            <div className="w-full flex flex-wrap items-center justify-between gap-2">
-                {topNavItems.map((item) => (
-                    <Link
-                        key={item.title}
-                        href={item.href ?? "#"}
-                        onClick={onClose}
-                        className="font-sans text-primary"
-                    >
-                        {item.title}
-                    </Link>
-                ))}
-            </div>
-            <CTAButton
-                href="https://portal.hdm.edu.gh"
-                external
-                className={"w-fit flex md:hidden border-3 h-10 md:h-13 bg-transparent rounded-full px-8 border-primary-foreground hover:bg-primary-foreground hover:text-primary uppercase font-bold"}>
-                VISIT PORTAL
-            </CTAButton>
+  return (
+    <nav aria-label="Main" className="flex flex-1 flex-col overflow-y-auto font-heading px-5 pb-8 pt-6 md:px-8">
+      {navItems.map((item, i) => (
+        <motion.div key={item.title} {...rowMotion(i)}>
+          {item.children ? (
+            <MobileMenuGroup
+              index={i + 1}
+              item={item}
+              pathname={pathname}
+              open={openGroup === item.title}
+              onToggle={() => setOpenGroup((g) => (g === item.title ? null : item.title))}
+              onNavigate={onClose}
+            />
+          ) : (
+            <MobileMenuLink index={i + 1} title={item.title} href={item.href!} active={isActivePath(pathname, item.href!)} onNavigate={onClose} />
+          )}
+        </motion.div>
+      ))}
+
+      <motion.div {...rowMotion(navItems.length)} className="mt-7 flex flex-col gap-4">
+        <Link
+          href={APPLY_URL}
+          onClick={onClose}
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
+        >
+          Apply now <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+
+        <div className="flex items-center justify-between text-[13px] text-primary-foreground/65">
+          <a href={`mailto:${contact.email}`} className="hover:text-primary-foreground">{contact.email}</a>
+          <a href={`tel:${contact.phones[0].tel}`} className="flex items-center gap-1.5 hover:text-primary-foreground">
+            <Phone aria-hidden="true" className="size-3.5" />
+            {contact.phones[0].display}
+          </a>
         </div>
-    )
+      </motion.div>
+    </nav>
+  )
 }

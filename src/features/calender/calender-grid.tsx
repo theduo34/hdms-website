@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import {useMemo} from 'react'
 import {motion, AnimatePresence} from 'motion/react'
@@ -31,10 +31,10 @@ function getEventsForDate(events: CalendarEvent[], dateStr: string): CalendarEve
 
 function getCategoryFill(cat: EventCategory): string {
     const map: Record<EventCategory, string> = {
-        academic: 'bg-primary/20 text-primary hover:bg-primary/30',
+        academic: 'bg-primary/15 text-foreground hover:bg-primary/25',
         event: 'bg-secondary/50 text-secondary-foreground hover:bg-secondary/65',
-        holiday: 'bg-primary/15 text-primary hover:bg-primary/25',
-        exam: 'bg-destructive/18 text-destructive hover:bg-destructive/28',
+        holiday: 'bg-primary/10 text-foreground hover:bg-primary/20',
+        exam: 'bg-destructive/15 text-foreground hover:bg-destructive/28',
         sports: 'bg-accent/25 text-accent-foreground hover:bg-accent/38',
         cultural: 'bg-secondary/30 text-secondary-foreground hover:bg-secondary/45',
     }
@@ -63,7 +63,7 @@ export function CalenderGrid({currentMonth, events, activeFilter, onEventClick}:
         : events.filter((e) => e.category === activeFilter)
 
     return (
-        <div className="w-full max-w-(--max-width,1400px) mx-auto px-4 md:px-16 py-8">
+        <div className="site-container py-8">
 
             <div className="overflow-x-auto">
                 <div className="min-w-175 max-w-240 mx-auto">
@@ -75,7 +75,7 @@ export function CalenderGrid({currentMonth, events, activeFilter, onEventClick}:
                         {DAY_NAMES.map((day) => (
                             <div
                                 key={day}
-                                className="text-center text-[0.6rem] tracking-[0.12em] uppercase font-bold text-muted-foreground py-2"
+                                className="text-center text-[11px] tracking-[0.14em] uppercase font-bold text-foreground/60 py-2"
                             >
                                 {day}
                             </div>
@@ -116,7 +116,7 @@ export function CalenderGrid({currentMonth, events, activeFilter, onEventClick}:
                                                 <div className="flex justify-end mb-1 shrink-0">
                                                     <span
                                                         className={cn(
-                                                            'w-5 h-5 flex items-center justify-center text-[0.62rem] font-semibold rounded-full leading-none shrink-0',
+                                                            'size-6 flex items-center justify-center text-[12px] font-semibold rounded-full leading-none shrink-0',
                                                             isToday
                                                                 ? 'bg-secondary text-secondary-foreground font-black'
                                                                 : 'text-foreground/60'
@@ -145,21 +145,21 @@ export function CalenderGrid({currentMonth, events, activeFilter, onEventClick}:
                                                             )}
                                                         >
                                                             <span
-                                                                className="text-[0.5rem] md:text-[0.55rem] font-bold leading-tight truncate block">
+                                                                className="text-[11px] font-bold leading-tight truncate block">
                                                                 {ev.title}
                                                             </span>
                                                             {(ev.time || ev.isAllDay) && (
                                                                 <span
-                                                                    className="flex items-center gap-0.5 text-[0.43rem] md:text-[0.46rem] opacity-75 mt-px leading-tight">
-                                                                    <Clock className="w-1.75 h-1.75 shrink-0"
+                                                                    className="flex items-center gap-1 text-[10px] opacity-80 mt-0.5 leading-tight">
+                                                                    <Clock className="size-2.5 shrink-0"
                                                                            aria-hidden/>
                                                                     {ev.isAllDay ? 'All day' : ev.time}
                                                                 </span>
                                                             )}
                                                             {ev.location && dayEvents.length <= 2 && (
                                                                 <span
-                                                                    className="hidden md:flex items-center gap-0.5 text-[0.43rem] md:text-[0.45rem] opacity-65 mt-px leading-tight min-w-0">
-                                                                    <MapPin className="w-1.75 h-1.75 shrink-0 flex-none"
+                                                                    className="hidden md:flex items-center gap-1 text-[10px] opacity-75 mt-0.5 leading-tight min-w-0">
+                                                                    <MapPin className="size-2.5 shrink-0 flex-none"
                                                                             aria-hidden/>
                                                                     <span className="truncate">{ev.location}</span>
                                                                 </span>
@@ -169,7 +169,7 @@ export function CalenderGrid({currentMonth, events, activeFilter, onEventClick}:
                                                     {dayEvents.length > 3 && (
                                                         <button
                                                             onClick={() => onEventClick(dayEvents[3])}
-                                                            className="text-[0.46rem] text-muted-foreground px-1 leading-tight shrink-0 text-left cursor-pointer bg-transparent border-none font-[inherit] hover:text-foreground transition-colors"
+                                                            className="text-[10px] font-semibold text-foreground/70 px-1 leading-tight shrink-0 text-left cursor-pointer bg-transparent border-none font-[inherit] hover:text-foreground transition-colors"
                                                         >
                                                             +{dayEvents.length - 3} more
                                                         </button>

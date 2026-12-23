@@ -1,47 +1,25 @@
-"use client"
+import { SectionHead } from "@/components/shared/section-head"
+import { communityInitiatives } from "./community"
 
-import { useService } from "@/hooks/use-community"
-import { SectionIntro } from "@/components/shared/section-intro"
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
-
+/** Community initiatives on the banner grey: four short items in two columns. */
 export function InitiativesSection() {
-  const { initiatives } = useService()
-
   return (
-    <section aria-labelledby="initiatives-heading" className="section-container bg-muted">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mb-12">
-        <SectionIntro
-          tag="Community Initiatives"
-          heading="How We Give Back."
+    <section aria-labelledby="initiatives-heading" className="bg-muted">
+      <div className="site-container page-section">
+        <SectionHead
+          id="initiatives-heading"
+          label="Community Initiatives"
+          title={<>How We <span className="text-secondary">Give Back.</span></>}
+          intro="From environmental leadership to community outreach, HDM students learn that service is not an activity. It is a way of life."
         />
-        <div className="flex items-end">
-          <p className="text-sm leading-relaxed max-w-md">
-            From environmental leadership to community outreach, HDM students learn that service is not an activity. It is a way of life.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-        {initiatives.map((initiative, i) => (
-          <AnimateInView key={i} yOffset={20} delay={i * 0.1} duration={0.7}>
-            <article className="h-full flex flex-col bg-white rounded-2xl p-8 border border-border/40 hover:border-secondary/50 transition-all duration-300 cursor-default">
-              <span className="card-ghost-num" aria-hidden>
-                {initiative.number}
-              </span>
-              <div className="w-8 h-[2px] bg-secondary mb-4" aria-hidden />
-              <h3
-                className="font-bold text-base uppercase tracking-wide text-primary mb-3"
-                style={headingStyle}
-              >
-                {initiative.title}
-              </h3>
-              <p className="flex-1 text-sm leading-relaxed">
-                {initiative.description}
-              </p>
-            </article>
-          </AnimateInView>
-        ))}
+        <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+          {communityInitiatives.map((initiative) => (
+            <li key={initiative.title} className="border-t border-foreground/15 py-6">
+              <h3 className="font-heading text-[1.2rem] font-semibold tracking-tight text-foreground">{initiative.title}</h3>
+              <p className="mt-2 text-[0.98rem] leading-[1.75] text-foreground/75">{initiative.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

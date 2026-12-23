@@ -1,101 +1,52 @@
-"use client"
-
-import { useState, useEffect } from "react"
-import { motion } from "motion/react"
 import { AnimateInView } from "@/components/shared/animate-in-view"
-import { SectionLabel } from "@/components/shared/section-label"
-import { ParentVoiceCard } from "@/features/home/cards/parent-voice-card"
 import { CTAButton } from "@/components/shared/cta-button"
-import { headingStyle } from "@/styles/font"
-import { getMediaUrl } from "@/lib/media"
-import type { TestimonialItem } from "@/features/home/cards/parent-voice-card"
+import { ParentVoiceCard, type TestimonialItem } from "@/features/home/cards/parent-voice-card"
+import { ParentVoicesIntro } from "@/features/home/cards/parent-voices-intro"
+import { ParentVoiceMobileItem } from "@/features/home/cards/parent-voice-mobile-item"
 
-function SectionText({ mobile = false }: { mobile?: boolean }) {
-  return (
-    <div className={`flex flex-col gap-6 ${mobile ? "items-center text-center" : ""}`}>
-      <SectionLabel label="OUR FAMILIES" />
-      <h2
-        className="section-header text-center flex flex-col gap-1 mt-6"
-        style={headingStyle}
-      >
-        <span>VOICES OF</span>
-        <span>HDM PARENTS</span>
-      </h2>
-      <p className="text-primary-foreground/60 text-sm max-w-sm">
-        Every family that chooses Heaven&apos;s Dew Montessori brings a unique story.
-        Here are a few of the voices that make our community extraordinary.
-      </p>
-    </div>
-  )
-}
-
-export function ParentVoicesSection() {
-  const [voices, setVoices] = useState<TestimonialItem[]>([])
-
-  useEffect(() => {
-    fetch("/api/testimonials?random=true&limit=5")
-      .then(r => r.json())
-      .then((json: { data?: TestimonialItem[] }) => setVoices(json.data ?? []))
-      .catch(() => {})
-  }, [])
+export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
+  if (voices.length === 0) return null
 
   const col1 = voices.filter((_, i) => i % 2 === 0)
   const col2 = voices.filter((_, i) => i % 2 !== 0)
 
   return (
-    <section id="parent-voices" className="section relative bg-primary overflow-hidden">
-
-      {/* Desktop layout */}
-      <div className="hidden md:flex items-start gap-8 section-left">
-        <div className="flex flex-col gap-4 w-52 shrink-0">
+    <section id="parent-voices" aria-labelledby="parent-voices-heading" className="section relative overflow-x-clip bg-primary">
+      {/* overflow-x-clip (not overflow-hidden) keeps the sticky heading working while clipping the slide-ins */}
+      {/* Desktop: two staggered columns beside a sticky heading */}
+      <div className="section-left hidden items-start gap-8 md:flex">
+        <ul className="flex w-52 shrink-0 flex-col gap-4">
           {col1.map((voice, i) => (
-            <ParentVoiceCard key={voice.id} voice={voice} index={i} />
+            <li key={voice.id}><ParentVoiceCard voice={voice} index={i} /></li>
           ))}
-        </div>
-        <div className="flex flex-col gap-4 w-52 shrink-0 mt-20">
+        </ul>
+        <ul className="mt-20 flex w-52 shrink-0 flex-col gap-4">
           {col2.map((voice, i) => (
-            <ParentVoiceCard key={voice.id} voice={voice} index={i + 1} />
+            <li key={voice.id}><ParentVoiceCard voice={voice} index={i + 1} /></li>
           ))}
-        </div>
+        </ul>
 
-        <AnimateInView
-          xOffset={5}
-          yOffset={0}
-          duration={0.8}
-          className="sticky top-32 self-start pl-10 flex flex-col gap-6"
-        >
-          <SectionText />
-          <CTAButton href="/community/parents" className="w-full py-6 mt-8">
+        <AnimateInView xOffset={5} yOffset={0} duration={0.8} once className="sticky top-32 flex flex-col gap-6 self-start pl-10">
+          <ParentVoicesIntro headingId="parent-voices-heading" />
+          <CTAButton href="/community/parents" className="mt-8 w-full py-6">
             Meet Our Community
           </CTAButton>
         </AnimateInView>
       </div>
 
-      {/* Mobile layout */}
-      <div className="md:hidden flex flex-col gap-12">
-        <AnimateInView yOffset={5} duration={0.6}>
-          <SectionText mobile />
+      {/* Mobile: heading, then cards alternating left and right */}
+      <div className="flex flex-col gap-12 md:hidden">
+        <AnimateInView yOffset={5} duration={0.6} once>
+          <ParentVoicesIntro centered />
         </AnimateInView>
 
-        <div className="flex flex-col px-4">
-          {voices.map((voice, i) => {
-            const isEven = i % 2 === 0
-            return (
-              <motion.div
-                key={voice.id}
-                initial={{ opacity: 0, x: isEven ? -60 : 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
-                className={`w-[75%] ${isEven ? "mr-auto" : "ml-auto"} ${i !== 0 ? "-mt-4" : ""}`}
-              >
-                <ParentVoiceCard voice={voice} index={i} />
-              </motion.div>
-            )
-          })}
-        </div>
+        <ul className="flex flex-col px-4">
+          {voices.map((voice, i) => (
+            <ParentVoiceMobileItem key={voice.id} voice={voice} index={i} />
+          ))}
+        </ul>
 
-        <div className="flex mx-auto md:hidden">
+        <div className="mx-auto flex">
           <CTAButton href="/community/parents" className="w-fit py-6">
             Meet Our Community
           </CTAButton>

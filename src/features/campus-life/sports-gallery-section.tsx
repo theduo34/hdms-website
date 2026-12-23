@@ -1,105 +1,26 @@
-"use client"
-
 import Image from "next/image"
-import { useSportsClubs } from "@/hooks/use-campus-life"
-import { SectionIntro } from "@/components/shared/section-intro"
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
+import { SectionHead } from "@/components/shared/section-head"
+import { sportsActivities } from "./campus-life"
 
+const PHOTO = "https://res.cloudinary.com/dmd0h8mzp/image/upload/c_fill,ar_4:5,w_1000,q_auto,f_auto/v1/home6_nogd8s"
+
+/** Sports: one real photo from Inter-House Sports Day beside the list of sports. */
 export function SportGallerySection() {
-  const { sports } = useSportsClubs()
-
-  const hero = sports[0]
-  const mid = sports.slice(1, 3)
-  const small = sports.slice(3)
-
   return (
-    <section id="sports" aria-labelledby="sports-heading" className="section-container bg-white">
-      <SectionIntro
-        tag="Sports and Physical Education"
-        heading="Active. Competitive. Confident."
-      />
-
-      <div className="mt-12 space-y-3">
-        {hero && (
-          <AnimateInView yOffset={20} duration={0.7}>
-            <article className="group relative w-full overflow-hidden rounded-2xl" style={{ height: "55vh", minHeight: "320px" }}>
-              <Image
-                src={hero.image}
-                alt={hero.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="100vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-300" aria-hidden />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <h3
-                  className="font-black italic text-primary-foreground leading-[0.95]"
-                  style={{ ...headingStyle, fontSize: "clamp(2rem, 5vw, 4rem)" }}
-                >
-                  {hero.name}
-                </h3>
-                <p className="text-primary-foreground/80 text-sm mt-2 max-w-lg leading-relaxed md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
-                  {hero.description}
-                </p>
-              </div>
-            </article>
-          </AnimateInView>
-        )}
-
-        {mid.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {mid.map((sport, i) => (
-              <AnimateInView key={i} yOffset={16} delay={i * 0.1} duration={0.7}>
-                <article className="group relative w-full h-64 overflow-hidden rounded-2xl">
-                  <Image
-                    src={sport.image}
-                    alt={sport.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-300" aria-hidden />
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="font-bold text-xl text-primary-foreground">{sport.name}</h3>
-                    <p className="text-primary-foreground/80 text-xs mt-1 leading-relaxed md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
-                      {sport.description}
-                    </p>
-                  </div>
-                </article>
-              </AnimateInView>
-            ))}
-          </div>
-        )}
-
-        {small.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {small.map((sport, i) => (
-              <AnimateInView key={i} yOffset={12} delay={i * 0.08} duration={0.6}>
-                <article className="group relative w-full h-48 overflow-hidden rounded-2xl">
-                  <Image
-                    src={sport.image}
-                    alt={sport.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-300" aria-hidden />
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="font-bold text-base text-primary-foreground">{sport.name}</h3>
-                    <p className="text-primary-foreground/80 text-xs mt-1 leading-snug md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
-                      {sport.description}
-                    </p>
-                  </div>
-                </article>
-              </AnimateInView>
-            ))}
-          </div>
-        )}
+    <section id="sports" aria-labelledby="sports-heading" className="site-container page-section">
+      <SectionHead id="sports-heading" label="Sports and Physical Education" title={<>Active. Competitive. <span className="text-secondary">Confident.</span></>} />
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-muted lg:aspect-[4/5]">
+          <Image src={PHOTO} alt="Pupils competing at HDM Inter-House Sports Day" fill unoptimized priority className="object-cover" sizes="(max-width: 1024px) 100vw, 45vw" />
+        </div>
+        <ul className="border-t border-border">
+          {sportsActivities.map((sport) => (
+            <li key={sport.name} className="border-b border-border py-5">
+              <h3 className="font-heading text-[1.2rem] font-semibold tracking-tight text-foreground">{sport.name}</h3>
+              <p className="mt-1 text-[0.98rem] leading-[1.7] text-foreground/75">{sport.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

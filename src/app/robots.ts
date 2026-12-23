@@ -1,77 +1,29 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/site'
+
+/** Private areas: the admin dashboard, sign-in and API routes. Everything else may be crawled. */
+const PRIVATE = ['/admin', '/login', '/api/']
+
+/** Search engines and AI assistants that are welcome to read the public site, so the school appears in their answers. */
+const WELCOME_BOTS = [
+    'Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot', 'YandexBot',
+    // AI search and assistants
+    'OAI-SearchBot', 'ChatGPT-User', 'GPTBot',
+    'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
+    'PerplexityBot', 'Perplexity-User',
+    'Google-Extended', 'Applebot-Extended',
+    'meta-externalagent', 'Amazonbot', 'CCBot', 'cohere-ai', 'MistralAI-User',
+    // Link previews when a page is shared
+    'facebookexternalhit', 'Twitterbot', 'LinkedInBot', 'WhatsApp', 'Slackbot', 'TelegramBot', 'Discordbot',
+]
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      // Allow all standard crawlers (search engines + AI agents)
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/portal",
-          "/api/",
-          "/_next/",
-          "/admin",
+    return {
+        rules: [
+            { userAgent: '*', allow: '/', disallow: PRIVATE },
+            { userAgent: WELCOME_BOTS, allow: '/', disallow: PRIVATE },
         ],
-      },
-      // Explicitly allow Google crawler
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/portal", "/api/", "/_next/", "/admin"],
-      },
-      // Explicitly allow Bing crawler
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-        disallow: ["/portal", "/api/", "/_next/", "/admin"],
-      },
-      // Explicitly allow OpenAI/ChatGPT crawler
-      {
-        userAgent: "GPTBot",
-        allow: "/",
-      },
-      // Explicitly allow OpenAI search crawler
-      {
-        userAgent: "OAI-SearchBot",
-        allow: "/",
-      },
-      // Explicitly allow Anthropic/Claude crawler
-      {
-        userAgent: "anthropic-ai",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-Web",
-        allow: "/",
-      },
-      // Explicitly allow Perplexity AI crawler
-      {
-        userAgent: "PerplexityBot",
-        allow: "/",
-      },
-      // Explicitly allow Google Gemini/Bard crawler
-      {
-        userAgent: "Google-Extended",
-        allow: "/",
-      },
-      // Explicitly allow Meta AI crawler
-      {
-        userAgent: "meta-externalagent",
-        allow: "/",
-      },
-      // Explicitly allow Common Crawl (used by many AI training datasets)
-      {
-        userAgent: "CCBot",
-        allow: "/",
-      },
-      // Explicitly allow Cohere AI crawler
-      {
-        userAgent: "cohere-ai",
-        allow: "/",
-      },
-    ],
-    sitemap: "https://www.hdm.edu.gh/sitemap.xml",
-    host: "https://www.hdm.edu.gh",
-  };
+        sitemap: `${SITE_URL}/sitemap.xml`,
+        host: SITE_URL,
+    }
 }

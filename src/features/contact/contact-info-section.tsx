@@ -1,99 +1,66 @@
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { AnimateInView } from '@/components/shared/animate-in-view'
-import { contactInfo } from './contact'
+import { SectionTag } from '@/components/shared/section-tag'
+import { ContactDetailRow } from './contact-detail-row'
+import { contactInfo, telHref } from './contact'
 
-interface InfoCardProps {
-    icon: React.ReactNode
-    label: string
-    lines: string[]
-    linkHref?: string
-    linkLabel?: string
-    delay?: number
-}
+const BIG_LINK = 'w-fit break-words font-display font-bold leading-tight text-foreground underline-offset-[6px] decoration-secondary decoration-2 hover:underline'
 
-function InfoCard({ icon, label, lines, linkHref, linkLabel, delay = 0 }: InfoCardProps) {
-    return (
-        <AnimateInView yOffset={30} duration={0.8} delay={delay}>
-            <div className="group flex flex-col gap-4 bg-muted/50 hover:bg-muted rounded-2xl p-7 border border-border/40 hover:border-secondary/40 transition-all duration-300 h-full">
-                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-                    <span className="text-primary-foreground [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
-                </div>
-                <div className="flex flex-col gap-1">
-                    <p className="text-[10px] tracking-[0.25em] font-bold uppercase text-secondary mb-1">
-                        {label}
-                    </p>
-                    {lines.map((line, i) => (
-                        <p key={i} className="text-[0.875rem] text-foreground/80 leading-relaxed font-medium">
-                            {line}
-                        </p>
-                    ))}
-                </div>
-                {linkHref && linkLabel && (
-                    <a
-                        href={linkHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-auto text-[0.72rem] font-bold uppercase tracking-widest text-primary underline underline-offset-4 hover:text-secondary transition-colors duration-200"
-                    >
-                        {linkLabel} →
-                    </a>
-                )}
-            </div>
-        </AnimateInView>
-    )
-}
-
+/**
+ * How to reach the school, set like a printed prospectus: the details as plain text in two columns,
+ * thin lines between them. No boxes, no icon tiles.
+ */
 export function ContactInfoSection() {
-    return (
-        <section aria-labelledby="contact-info-heading" className="section-container bg-background">
-            <AnimateInView yOffset={10} duration={0.7} className="mb-12">
-                <div className="section-tag">
-                    <span className="block w-4 h-px bg-secondary shrink-0" aria-hidden />
-                    <span className="text-[10px] tracking-[0.3em] font-bold uppercase text-secondary">How to Reach Us</span>
-                </div>
-                <h2
-                    id="contact-info-heading"
-                    className="about-heading max-w-md"
-                >
-                    We&apos;re always <span className="text-secondary">available.</span>
-                </h2>
-            </AnimateInView>
+    const { address, phone, email, hours } = contactInfo
+    const phones = [...new Set([phone.primary, phone.secondary])].filter(Boolean)
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <InfoCard
-                    icon={<MapPin />}
-                    label="Our Location"
-                    lines={[
-                        contactInfo.address.street,
-                        `${contactInfo.address.city}, ${contactInfo.address.region}`,
-                        contactInfo.address.country,
-                    ]}
-                    linkHref={contactInfo.address.mapsUrl}
-                    linkLabel="Get Directions"
-                    delay={0}
-                />
-                <InfoCard
-                    icon={<Phone />}
-                    label="Call Us"
-                    lines={[contactInfo.phone.primary, contactInfo.phone.secondary]}
-                    delay={0.1}
-                />
-                <InfoCard
-                    icon={<Mail />}
-                    label="Email Us"
-                    lines={[contactInfo.email.general, contactInfo.email.admissions]}
-                    delay={0.2}
-                />
-                <InfoCard
-                    icon={<Clock />}
-                    label="Office Hours"
-                    lines={[
-                        contactInfo.hours.weekdays,
-                        contactInfo.hours.time,
-                        contactInfo.hours.note,
-                    ]}
-                    delay={0.3}
-                />
+    return (
+        <section aria-labelledby="contact-info-heading" className="page-section bg-background">
+            <div className="site-container">
+                <AnimateInView yOffset={16} duration={0.7} once className="section-head">
+                    <SectionTag label="How to Reach Us" />
+                    <h2 id="contact-info-heading" className="section-title">
+                        We&apos;re always <span className="text-secondary">available.</span>
+                    </h2>
+                </AnimateInView>
+
+                <AnimateInView yOffset={20} duration={0.9} once>
+                        <dl className="grid grid-cols-1 gap-x-16 border-b border-border md:grid-cols-2">
+                            <ContactDetailRow label="Call Us">
+                                {phones.map((p) => (
+                                    <a key={p} href={telHref(p)} className={`${BIG_LINK} text-[clamp(1.5rem,2.6vw,2rem)]`}>{p}</a>
+                                ))}
+                            </ContactDetailRow>
+
+                            <ContactDetailRow label="Email Us">
+                                <a href={`mailto:${email.general}`} className={`${BIG_LINK} text-[clamp(1.25rem,2.2vw,1.6rem)]`}>
+                                    {email.general}
+                                </a>
+                            </ContactDetailRow>
+
+                            <ContactDetailRow label="Our Location">
+                                <p className="text-[1.05rem] font-semibold text-foreground">{address.street}</p>
+                                <p className="text-[1rem] text-foreground/70">{address.city}, {address.region}</p>
+                                <p className="text-[1rem] text-foreground/70">{address.country}</p>
+                                <a
+                                    href={address.mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-foreground underline-offset-4 hover:underline"
+                                >
+                                    Get Directions
+                                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                </a>
+                            </ContactDetailRow>
+
+                            <ContactDetailRow label="Office Hours">
+                                <p className="text-[1.05rem] font-semibold text-foreground">{hours.weekdays}</p>
+                                <p className="text-[1rem] tabular-nums text-foreground/70">{hours.time}</p>
+                                <p className="text-[0.95rem] text-foreground/60">{hours.note}</p>
+                            </ContactDetailRow>
+                        </dl>
+                </AnimateInView>
             </div>
         </section>
     )

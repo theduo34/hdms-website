@@ -2,7 +2,6 @@
 
 import { motion } from "motion/react"
 import Image from "next/image"
-import { headingStyle } from "@/styles/font"
 import { getMediaUrl } from "@/lib/media"
 
 export interface TestimonialItem {
@@ -28,22 +27,17 @@ export function ParentVoiceCard({ voice, index }: { voice: TestimonialItem; inde
       className={`group relative rounded-2xl overflow-hidden bg-primary-foreground md:rotate-0 ${index % 2 === 0 ? "rotate-3" : "-rotate-3"}`}
       style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.12)" }}
     >
-      {/* Yellow hover flash */}
-      <div className="absolute inset-0 z-10 bg-secondary opacity-0 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none" />
 
       {/* Name + role at top */}
       <div className="relative z-20 px-5 pt-5 pb-3">
-        <h3
-          className="text-xl font-black uppercase leading-[0.9] text-primary"
-          style={headingStyle}
-        >
+        <h3 className="text-lg font-bold leading-tight text-foreground">
           <span className="block">{firstName}</span>
           {lastName && <span className="block">{lastName}</span>}
         </h3>
-        <p className="text-xs text-foreground/40 mt-1.5">
+        <p className="text-xs text-foreground/60 mt-1.5">
           Parent{voice.child_year ? ` · ${voice.child_year}` : ''}
         </p>
-        <p className="text-[0.7rem] italic text-foreground/50 mt-2 leading-snug line-clamp-2">
+        <p className="text-xs italic text-foreground/70 mt-2 leading-snug line-clamp-3">
           &ldquo;{voice.quote}&rdquo;
         </p>
       </div>

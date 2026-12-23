@@ -1,39 +1,24 @@
-"use client"
+import { SectionHead } from "@/components/shared/section-head"
+import { healthFacts } from "./campus-life"
 
-import { useWellbeing } from "@/hooks/use-campus-life"
-import { SectionIntro } from "@/components/shared/section-intro"
-import { AnimateInView } from "@/components/shared/animate-in-view"
-
+/** Health and safety: title and intro, then the four facts as label + text rows. */
 export function HealthSection() {
-  const { health } = useWellbeing()
-
   return (
-    <section id="health" aria-labelledby="health-heading" className="section-container bg-white">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mb-12">
-        <SectionIntro
-          tag="Health and Safety"
-          heading="Your Child&#39;s Safety is Our First Priority."
-        />
-        <div className="flex items-end">
-          <p className="text-sm leading-relaxed max-w-md">
-            Our campus is designed to be safe, secure, and supportive at every level. From qualified nursing staff to first-aid-trained teachers, we take every measure to protect the children in our care.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-        {health.map((fact, i) => (
-          <AnimateInView key={i} yOffset={16} delay={i * 0.08} duration={0.6}>
-            <article className="h-full flex flex-col bg-white rounded-2xl p-8 border border-border/40 hover:border-secondary/50 transition-all duration-300 cursor-default group relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-secondary scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top rounded-r-full" aria-hidden />
-              <span className="section-label">{fact.label}</span>
-              <p className="flex-1 text-sm leading-relaxed">
-                {fact.detail}
-              </p>
-            </article>
-          </AnimateInView>
+    <section id="health" aria-labelledby="health-heading" className="site-container page-section">
+      <SectionHead
+        id="health-heading"
+        label="Health and Safety"
+        title={<>Your Child&apos;s Safety is <span className="text-secondary">Our First Priority.</span></>}
+        intro="Our campus is designed to be safe, secure, and supportive at every level. From qualified nursing staff to first-aid-trained teachers, we take every measure to protect the children in our care."
+      />
+      <dl className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+        {healthFacts.map((fact) => (
+          <div key={fact.label} className="border-t border-border py-6">
+            <dt className="font-heading text-[1.2rem] font-semibold tracking-tight text-foreground">{fact.label}</dt>
+            <dd className="mt-2 text-[0.98rem] leading-[1.75] text-foreground/75">{fact.detail}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }

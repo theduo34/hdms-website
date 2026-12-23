@@ -1,38 +1,19 @@
-"use client"
-
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
-
+/** The wellbeing promise as a large serif quote. */
 export function WellbeingQuoteSection() {
   return (
-    <section aria-label="Wellbeing philosophy quote" className="section-container bg-white">
-      <AnimateInView yOffset={20} duration={0.8}>
-        <div
-          className="font-black italic leading-none select-none text-secondary/15 mb-0 -mb-8"
-          style={{ ...headingStyle, fontSize: "clamp(8rem, 20vw, 16rem)", lineHeight: 0.8 }}
-          aria-hidden
-        >
-          &ldquo;
-        </div>
-
+    <section aria-label="Wellbeing philosophy quote" className="site-container page-section">
+      <figure className="max-w-5xl">
         <blockquote>
-          <p
-            className="font-black italic text-primary leading-[1.0] tracking-[-0.02em]"
-            style={{ ...headingStyle, fontSize: "clamp(2rem, 5vw, 4rem)" }}
-          >
-            Every child at HDM deserves to be{" "}
-            <em className="text-secondary not-italic">seen</em>,{" "}
-            <em className="text-secondary not-italic">known</em>, and{" "}
-            <em className="text-secondary not-italic">cared for</em> - not just educated.
+          <p className="font-display text-[clamp(1.9rem,4.4vw,3.6rem)] font-bold italic leading-[1.12] text-foreground">
+            &ldquo;Every child at HDM deserves to be <span className="text-secondary">seen</span>, <span className="text-secondary">known</span>, and{" "}
+            <span className="text-secondary">cared for</span> - not just educated.&rdquo;
           </p>
-
-          <footer className="mt-10">
-            <p className="text-[0.62rem] tracking-[0.3em] uppercase font-bold">
-              The HDM Wellbeing Promise
-            </p>
-          </footer>
         </blockquote>
-      </AnimateInView>
+        <figcaption className="mt-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/70">
+          <span aria-hidden="true" className="block h-px w-6 bg-secondary" />
+          The HDM Wellbeing Promise
+        </figcaption>
+      </figure>
     </section>
   )
 }

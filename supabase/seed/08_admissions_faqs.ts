@@ -19,7 +19,7 @@ export async function seedAdmissionsFaqs(db: SupabaseClient) {
     },
     {
       question:   'Is HDM accredited by the Ghana Education Service?',
-      answer:     "Yes. Heaven's Dew Montessori is fully recognised by the Ghana Education Service. Our curriculum meets national requirements while incorporating the Montessori method, and our students sit the appropriate national assessments at the relevant stages.",
+      answer:     "Yes. HDM Heaven's Dew Montessori is fully recognised by the Ghana Education Service. Our curriculum meets national requirements while incorporating the Montessori method, and our students sit the appropriate national assessments at the relevant stages.",
       sort_order: 3,
     },
     {

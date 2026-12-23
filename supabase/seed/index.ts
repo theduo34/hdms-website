@@ -1,6 +1,6 @@
 // supabase/seed/index.ts
 //
-// Main seed runner for Heaven's Dew Montessori database.
+// Main seed runner for HDM Heaven's Dew Montessori database.
 // Uses the Supabase service role key to bypass RLS during seeding.
 //
 // Usage:

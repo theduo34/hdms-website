@@ -18,19 +18,22 @@ export function AboutUsPage() {
                 label="About Us"
                 headingLine1="Who We"
                 headingLine2="Are."
+                singleLine
                 watermark="About"
-                description="Heaven's Dew Montessori is a nurturing learning community in Koforidua, Ghana, dedicated to raising independent, curious, and confident children through the Montessori philosophy."
+                description="HDM Heaven's Dew Montessori is a nurturing learning community in Koforidua, Ghana, dedicated to raising independent, curious, and confident children through the Montessori philosophy."
             />
             <SmoothScroll>
-                <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] max-w-325 mx-auto px-4 md:px-12 gap-1 items-start">
+                {/* Same side spacing as the navbar; the "On this page" list appears beside the content from laptop width */}
+                <div className="site-container grid grid-cols-1 items-start lg:grid-cols-[220px_1fr] lg:gap-12">
                     <AboutSideNav />
                     <div className="min-w-0">
+                        {/* Same order as sideNavSections in about.ts */}
                         <OurStory />
-                        <OurTeam />
-                        <VisionMission />
-                        <WhyMontessori />
-                        <OurPhilosophy />
                         <OurHistory />
+                        <VisionMission />
+                        <OurPhilosophy />
+                        <WhyMontessori />
+                        <OurTeam />
                         <HouseSystem />
                         <AnthemPledge />
                     </div>

@@ -1,175 +1,94 @@
-'use client';
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
+import { AnimateInView } from "@/components/shared/animate-in-view"
+import { SectionTag } from "@/components/shared/section-tag"
+import { getDepartmentLabel } from "@/features/admin/news/news-data"
+import { CategoryBadge } from "./category-badge"
+import { RelatedCard } from "./related-article"
+import { NEWS_PATH, type Post } from "./news"
 
-import { useEffect, useState } from "react";
-import {headingStyle} from "@/styles/font";
-import Link from "next/link";
-import { categoryBadgeClass, type Post } from "@/features/news/news";
-import { createClient } from "@/lib/supabase/client";
-import { getMediaUrl } from "@/lib/media";
-import { motion } from "motion/react";
-import Image from "next/image";
-import { AnimateInView } from "@/components/shared/animate-in-view";
-import {RelatedCard} from "@/features/news/related-article";
-import {ArrowLeft} from "lucide-react";
-import { getDepartmentLabel } from "@/features/admin/news/news-data";
-
-const EASE = [0.16, 1, 0.3, 1] as const
-
-export function ArticleDetail({ post }: { post: Post }) {
-    const [related, setRelated] = useState<Post[]>([])
-
-    useEffect(() => {
-        const db = createClient()
-        // Try same category first, fall back to any posts
-        db.from('news_posts')
-            .select('id, slug, category, category_label, headline, excerpt, author, author_tag, published_at, cover:media_assets(storage_path, alt)')
-            .neq('id', post.id)
-            .eq('category', post.category)
-            .order('published_at', { ascending: false })
-            .limit(3)
-            .then(async ({ data: sameCat }) => {
-                const rows = sameCat ?? []
-                if (rows.length >= 2) return rows
-                const { data: anyPosts } = await db
-                    .from('news_posts')
-                    .select('id, slug, category, category_label, headline, excerpt, author, author_tag, published_at, cover:media_assets(storage_path, alt)')
-                    .neq('id', post.id)
-                    .order('published_at', { ascending: false })
-                    .limit(3)
-                return anyPosts ?? []
-            })
-            .then(rows => {
-                setRelated(
-                    rows.map((row: Record<string, unknown>) => {
-                        const cover = Array.isArray(row.cover) ? (row.cover as Record<string, unknown>[])[0] : row.cover as Record<string, unknown> | null
-                        return {
-                            id:            row.id as string,
-                            slug:          row.slug as string,
-                            category:      row.category as Post['category'],
-                            categoryLabel: row.category_label as string,
-                            date:          new Date(row.published_at as string).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
-                            image:         getMediaUrl(cover?.storage_path as string | null),
-                            imageAlt:      cover?.alt as string ?? row.headline as string,
-                            headline:      row.headline as string,
-                            excerpt:       row.excerpt as string,
-                            author:        row.author as string,
-                            author_tag:    (row.author_tag as string) ?? 'ict-directorate',
-                            content:       row.content as Post['content'] ?? [],
-                        }
-                    })
-                )
-            })
-    }, [post.id, post.category])
-
+/**
+ * Article page (layout A, the original): a wide photo across the top, then a narrow column with
+ * breadcrumb, category and date, serif headline, a short gold line and the text. Related posts below.
+ */
+export function ArticleDetail({ post, related }: { post: Post; related: Post[] }) {
     return (
-        <main className="flex flex-col w-full min-h-screen bg-background">
+        <main className="flex min-h-screen w-full flex-col bg-background pt-14 md:pt-[72px]">
+            {/* Shown at once (largest element on screen), so it is not animated in */}
+            <figure className="relative aspect-4/3 max-h-[560px] w-full overflow-hidden bg-muted sm:aspect-21/9">
+                <Image src={post.image} alt={post.imageAlt} fill unoptimized priority sizes="100vw" className="object-cover" />
+            </figure>
 
-            <motion.div
-                className="relative w-full aspect-[21/9] max-h-[560px] overflow-hidden"
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, ease: EASE }}
-            >
-                <Image
-                    src={post.image}
-                    alt={post.imageAlt}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    sizes="100vw"
-                    priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            </motion.div>
-
-            <div className="max-w-[760px] mx-auto w-full px-4 section-half">
-
-                <AnimateInView yOffset={12} duration={0.6}>
-                    <nav className="flex items-center gap-2 mb-10 text-[0.68rem] tracking-[0.12em] uppercase text-muted-foreground" aria-label="Breadcrumb">
-                        <Link href="/news-&-announcements" className="hover:text-foreground transition-colors duration-150 flex items-center gap-1">
-                            <span><ArrowLeft size={14}/></span> News
-                        </Link>
-                        <span aria-hidden>/</span>
-                        <span className="text-accent truncate max-w-[220px]">{post.categoryLabel}</span>
+            <article className="mx-auto w-full max-w-[760px] px-4 py-10 sm:px-8 md:py-14">
+                <AnimateInView yOffset={12} duration={0.6} once>
+                    <nav aria-label="Breadcrumb" className="mb-8">
+                        <ol className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/60">
+                            <li>
+                                <Link href={NEWS_PATH} className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-foreground">
+                                    <ArrowLeft className="size-3.5" aria-hidden="true" /> News
+                                </Link>
+                            </li>
+                            <li aria-hidden="true">/</li>
+                            <li aria-current="page" className="truncate text-foreground">{post.categoryLabel}</li>
+                        </ol>
                     </nav>
                 </AnimateInView>
 
-                <AnimateInView yOffset={16} duration={0.7} delay={0.05}>
-                    <div className="flex flex-wrap items-center gap-3 mb-6">
-                        <span className={`text-[0.58rem] font-bold tracking-[0.18em] uppercase px-3 py-1 ${categoryBadgeClass(post.category)}`}>
-                            {post.categoryLabel}
-                        </span>
-                        <span className="text-[0.75rem] font-light text-muted-foreground">{post.date}</span>
-                        <span className="w-[3px] h-[3px] rounded-full bg-border" aria-hidden />
-                        <span className="text-[0.75rem] font-light text-muted-foreground">
-                            {getDepartmentLabel(post.author_tag)}
-                        </span>
+                <AnimateInView yOffset={16} duration={0.7} delay={0.05} once>
+                    <div className="mb-6 flex flex-wrap items-center gap-3 text-[13px] text-foreground/65">
+                        <CategoryBadge category={post.category} label={post.categoryLabel} />
+                        <time dateTime={post.publishedAt}>{post.date}</time>
+                        <span aria-hidden="true" className="size-1 rounded-full bg-foreground/30" />
+                        <span>{getDepartmentLabel(post.author_tag)}</span>
                     </div>
-                </AnimateInView>
-
-                <AnimateInView yOffset={20} duration={0.8} delay={0.1}>
-                    <h1
-                        className="text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-[1.1] mb-10"
-                        style={headingStyle}
-                    >
+                    <h1 className="font-display font-bold leading-[1.1] text-foreground text-balance" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)" }}>
                         {post.headline}
                     </h1>
+                    <div aria-hidden="true" className="mb-8 mt-8 h-0.5 w-16 bg-secondary" />
                 </AnimateInView>
 
-                <AnimateInView yOffset={0} duration={0.6} delay={0.15}>
-                    <div className="w-16 h-0.5 bg-secondary mb-8" />
-                </AnimateInView>
-
-                <AnimateInView yOffset={16} duration={0.8} delay={0.2}>
+                <AnimateInView yOffset={16} duration={0.8} delay={0.1} once>
                     <div className="space-y-6">
                         {post.content.map((block, i) =>
-                            block.type === 'pullquote' ? (
-                                <blockquote
-                                    key={i}
-                                    className="border-l-[3px] border-secondary pl-7 my-10 text-[1.2rem] italic text-foreground font-normal leading-[1.55]"
-                                    style={headingStyle}
-                                >
+                            block.type === "pullquote" ? (
+                                <blockquote key={i} className="my-10 border-l-[3px] border-secondary pl-7 font-display text-[1.3rem] italic leading-[1.55] text-foreground">
                                     {block.text}
                                 </blockquote>
                             ) : (
-                                <p key={i} className="text-[0.95rem] font-light leading-[1.9]">
+                                <p key={i} className="text-[1.05rem] leading-[1.9] text-foreground/80">
                                     {block.text}
                                 </p>
-                            )
+                            ),
                         )}
                     </div>
                 </AnimateInView>
 
-                <AnimateInView yOffset={12} duration={0.6} delay={0.1}>
-                    <div className="mt-10 pt-10 border-t border-border">
-                        <Link
-                            href="/news-&-announcements"
-                            className="inline-flex items-center gap-1 text-[0.72rem] font-bold tracking-[0.12em] uppercase text-foreground/60 hover:text-foreground hover:gap-4 transition-all duration-200"
-                        >
-                            <span><ArrowLeft size={14}/></span> Back to all news
-                        </Link>
-                    </div>
-                </AnimateInView>
-            </div>
+                <div className="mt-10 border-t border-border pt-8">
+                    <Link href={NEWS_PATH} className="group inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/70 transition-colors hover:text-foreground">
+                        <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" /> Back to all news
+                    </Link>
+                </div>
+            </article>
 
             {related.length > 0 && (
-                <section className="bg-muted section-half section-container" aria-labelledby="related-heading">
-                    <div className="max-w-[var(--max-width,1400px)] mx-auto">
-                        <AnimateInView yOffset={16}>
-                            <div className="section-tag">
-                                <span className="block w-4 h-px bg-secondary shrink-0" aria-hidden />
-                                <span className="text-[10px] tracking-[0.3em] font-bold uppercase">More from HDM</span>
-                            </div>
-                            <h2 id="related-heading" className="text-[1.6rem] font-light text-foreground mb-10" style={headingStyle}>
+                <section aria-labelledby="related-heading" className="page-section bg-muted">
+                    <div className="site-container">
+                        <AnimateInView yOffset={16} once className="section-head">
+                            <SectionTag label="More from HDM" />
+                            <h2 id="related-heading" className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-foreground">
                                 You might also like
                             </h2>
                         </AnimateInView>
-                        <div className="grid grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1 gap-5">
+                        <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 md:gap-y-16 lg:grid-cols-3 lg:gap-x-10">
                             {related.map((p, i) => (
-                                <AnimateInView key={p.id} yOffset={16} delay={i * 0.06}>
-                                    <RelatedCard post={p} />
-                                </AnimateInView>
+                                <li key={p.id}>
+                                    <AnimateInView yOffset={16} delay={i * 0.06} once className="h-full">
+                                        <RelatedCard post={p} />
+                                    </AnimateInView>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
                 </section>
             )}

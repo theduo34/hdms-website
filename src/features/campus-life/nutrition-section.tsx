@@ -1,43 +1,20 @@
-"use client"
+import { SectionHead } from "@/components/shared/section-head"
+import { nutritionFacts } from "./campus-life"
 
-import { useWellbeing } from "@/hooks/use-campus-life"
-import { SectionIntro } from "@/components/shared/section-intro"
-import { AnimateInView } from "@/components/shared/animate-in-view"
-import { headingStyle } from "@/styles/font"
-
+/** Nutrition programme on the banner grey: three short points in columns. */
 export function NutritionSection() {
-  const { nutrition } = useWellbeing()
-
   return (
-    <section id="nutrition" aria-labelledby="nutrition-heading" className="section-container bg-muted">
-      <SectionIntro
-        tag="Nutrition Programme"
-        heading="Fuelling Young Minds."
-      />
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch mt-12">
-        {nutrition.map((fact, i) => (
-          <AnimateInView key={i} yOffset={20} delay={i * 0.1} duration={0.7}>
-            <article className="h-full flex flex-col bg-white rounded-2xl p-8 border border-border/40 hover:border-secondary/50 transition-all duration-300 cursor-default">
-              <span
-                className="card-ghost-num"
-                aria-hidden
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="w-8 h-[2px] bg-secondary mb-4" aria-hidden />
-              <h3
-                className="font-bold text-lg text-primary mb-3"
-                style={headingStyle}
-              >
-                {fact.label}
-              </h3>
-              <p className="flex-1 text-sm leading-relaxed">
-                {fact.description}
-              </p>
-            </article>
-          </AnimateInView>
-        ))}
+    <section id="nutrition" aria-labelledby="nutrition-heading" className="bg-muted">
+      <div className="site-container page-section">
+        <SectionHead id="nutrition-heading" label="Nutrition Programme" title={<>Fuelling <span className="text-secondary">Young Minds.</span></>} />
+        <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-3">
+          {nutritionFacts.map((fact) => (
+            <li key={fact.label} className="border-t border-foreground/15 py-6">
+              <h3 className="font-heading text-[1.2rem] font-semibold tracking-tight text-foreground">{fact.label}</h3>
+              <p className="mt-2 text-[0.98rem] leading-[1.75] text-foreground/75">{fact.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

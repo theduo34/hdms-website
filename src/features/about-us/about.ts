@@ -1,10 +1,12 @@
+/* Page order reads as one story: how it began, how it grew, where it is going, what it believes,
+   how it teaches, who leads it, school life, and the words it lives by. */
 export const sideNavSections = [
     { id: 'story',      label: 'Our Story'       },
-    { id: 'team',       label: 'Our Leadership'   },
-    { id: 'vision',     label: 'Vision & Mission' },
-    { id: 'montessori', label: 'Why Montessori'   },
-    { id: 'philosophy', label: 'Our Philosophy'   },
     { id: 'history',    label: 'Our History'      },
+    { id: 'vision',     label: 'Vision & Mission' },
+    { id: 'philosophy', label: 'Our Philosophy'   },
+    { id: 'montessori', label: 'Why Montessori'   },
+    { id: 'team',       label: 'Our Leadership'   },
     { id: 'houses',     label: 'House System'     },
     { id: 'anthem',     label: 'Anthem & Pledge'  },
 ]
@@ -13,7 +15,7 @@ export const story = {
     tag: 'Our Story',
     headline: 'Where It All Began',
     paragraphs: [
-        `Heaven's Dew Montessori was birthed under divine inspiration through a series of dreams and visions. Led by the Holy Spirit, Dr and Mrs Owusu founded this school - which they call a ministry - on 6th September 2017, in Koforidua, the capital of Ghana's Eastern Region.`,
+        `HDM Heaven's Dew Montessori was birthed under divine inspiration through a series of dreams and visions. Led by the Holy Spirit, Dr and Mrs Owusu founded this school - which they call a ministry - on 6th September 2017, in Koforidua, the capital of Ghana's Eastern Region.`,
         `Within a few years of opening, the school experienced remarkable growth in pupil intake, staff recruitment, and infrastructural expansion. Blessed with faithful parents who support every project the school undertakes, HDM has grown into one of the most respected Montessori institutions in the region.`,
         `We proudly uphold a "No child is left behind" policy, with a child-to-teacher ratio of 10:1 that guarantees every pupil receives the individual attention, support, and care they need at every stage of their education.`,
     ],
@@ -72,8 +74,8 @@ export const whyMontessori = {
     facts: [
         { num: '100+', label: 'Years of Research', desc: 'The Montessori method has over a century of research supporting its effectiveness across cultures and contexts.' },
         { num: '20,000+', label: 'Schools Worldwide', desc: 'Montessori is one of the most widely adopted educational philosophies globally, trusted by millions of families.' },
-        { num: '3×', label: 'Greater Independence', desc: 'Studies show Montessori students demonstrate significantly higher levels of self-direction and independent thinking.' },
-        { num: '94%', label: 'Parent Satisfaction', desc: 'The vast majority of Montessori parents report high satisfaction with their child\'s social and academic development.' },
+        { num: '10:1', label: 'Child-to-Teacher Ratio', desc: 'Every pupil receives the individual attention, support, and care they need at every stage of their education.' },
+        { num: '2017', label: 'Founded in Koforidua', desc: 'HDM Heaven\'s Dew Montessori opened on 6th September 2017 in Koforidua, the capital of Ghana\'s Eastern Region.' },
     ],
     principles: [
         { title: 'Child-Led Learning', desc: 'Children choose their activities within a structured environment, building intrinsic motivation and ownership of their education.' },
@@ -89,18 +91,25 @@ export const philosophy = {
     pullQuote: 'Education is not the filling of a pail, but the lighting of a fire.',
     pullAuthor: '- W.B. Yeats',
     paragraphs: [
-        `At Heaven's Dew Montessori, we believe that education goes far beyond academic achievement. Our Philosophy is rooted in the understanding that a truly educated child is one who is confident, compassionate, curious, and capable - not just in the classroom, but in life.`,
+        `At HDM Heaven's Dew Montessori, we believe that education goes far beyond academic achievement. Our Philosophy is rooted in the understanding that a truly educated child is one who is confident, compassionate, curious, and capable - not just in the classroom, but in life.`,
         `We see each child as a complete individual - with unique strengths, learning styles, and ways of engaging with the world. Our role as educators is not to mould children into a predetermined shape, but to create the conditions in which each child can discover and develop their own greatness.`,
         `This means we pay as much attention to emotional intelligence as we do to literacy. We value creativity as much as numeracy. We celebrate effort as much as achievement. And we build relationships - between teachers and students, between peers, and between the school and each family - that make learning feel safe, joyful, and meaningful.`,
         `Our Philosophy is not a policy. It is a practice - lived out every day in how our teachers speak to children, how our classrooms are arranged, how we celebrate milestones, and how we handle challenges.`,
+    ],
+    /* Option C cards: headings come from the first paragraph, text from the existing sentences */
+    beliefs: [
+        { title: 'Confident', desc: 'We see each child as a complete individual - with unique strengths, learning styles, and ways of engaging with the world.' },
+        { title: 'Compassionate', desc: 'We pay as much attention to emotional intelligence as we do to literacy.' },
+        { title: 'Curious', desc: 'We value creativity as much as numeracy.' },
+        { title: 'Capable', desc: 'We celebrate effort as much as achievement.' },
     ],
 }
 
 export const history = {
     tag: 'Our History',
-    headline: 'A Journey of Growth & Purpose',
+    headline: 'Growing Since 2017',
     timeline: [
-        { year: '2017', title: 'The Beginning', desc: "Heaven's Dew Montessori opens its doors in Koforidua on 6th September - founded by Dr and Mrs Owusu under divine inspiration, with a small cohort of pupils and a team of dedicated educators driven by a shared vision for child-centred education." },
+        { year: '2017', title: 'The Beginning', desc: "HDM Heaven's Dew Montessori opens its doors in Koforidua on 6th September - founded by Dr and Mrs Owusu under divine inspiration, with a small cohort of pupils and a team of dedicated educators driven by a shared vision for child-centred education." },
         { year: '2018', title: 'First Expansion', desc: 'Growing demand leads to the addition of our Primary programme, extending learning from Preschool through to primary level and significantly increasing student enrolment within the first two years.' },
         { year: '2019', title: 'New Campus Facilities', desc: "Construction of the school's dedicated library, computer lab, and outdoor learning spaces - creating the modern, fully equipped campus environment that defines HDM today." },
         { year: '2020', title: 'Upper Primary Launch', desc: 'The introduction of our Upper Primary programme completes the full school journey at HDM, allowing students to remain in the Montessori environment through to secondary school transition.' },

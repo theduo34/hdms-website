@@ -23,7 +23,7 @@ export async function seedSchoolSettings(db: SupabaseClient) {
     { key: 'open_day_time',         value: '9:00 AM – 12:00 PM'       },
     { key: 'open_day_location',     value: 'Main Campus'              },
     // ── School identity ───────────────────────────────────────────────────
-    { key: 'school_name',           value: "Heaven's Dew Montessori"  },
+    { key: 'school_name',           value: "HDM Heaven's Dew Montessori"  },
     { key: 'school_short_name',     value: 'HDM'                      },
     { key: 'school_founded',        value: '2017'                     },
     { key: 'school_motto',          value: 'Faith · Diligence · Excellence' },

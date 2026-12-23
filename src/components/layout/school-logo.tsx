@@ -1,13 +1,16 @@
-'use client';
-
 import Image from "next/image";
-import {headingStyle} from "@/styles/font";
-import {useRouter} from "next/navigation";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { headingStyle } from "@/styles/font";
 
 interface SchoolLogoProps {
     size?: "sm" | "md" | "lg";
     showName?: boolean;
     className?: string;
+    /** Only the header logo is above the fold, so only it should load with priority. */
+    priority?: boolean;
+    /** Called when the logo is clicked (the mobile menu uses it to close itself). */
+    onNavigate?: () => void;
 }
 
 const sizeMap = {
@@ -16,58 +19,58 @@ const sizeMap = {
     lg: "w-14 h-14",
 };
 
-export function SchoolLogo({ size = "md", showName = false, className = "" }: SchoolLogoProps) {
-    const router = useRouter();
-
+/** School crest (optionally with name and motto), linking to the home page. */
+export function SchoolLogo({ size = "md", showName = false, className, priority = false, onNavigate }: SchoolLogoProps) {
     return (
-        <div
-            className={`flex items-center gap-3 cursor-pointer ${className}`}
-            onClick={() => router.push("/")}
+        <Link
+            href="/"
+            onClick={onNavigate}
+            aria-label="HDM Heaven's Dew Montessori, home"
+            className={cn("flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary", className)}
         >
-            {/* Crest */}
-            <div className={`relative ${sizeMap[size]} rounded-full overflow-hidden shrink-0`}>
+            <span className={cn("relative block shrink-0 overflow-hidden rounded-full", sizeMap[size])}>
                 <Image
                     src="/assets/images/logo/school-crest.png"
                     fill
                     sizes="56px"
                     className="object-cover bg-white"
-                    priority
-                    alt="Heaven's Dew Montessori School Crest"
+                    priority={priority}
+                    alt=""
                 />
-            </div>
+            </span>
 
             {showName && (
                 <>
-                    <div className="w-px border border-secondary rounded-full self-stretch" />
+                    <span aria-hidden="true" className="w-px self-stretch rounded-full border border-secondary" />
 
-                    <div className="flex flex-col justify-center">
+                    <span aria-hidden="true" className="flex flex-col justify-center">
                         <span
-                            className="text-[6px] md:text-[8px] font-bold tracking-[0.25em] uppercase text-primary-foreground/50 leading-none mb-1"
+                            className="mb-1 text-[6px] font-bold uppercase leading-none tracking-[0.25em] text-primary-foreground/50 md:text-[8px]"
                             style={headingStyle}
                         >
                             HDM
                         </span>
                         <span
-                            className="text-[10px] md:text-[12px] font-black uppercase leading-[1.05] tracking-wide text-primary-foreground"
+                            className="text-[10px] font-black uppercase leading-[1.05] tracking-wide text-primary-foreground md:text-[12px]"
                             style={headingStyle}
                         >
                             Heaven&apos;s Dew
                             <br />
                             Montessori
                         </span>
-                        <div className="flex items-center gap-1 mt-1 md:mt-1.5">
+                        <span className="mt-1 flex items-center gap-1 md:mt-1.5">
                             {["Faith", "Diligence", "Excellence"].map((word, i) => (
                                 <span key={word} className="flex items-center gap-1">
-                                    <span className="text-[4px] md:text-[6px] font-bold uppercase tracking-[0.15em] text-secondary">
+                                    <span className="text-[4px] font-bold uppercase tracking-[0.15em] text-secondary md:text-[6px]">
                                         {word}
                                     </span>
-                                    {i < 2 && <span className="text-secondary/80 text-[8px]">•</span>}
+                                    {i < 2 && <span className="text-[8px] text-secondary/80">•</span>}
                                 </span>
                             ))}
-                        </div>
-                    </div>
+                        </span>
+                    </span>
                 </>
             )}
-        </div>
+        </Link>
     );
 }
