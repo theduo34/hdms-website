@@ -68,7 +68,7 @@ export function MainNavMenu() {
                     onMouseEnter={() => setOpenMenu(item.title)}
                     onClick={() => setOpenMenu(open ? null : item.title)}
                     className={cn(
-                      "relative isolate inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary xl:px-3.5 xl:text-[15px]",
+                      "relative isolate inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary min-[1120px]:px-3 xl:px-3.5 xl:text-[15px]",
                       active ? "text-secondary" : lit === item.title ? "text-primary-foreground" : "text-primary-foreground/70",
                     )}
                   >

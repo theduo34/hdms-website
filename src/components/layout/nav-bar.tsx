@@ -51,7 +51,7 @@ export function NavBar() {
                         : "border-primary-foreground/10 bg-primary",
                 )}
             >
-                <div className="site-container flex h-14 items-center justify-between gap-4 md:h-[72px]">
+                <div className="site-container flex h-14 items-center justify-between gap-4 md:h-[72px] lg:gap-2 xl:gap-4">
                     <SchoolLogo showName size="sm" priority className="md:[&>span:first-child]:size-12" />
 
                     <MainNavMenu />
@@ -59,7 +59,7 @@ export function NavBar() {
                     <div className="flex items-center gap-1.5">
                         <Link
                             href={APPLY_URL}
-                            className="hidden h-11 items-center rounded-full bg-secondary px-5 text-[15px] font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground lg:inline-flex"
+                            className="hidden h-11 items-center whitespace-nowrap rounded-full bg-secondary px-4 text-[14px] font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground lg:inline-flex xl:px-5 xl:text-[15px]"
                         >
                             Apply now
                         </Link>
