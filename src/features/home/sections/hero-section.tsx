@@ -39,14 +39,14 @@ export function HeroSection({ news, photos }: { news: HomeNewsPost[]; photos: St
           {/* Rendered visible on first paint: the headline is part of the page's main content (LCP). */}
           <h1
             id="hero-heading"
-            className="flex flex-col items-center gap-2 font-display text-[clamp(1.5rem,8vw,5.75rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(3rem,7vw,6.5rem)]"
+            className="flex flex-col items-center gap-2 font-display text-[clamp(1.5rem,9vw,3.85rem)] font-black uppercase italic leading-[0.9] tracking-tight text-primary-foreground md:gap-4 md:text-[clamp(3rem,7vw,6.5rem)]"
           >
-            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.5rem,1.5vw,1rem)]">
+            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.375rem,1.5vw,1rem)]">
               <span className="text-secondary">where</span>
               <span>the</span>
               <span className="text-secondary">dew</span>
             </span>
-            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.5rem,1.5vw,1rem)]">
+            <span className="flex flex-row flex-nowrap justify-center whitespace-nowrap gap-[clamp(0.375rem,1.5vw,1rem)]">
               <span>of</span>
               <span className="text-secondary">heaven</span>
               <span>

@@ -95,7 +95,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 - **Card / sub headings:** `font-heading font-semibold tracking-tight`.
 - **Small labels:** `text-[11px] font-bold uppercase tracking-[0.3em]` (never smaller than 10px).
 - **Body:** default sans (Geist), `text-foreground/70`–`/80`, `leading-relaxed`.
-- `headingStyle` is the same Georgia serif as an inline style (older code). In new code use the `font-display` class. The home hero `<h1>` matches the live site exactly: `font-display` black italic CAPITALS, `text-[clamp(1.5rem,8vw,5.75rem)] md:text-[clamp(3rem,7vw,6.5rem)]`, always exactly two lines (lines don't wrap; size scales with width on phones), `leading-[0.9] tracking-tight`. Do not change it.
+- `headingStyle` is the same Georgia serif as an inline style (older code). In new code use the `font-display` class. The home hero `<h1>`: `font-display` black italic CAPITALS, `text-[clamp(1.5rem,9vw,3.85rem)] md:text-[clamp(3rem,7vw,6.5rem)]`, always exactly two lines (lines don't wrap; size scales with width on phones; 9vw is the largest that fits, owner's choice), `leading-[0.9] tracking-tight`. Do not change it.
 - `.about-heading` is deprecated (now identical to `section-title`); use `section-title`.
 
 ### Layout & spacing
