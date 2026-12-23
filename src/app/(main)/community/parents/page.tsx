@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/community/parents", {
   openGraph: {
     title: "Parents & Families",
     description: "At HDM, parents are partners. Discover how we work together with families to give every child the best possible start in Koforidua, Ghana.",
-    url: "https://www.hdm.edu.gh/community/parents",
+    url: "https://hdm.edu.gh/community/parents",
   },
   twitter: {
     title: "Parents & Families",

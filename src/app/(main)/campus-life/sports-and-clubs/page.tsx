@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/campus-life/sports-and-clubs", 
   openGraph: {
     title: "Sports & Clubs",
     description: "From the football pitch to the art room, discover how HDM nurtures well-rounded, active, and confident children through sports and enrichment clubs.",
-    url: "https://www.hdm.edu.gh/campus-life/sports-and-clubs",
+    url: "https://hdm.edu.gh/campus-life/sports-and-clubs",
   },
   twitter: {
     title: "Sports & Clubs",

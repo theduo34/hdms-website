@@ -16,12 +16,12 @@ export const metadata: Metadata = pageMetadata("/", {
   },
   description:
     "Where every child's potential is discovered, not assigned. HDM Heaven's Dew Montessori in Koforidua, Ghana, blends timeless Montessori wisdom with modern excellence - raising confident, curious, and capable leaders grounded in Faith, Diligence, and Excellence.",
-  alternates: { canonical: "https://www.hdm.edu.gh" },
+  alternates: { canonical: "https://hdm.edu.gh" },
   openGraph: {
     title: "HDM Heaven's Dew Montessori | Montessori School in Koforidua, Ghana",
     description:
       "At HDM Heaven's Dew Montessori, we don't just educate children - we shape futures. From Little Angels to Year 7, every child is nurtured in an environment built on Faith, Diligence, and Excellence. Koforidua's most trusted Montessori experience awaits your child.",
-    url: "https://www.hdm.edu.gh",
+    url: "https://hdm.edu.gh",
   },
   twitter: {
     title: "HDM Heaven's Dew Montessori | Montessori School in Koforidua, Ghana",

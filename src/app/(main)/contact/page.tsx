@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/contact", {
     openGraph: {
         title: "Contact Us",
         description: "Have a question? Reach out to our admissions team or visit us at our campus in Koforidua. We're here to help your child find their place at HDM Heaven's Dew Montessori.",
-        url: "https://www.hdm.edu.gh/contact",
+        url: "https://hdm.edu.gh/contact",
     },
     twitter: {
         title: "Contact Us",

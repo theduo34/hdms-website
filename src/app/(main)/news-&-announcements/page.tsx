@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata("/news-&-announcements", {
   openGraph: {
     title: "News & Announcements",
     description: "From academic achievements to school updates - get the latest news directly from HDM Heaven's Dew Montessori, Koforidua.",
-    url: "https://www.hdm.edu.gh/news-&-announcements",
+    url: "https://hdm.edu.gh/news-&-announcements",
   },
   twitter: {
     title: "News & Announcements",

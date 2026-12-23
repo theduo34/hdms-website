@@ -34,8 +34,8 @@ function eventJsonLd(events: CalendarEvent[], today: string) {
           addressCountry: "GH",
         },
       },
-      organizer: { "@type": "Organization", name: "HDM Heaven's Dew Montessori", url: "https://www.hdm.edu.gh" },
-      url: `https://www.hdm.edu.gh/calender?event=${e.id}`,
+      organizer: { "@type": "Organization", name: "HDM Heaven's Dew Montessori", url: "https://hdm.edu.gh" },
+      url: `https://hdm.edu.gh/calender?event=${e.id}`,
     }))
 }
 

@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/community/service", {
   openGraph: {
     title: "Service & Outreach",
     description: "At HDM, we raise children who give back. Explore our community service initiatives, cultural celebrations, and outreach programmes in Koforidua, Ghana.",
-    url: "https://www.hdm.edu.gh/community/service",
+    url: "https://hdm.edu.gh/community/service",
   },
   twitter: {
     title: "Service & Outreach",

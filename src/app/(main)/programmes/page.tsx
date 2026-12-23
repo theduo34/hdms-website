@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/programmes", {
     openGraph: {
         title: "Programmes",
         description: "Explore our world-class Montessori programmes designed to nurture every child from early childhood through upper primary. Faith, Diligence, and Excellence at every stage.",
-        url: "https://www.hdm.edu.gh/programmes",
+        url: "https://hdm.edu.gh/programmes",
     },
     twitter: {
         title: "Programmes",

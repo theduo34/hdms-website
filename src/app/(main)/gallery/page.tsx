@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/gallery", {
     openGraph: {
         title: "Gallery",
         description: "A picture is worth a thousand words. See the joy, curiosity, and community that defines everyday life at HDM Heaven's Dew Montessori.",
-        url: "https://www.hdm.edu.gh/gallery",
+        url: "https://hdm.edu.gh/gallery",
     },
     twitter: {
         title: "Gallery",

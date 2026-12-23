@@ -6,6 +6,7 @@ export const shareImage = (title?: string) => ({
     url: title ? `/og?title=${encodeURIComponent(title)}` : '/og',
     width: 1200,
     height: 630,
+    type: 'image/jpeg',
     alt: title ? `${title} | ${SCHOOL_NAME}, Koforidua, Ghana` : `${SCHOOL_NAME}, Koforidua, Ghana`,
 })
 

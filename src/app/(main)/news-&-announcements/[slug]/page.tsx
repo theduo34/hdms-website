@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/metadata"
+import { isRealPhoto } from "@/lib/media"
 import { JsonLd } from "@/components/shared/json-ld"
 import { breadcrumbSchema, newsArticleSchema } from "@/lib/structured-data"
 import { notFound } from "next/navigation"
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       section: post.categoryLabel,
       // The article's own photo when it has one, otherwise the school share image with the headline
-      ...(post.image ? { images: [{ url: post.image, alt: post.imageAlt }] } : {}),
+      ...(isRealPhoto(post.image) ? { images: [{ url: post.image, alt: post.imageAlt }] } : {}),
     },
   })
 }

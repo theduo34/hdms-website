@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/campus-life/house-system", {
   openGraph: {
     title: "House System",
     description: "Four houses. One family. Learn how the HDM house system creates belonging, community, and competitive spirit for every child in Koforidua, Ghana.",
-    url: "https://www.hdm.edu.gh/campus-life/house-system",
+    url: "https://hdm.edu.gh/campus-life/house-system",
   },
   twitter: {
     title: "House System",

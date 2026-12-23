@@ -39,7 +39,7 @@ export const faqSchema = {
       "name": "How do I enrol my child at HDM Heaven's Dew Montessori?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can enrol your child by visiting our admissions page at https://www.hdm.edu.gh/admissions/apply, completing the online application, or contacting us at info@hdm.edu.gh or +233 24 497 4052. Early registration is encouraged as spaces are limited."
+        "text": "You can enrol your child by visiting our admissions page at https://hdm.edu.gh/admissions/apply, completing the online application, or contacting us at info@hdm.edu.gh or +233 24 497 4052. Early registration is encouraged as spaces are limited."
       }
     },
     {
@@ -119,7 +119,7 @@ export const faqSchema = {
       "name": "How do I find the best private school in Ghana for my child?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When looking for the best private school in Ghana — especially in Koforidua and the Eastern Region — consider the school's teaching philosophy, teacher qualifications, facilities, safety environment, co-curricular activities, and parent reviews. HDM Heaven's Dew Montessori scores highly on all these criteria and offers a proven Montessori education from Preschool through JHS. You can visit the campus or apply online at https://www.hdm.edu.gh."
+        "text": "When looking for the best private school in Ghana — especially in Koforidua and the Eastern Region — consider the school's teaching philosophy, teacher qualifications, facilities, safety environment, co-curricular activities, and parent reviews. HDM Heaven's Dew Montessori scores highly on all these criteria and offers a proven Montessori education from Preschool through JHS. You can visit the campus or apply online at https://hdm.edu.gh."
       }
     }
   ]

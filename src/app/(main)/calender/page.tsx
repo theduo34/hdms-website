@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/calender", {
     openGraph: {
         title: "School Calendar",
         description: "Never miss an important date. Browse the full HDM Heaven's Dew Montessori school calendar - term dates, holidays, and key events all in one place.",
-        url: "https://www.hdm.edu.gh/calender",
+        url: "https://hdm.edu.gh/calender",
     },
     twitter: {
         title: "School Calendar",

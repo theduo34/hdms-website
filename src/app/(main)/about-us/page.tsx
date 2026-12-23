@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/about-us", {
   openGraph: {
     title: "About Us",
     description: "Discover how HDM Heaven's Dew Montessori is redefining education in the Eastern Region of Ghana through child-centered learning and timeless Montessori principles.",
-    url: "https://www.hdm.edu.gh/about-us",
+    url: "https://hdm.edu.gh/about-us",
   },
   twitter: {
     title: "About Us",

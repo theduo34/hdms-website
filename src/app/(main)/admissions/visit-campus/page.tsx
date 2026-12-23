@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/admissions/visit-campus", {
     openGraph: {
         title: "Visit Our Campus",
         description: "Words can only say so much. Come visit our campus in Koforidua and see why families across the Eastern Region choose HDM Heaven's Dew Montessori.",
-        url: "https://www.hdm.edu.gh/admissions/visit-campus",
+        url: "https://hdm.edu.gh/admissions/visit-campus",
     },
     twitter: {
         title: "Visit Our Campus",

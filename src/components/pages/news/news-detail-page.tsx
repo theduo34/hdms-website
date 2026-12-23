@@ -1,7 +1,7 @@
 import { ArticleDetail } from "@/features/news/article-details"
 import { postHref, type Post } from "@/features/news/news"
 
-const SITE = "https://www.hdm.edu.gh"
+const SITE = "https://hdm.edu.gh"
 
 /** One article page, with NewsArticle structured data for search engines. */
 export function NewsDetailPage({ post, related }: { post: Post; related: Post[] }) {

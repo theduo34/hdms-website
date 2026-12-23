@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/admissions/tuition", {
     openGraph: {
         title: "Tuition & Fees",
         description: "Investing in your child's future starts here. View our tuition and fees for all programmes from Little Angels to Year 7.",
-        url: "https://www.hdm.edu.gh/admissions/tuition",
+        url: "https://hdm.edu.gh/admissions/tuition",
     },
     twitter: {
         title: "Tuition & Fees",

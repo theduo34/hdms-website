@@ -1,4 +1,5 @@
 import { contact, socials } from '@/features/footer/footer-data'
+import { isRealPhoto } from '@/lib/media'
 import { absoluteUrl, SCHOOL_FULL_NAME, SCHOOL_NAME, SITE_URL } from '@/lib/site'
 
 const ORG_ID = `${SITE_URL}/#school`
@@ -98,7 +99,7 @@ export function newsArticleSchema(post: { headline: string; excerpt: string; ima
         '@type': 'NewsArticle',
         headline: post.headline.slice(0, 110),
         description: post.excerpt,
-        image: post.image ? [post.image] : [absoluteUrl(`/og?title=${encodeURIComponent(post.headline)}`)],
+        image: isRealPhoto(post.image) ? [post.image] : [absoluteUrl(`/og?title=${encodeURIComponent(post.headline)}`)],
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
         author: post.author ? { '@type': 'Person', name: post.author } : { '@id': ORG_ID },

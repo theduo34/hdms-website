@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/admissions/apply", {
     openGraph: {
         title: "Apply for Admission",
         description: "Ready to enrol? Submit an application and take the first step toward a world-class Montessori education for your child in Koforidua, Ghana.",
-        url: "https://www.hdm.edu.gh/admissions/apply",
+        url: "https://hdm.edu.gh/admissions/apply",
     },
     twitter: {
         title: "Apply for Admission",

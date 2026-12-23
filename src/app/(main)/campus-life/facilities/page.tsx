@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/campus-life/facilities", {
   openGraph: {
     title: "Campus Facilities",
     description: "Explore the spaces that make HDM special - from our prepared Montessori environments to outdoor play areas and support facilities in Koforidua, Ghana.",
-    url: "https://www.hdm.edu.gh/campus-life/facilities",
+    url: "https://hdm.edu.gh/campus-life/facilities",
   },
   twitter: {
     title: "Campus Facilities",
