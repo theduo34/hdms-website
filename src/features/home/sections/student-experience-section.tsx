@@ -11,7 +11,7 @@ export function StudentExperienceSection() {
                 <SectionLabel label="LIFE ON & OFF CAMPUS" textColor="var(--color-foreground)" />
                 <h2
                     id="student-experience-heading"
-                    className="section-title my-8"
+                    className="section-title mb-8 mt-10"
                 >
                     THE STUDENT EXPERIENCE
                 </h2>

@@ -13,7 +13,7 @@ export function DayAtHdmSection() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <AnimateInView yOffset={10} once className="flex flex-col items-start gap-6">
             <SectionLabel label={dayAtHdmIntro.label} textColor="var(--color-foreground)" className="items-start" />
-            <h2 id="day-at-hdm-heading" className="section-title uppercase">
+            <h2 id="day-at-hdm-heading" className="section-title mt-4 uppercase">
               {dayAtHdmIntro.heading}
             </h2>
             <p className="max-w-md text-base leading-relaxed text-foreground/70">{dayAtHdmIntro.body}</p>

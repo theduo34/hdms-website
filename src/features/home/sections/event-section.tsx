@@ -54,7 +54,7 @@ export function EventsSection({ events }: { events: CalendarEvent[] }) {
       </div>
 
       <div className="section-inner relative z-10">
-        <AnimateInView yOffset={5} duration={0.6} once className="mb-12 flex justify-center">
+        <AnimateInView yOffset={5} duration={0.6} once className="mb-10 flex justify-center">
           <SectionLabel label="UPCOMING EVENTS" textColor="var(--color-foreground)" />
         </AnimateInView>
 

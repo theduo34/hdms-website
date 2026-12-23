@@ -15,7 +15,7 @@ export function HdmExperienceSection() {
                 <HDMLetters variant="centered" size="full" filled color="var(--color-primary)" animate={false} />
             </div>
 
-            <AnimateInView yOffset={5} duration={0.8} once className="relative z-10 mb-16 text-center">
+            <AnimateInView yOffset={5} duration={0.8} once className="relative z-10 mb-10 text-center md:mb-6">
                 <SectionLabel label="THE HDMs EXPERIENCE" textColor="var(--color-foreground)" />
             </AnimateInView>
 

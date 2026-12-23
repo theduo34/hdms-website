@@ -28,7 +28,7 @@ export function NewsSection({
       </div>
 
       <div className="site-container relative mt-4 pb-16 pt-64 md:pt-40">
-        <div className="mb-16 flex flex-col items-center gap-8">
+        <div className="mb-10 flex flex-col items-center gap-8">
           <div className="flex w-full justify-start">
             <button
               type="button"

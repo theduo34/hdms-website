@@ -8,7 +8,7 @@ export function FaqSection() {
     <section id="faq" aria-labelledby="faq-heading" className="section bg-background">
       <div className="section-inner grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <AnimateInView yOffset={24} duration={0.7} once>
-          <h2 id="faq-heading" className="section-title uppercase">
+          <h2 id="faq-heading" className="section-title">
             Common questions
           </h2>
           <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-foreground/70 md:text-xl">
