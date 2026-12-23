@@ -100,7 +100,7 @@ export function HouseSystem() {
                                 <div>
                                     <h3
                                         className="font-heading font-semibold leading-none text-white mb-4 tracking-[-0.025em]"
-                                        style={{ fontSize: 'clamp(2.5rem,6vw,4.5rem)' }}
+                                        style={{ fontSize: 'clamp(2.25rem,3.6vw,3.25rem)' }}
                                     >
                                         {house.name}
                                     </h3>

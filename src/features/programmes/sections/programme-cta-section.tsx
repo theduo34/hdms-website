@@ -8,7 +8,7 @@ export function ProgrammeCtaSection({ programme, years }: { programme: Programme
     <section aria-labelledby={`${programme.id}-cta`} className="-mx-4 rounded-none bg-muted px-4 py-12 md:-mx-8 md:rounded-3xl md:px-12 md:py-14 lg:mx-0">
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <div>
-          <h2 id={`${programme.id}-cta`} className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.1] text-foreground">
+          <h2 id={`${programme.id}-cta`} className="section-title">
             Ready to Give Your Child the
             <br />
             <span className="text-secondary">Perfect Start?</span>

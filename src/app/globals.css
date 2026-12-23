@@ -245,7 +245,7 @@
   /* Deprecated: use the section-title utility. Kept identical to it so pages not yet updated stay consistent. */
   .about-heading {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.01em;
@@ -365,7 +365,7 @@
    On dark sections add `text-primary-foreground`. */
 @utility section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;

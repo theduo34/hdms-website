@@ -9,8 +9,6 @@ export function ParentVoicesIntro({ centered = false, headingId }: { centered?: 
       <h2
         id={headingId}
         className="section-title mt-4 flex flex-col gap-1 text-center"
-        // Sized to fit the narrow column beside the two card columns
-        style={{ fontSize: "clamp(2.25rem, 3.6vw, 3.25rem)" }}
       >
         <span>VOICES OF</span>
         <span>HDM PARENTS</span>

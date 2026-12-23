@@ -7,7 +7,7 @@ export function ServiceCTASection() {
     <section aria-labelledby="service-cta-heading" className="bg-muted">
       <div className="site-container page-section flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <div>
-          <h2 id="service-cta-heading" className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.1] text-foreground">
+          <h2 id="service-cta-heading" className="section-title">
             Be Part of the <span className="text-secondary">HDM Community.</span>
           </h2>
           <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.75] text-foreground/75">
