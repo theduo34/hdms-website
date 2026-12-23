@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/metadata"
+import { JsonLd } from "@/components/shared/json-ld"
+import { breadcrumbSchema, newsArticleSchema } from "@/lib/structured-data"
 import { notFound } from "next/navigation"
 import { NewsDetailPage } from "@/components/pages/news/news-detail-page"
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/features/news/news-queries"
@@ -20,20 +23,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Article not found", robots: { index: false } }
 
   const url = postHref(post.slug)
-  return {
+  return pageMetadata(url, {
     title: post.headline,
     description: post.excerpt || "Read the latest news from HDM Heaven's Dew Montessori.",
-    alternates: { canonical: url },
     openGraph: {
       type: "article",
-      url,
       title: post.headline,
       description: post.excerpt,
       publishedTime: post.publishedAt,
-      images: post.image ? [{ url: post.image, alt: post.imageAlt }] : [],
+      section: post.categoryLabel,
+      // The article's own photo when it has one, otherwise the school share image with the headline
+      ...(post.image ? { images: [{ url: post.image, alt: post.imageAlt }] } : {}),
     },
-    twitter: { card: "summary_large_image", title: post.headline, description: post.excerpt },
-  }
+  })
 }
 
 export default async function NewsArticlePage({ params }: Props) {
@@ -42,5 +44,19 @@ export default async function NewsArticlePage({ params }: Props) {
   if (!post) notFound()
 
   const related = await getRelatedPosts(post)
-  return <NewsDetailPage post={post} related={related} />
+  const path = postHref(post.slug)
+  return (
+    <>
+      <JsonLd
+        data={[
+          newsArticleSchema({ ...post, path }),
+          breadcrumbSchema([
+            { name: "News & Announcements", path: "/news-&-announcements" },
+            { name: post.headline, path },
+          ]),
+        ]}
+      />
+      <NewsDetailPage post={post} related={related} />
+    </>
+  )
 }
