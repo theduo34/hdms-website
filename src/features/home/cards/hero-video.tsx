@@ -13,19 +13,19 @@ function canAutoplayFilm() {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
   const slow = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  const wide = window.matchMedia("(min-width: 768px)").matches
-  return wide && !slow && !reduced
+  return !slow && !reduced
 }
 
 /**
  * Hero backdrop. The poster photo renders immediately as the page's main image (LCP);
- * the film only downloads on larger screens with a decent connection, and can be paused.
+ * the film plays on phones and laptops alike, is skipped on data saver, 2G or reduced motion,
+ * and can be paused.
  */
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [enabled, setEnabled] = useState(false)
   const [ready, setReady] = useState(false)
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     // Deciding after mount keeps the server HTML identical for every visitor.
@@ -37,11 +37,10 @@ export function HeroVideo() {
     const video = videoRef.current
     if (!video) return
     if (video.paused) {
-      void video.play()
-      setPlaying(true)
+      // Rejected when the browser refuses playback; the button then keeps showing "play".
+      video.play().catch(() => {})
     } else {
       video.pause()
-      setPlaying(false)
     }
   }
 
@@ -67,6 +66,8 @@ export function HeroVideo() {
           preload="auto"
           poster={POSTER}
           onCanPlay={() => setReady(true)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           aria-hidden="true"
           className="absolute inset-0 h-full w-full scale-105 object-cover transition-opacity duration-1000"
           style={{ opacity: ready ? 0.7 : 0 }}
