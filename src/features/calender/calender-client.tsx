@@ -1,20 +1,17 @@
-﻿'use client'
+'use client'
 
 import { useState, useCallback } from 'react'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
-import { useCalenderData } from './use-calender'
-import { CalenderHeader } from './calender-header'
 import { CalenderControls } from './calender-controls'
 import { CalenderGrid } from './calender-grid'
 import { CalenderList } from './calender-list'
 import { CalenderEventSheet } from './calender-event-sheet'
 import { CalenderTermStrip } from './calender-term-strip'
-import { GridSkeleton, ListSkeleton } from './skeleton'
-// calendarEvents is static - safe to use for immediate URL-based month init
-import { calendarEvents, type EventCategory, type ViewMode } from './calender'
+import { type EventCategory, type ViewMode } from './calender'
+import type { CalendarData } from './calender-queries'
 
-export default function CalenderClient() {
-    const { loading, data } = useCalenderData()
+/** Month browser for the School Calendar. Events and terms are loaded on the server and passed in. */
+export default function CalenderClient({ data }: { data: CalendarData }) {
     const searchParams = useSearchParams()
     const router = useRouter()
     const pathname = usePathname()
@@ -25,7 +22,7 @@ export default function CalenderClient() {
         const now = new Date()
         const eventId = searchParams.get('event')
         if (eventId) {
-            const ev = calendarEvents.find((e) => e.id === eventId)
+            const ev = data.events.find((e) => e.id === eventId)
             if (ev) {
                 const d = new Date(`${ev.date}T00:00:00`)
                 return new Date(d.getFullYear(), d.getMonth(), 1)
@@ -40,7 +37,7 @@ export default function CalenderClient() {
     const urlEventId = searchParams.get('event')
     const urlFilter = searchParams.get('filter')
     const activeFilter: EventCategory | 'all' = (urlFilter && urlFilter !== 'all') ? urlFilter as EventCategory : 'all'
-    const selectedEvent = data?.events.find((e) => e.id === urlEventId) ?? null
+    const selectedEvent = data.events.find((e) => e.id === urlEventId) ?? null
 
     const handleFilterChange = useCallback((filter: EventCategory | 'all') => {
         const params = new URLSearchParams(searchParams.toString())
@@ -78,39 +75,34 @@ export default function CalenderClient() {
 
     return (
         <>
-            <CalenderHeader />
-
             <CalenderControls
                 currentMonth={currentMonth}
                 viewMode={viewMode}
                 activeFilter={activeFilter}
-                filters={data?.filters ?? []}
+                filters={data.filters}
                 onPrevMonth={handlePrevMonth}
                 onNextMonth={handleNextMonth}
                 onViewChange={setViewMode}
                 onFilterChange={handleFilterChange}
             />
 
-            {loading ? (
-                viewMode === 'grid' ? <GridSkeleton /> : <ListSkeleton />
-            ) : viewMode === 'grid' ? (
+            {viewMode === 'grid' ? (
                 <CalenderGrid
                     currentMonth={currentMonth}
-                    events={data?.events ?? []}
+                    events={data.events}
                     activeFilter={activeFilter}
                     onEventClick={(ev) => handleEventClick(ev.id, ev.date)}
                 />
             ) : (
                 <CalenderList
                     currentMonth={currentMonth}
-                    events={data?.events ?? []}
-                    terms={data?.terms ?? []}
+                    events={data.events}
                     activeFilter={activeFilter}
                     onEventClick={(ev) => handleEventClick(ev.id, ev.date)}
                 />
             )}
 
-            <CalenderTermStrip terms={data?.terms ?? []} loading={loading} />
+            <CalenderTermStrip terms={data.terms} />
 
             <CalenderEventSheet
                 event={selectedEvent}
