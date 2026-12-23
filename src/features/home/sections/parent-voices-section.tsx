@@ -14,7 +14,7 @@ export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
     <section id="parent-voices" aria-labelledby="parent-voices-heading" className="section relative overflow-x-clip bg-muted">
       {/* overflow-x-clip (not overflow-hidden) keeps the sticky heading working while clipping the slide-ins */}
       {/* Desktop: two staggered columns beside a sticky heading */}
-      <div className="section-left hidden items-start gap-8 md:flex">
+      <div className="section-left hidden items-start gap-8 lg:ml-0 lg:flex xl:ml-[16%]">
         <ul className="flex w-52 shrink-0 flex-col gap-4">
           {col1.map((voice, i) => (
             <li key={voice.id}><ParentVoiceCard voice={voice} index={i} /></li>
@@ -34,8 +34,8 @@ export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
         </AnimateInView>
       </div>
 
-      {/* Mobile: heading, then cards alternating left and right */}
-      <div className="flex flex-col gap-12 md:hidden">
+      {/* Phones and tablets: heading, then cards alternating left and right */}
+      <div className="flex flex-col gap-12 lg:hidden">
         <AnimateInView yOffset={5} duration={0.6} once>
           <ParentVoicesIntro centered />
         </AnimateInView>
