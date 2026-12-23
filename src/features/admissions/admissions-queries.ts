@@ -4,6 +4,8 @@ import { createPublicClient } from '@/lib/supabase/public'
 const TZ = 'Africa/Accra'
 
 export interface OpenDayInfo {
+    /** Calendar event id (sample rows start with "sample-") */
+    id: string
     /** ISO date, e.g. 2027-01-23 */
     date: string
     weekday: string
@@ -18,7 +20,7 @@ export interface OpenDayInfo {
     calendarUrl: string
 }
 
-type Row = { title: string; date: string; time: string | null; end_time: string | null; location: string | null; description: string | null }
+type Row = { id: string; title: string; date: string; time: string | null; end_time: string | null; location: string | null; description: string | null }
 
 /** "09:00" → "9:00 AM"; "9:00 AM" stays as it is. */
 function prettyTime(t: string | null) {
@@ -40,7 +42,7 @@ export const getNextOpenDay = cache(async (): Promise<OpenDayInfo | null> => {
     const today = todayInGhana()
     const { data, error } = await createPublicClient()
         .from('calendar_events')
-        .select('title, date, time, end_time, location, description')
+        .select('id, title, date, time, end_time, location, description')
         .ilike('title', '%open day%')
         .gte('date', today)
         .order('date', { ascending: true })
@@ -61,6 +63,7 @@ export const getNextOpenDay = cache(async (): Promise<OpenDayInfo | null> => {
     const next = new Date(Date.parse(row.date) + 864e5).toISOString().slice(0, 10).replaceAll('-', '')
 
     return {
+        id: row.id,
         date: row.date,
         weekday: fmt({ weekday: 'long' }),
         day: fmt({ day: 'numeric' }),
