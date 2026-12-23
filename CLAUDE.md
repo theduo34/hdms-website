@@ -146,8 +146,9 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Campus Life | Sports & Clubs, Facilities, Wellbeing, House System (`/campus-life/house-system`) |
 | Community | Parents & Families, Service & Outreach |
 
+- **Footer hover** (`.site-footer` in `globals.css`, CSS only): on hover the navy panel draws in and gold shows left, right and bottom. At rest no gold shows, except on touch screens. Owner's choice: keep it.
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
-- **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
+- **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text is gold. The dropdown is white with near-black text; its current item has a gold bar and bold text. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.
 - **Mobile** (`nav-overlay.tsx` + `mobile-menu*.tsx`): full-screen white drawer sliding from the top, with a navy top bar that matches the header, and numbered big titles in near-black. Sub-pages hang off a connecting tree line; the current page has a thicker gold branch and bold near-black text (gold text is unreadable on white), its group title has a gold underline, and the group opens automatically.
 - Header: transparent over the home hero at the top, navy with blur otherwise. Gold "Apply now" button (`/admissions/apply`) in the header and mobile menu. The home hero has no buttons.
 
@@ -199,8 +200,9 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 
 ## SEO, link previews & AI (llms.txt)
 
+- **Site address:** `https://hdm.edu.gh` (`SITE_URL`), without `www`. The host redirects `www` to it, so never write `www` in links or metadata.
 - **Page metadata:** wrap every page's metadata in `pageMetadata(path, {...})` (`src/lib/metadata.ts`). It sets the canonical address, site name, locale, a large Twitter/X card and a share image showing the page title. Pages only write `title` and `description` (plus `openGraph`/`twitter` text if it differs).
-- **Share image:** `/og?title=…` (`src/app/og/route.tsx`): school photo, crest, school name and page title, 1200×630. Articles use their own photo when they have one.
+- **Share image:** `/og?title=…` (`src/app/og/route.tsx`): school photo, crest, school name and page title, 1200×630. Must stay a JPEG under ~300 KB or WhatsApp shows no picture. Articles use their own photo when they have one.
 - **Structured data:** `src/lib/structured-data.ts` (School + WebSite in the root layout; FAQPage on the home page only, matching the visible FAQ; NewsArticle + BreadcrumbList on articles). Render with `<JsonLd>` (`src/components/shared/json-ld.tsx`). Contact facts come from `footer-data.ts`. No self-written reviews/ratings in structured data.
 - **Page list:** `SITE_PAGES` (`src/lib/llms/site-pages.ts`) feeds both `sitemap.xml` and `llms.txt`. Add new public pages there.
 - **llms.txt / llms-full.txt** are generated (`src/app/llms*.txt/route.ts`, `src/lib/llms/build-llms.ts`) from the same data the pages show, hourly. Sample rows are excluded.
