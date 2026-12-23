@@ -1,4 +1,5 @@
-import { CTAButton } from "@/components/shared/cta-button"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 /** Closing band on the banner grey: contact the school or join the PTA. */
 export function ServiceCTASection() {
@@ -14,10 +15,19 @@ export function ServiceCTASection() {
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <CTAButton href="/contact" variant="secondary">Contact Us</CTAButton>
-          <CTAButton href="/community/parents#pta" variant="outline-white" className="border-foreground/25 text-foreground hover:border-foreground/60 hover:bg-transparent hover:text-foreground">
+          <Link
+            href="/contact"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-secondary px-7 text-[13px] font-bold uppercase tracking-[0.12em] text-secondary-foreground transition-colors hover:bg-secondary/85"
+          >
+            Contact Us
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/community/parents#pta"
+            className="inline-flex min-h-12 items-center rounded-full border border-foreground/30 bg-transparent px-7 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-background"
+          >
             Join the PTA
-          </CTAButton>
+          </Link>
         </div>
       </div>
     </section>
