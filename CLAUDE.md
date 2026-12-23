@@ -111,6 +111,7 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 | Component | Use |
 |-----------|-----|
 | `PageHeader` | Banner at the top of every inner page (label + two-line h1, line 2 gold, description). Uses `site-container`. |
+| `SectionHead` | Inner-page section heading: `SectionTag` + `h2.section-title` (with id for `aria-labelledby`) + optional intro. Use it instead of hand-rolled heading blocks. |
 | `SectionTag` | Left-aligned label (gold rule + uppercase text) for inner-page sections. `tone="light"` on navy; `as="h3"` for sub-section titles. |
 | `SectionLabel` | Centred label with a gold rule underneath — home page sections. |
 | `SectionSubNav` | Row of links between the pages of one menu group (Academics / Campus Life / Community), right under the banner. Light, gold underline on the current page; not sticky. |
@@ -158,7 +159,8 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | About → Our Story, Gallery, News & Announcements, Contact Us | Done |
 | Admissions → Apply, Tuition & Fees, Visit Campus | Done |
 | Academics → Programmes, The School Day, School Calendar | Done |
-| Everything else (Campus Life, Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
+| Campus Life → Sports & Clubs, Facilities, Wellbeing, House System | Done |
+| Everything else (Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
 
 ### Consistency checklist for each page
 
