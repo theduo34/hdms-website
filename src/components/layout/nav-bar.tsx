@@ -48,7 +48,7 @@ export function NavBar() {
                     hidden && !open && "-translate-y-full",
                     transparent
                         ? "border-transparent bg-transparent"
-                        : "border-primary-foreground/10 bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80",
+                        : "border-primary-foreground/10 bg-primary",
                 )}
             >
                 <div className="site-container flex h-14 items-center justify-between gap-4 md:h-[72px]">

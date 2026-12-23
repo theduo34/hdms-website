@@ -53,7 +53,7 @@ export function GalleryFilterBar({
                 className={cn(
                     'sticky top-0 z-[30] transition-all duration-300',
                     stuck
-                        ? 'bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80 border-b border-primary-foreground/10 shadow-sm py-3'
+                        ? 'bg-primary border-b border-primary-foreground/10 shadow-sm py-3'
                         : 'bg-background border-b border-transparent py-4'
                 )}
             >

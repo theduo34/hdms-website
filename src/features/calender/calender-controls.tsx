@@ -55,7 +55,7 @@ export function CalenderControls({
                 className={cn(
                     'sticky top-0 z-30 transition-all duration-300',
                     stuck
-                        ? 'bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80 border-b border-primary-foreground/10 shadow-md'
+                        ? 'bg-primary border-b border-primary-foreground/10 shadow-md'
                         : 'bg-background border-b border-transparent'
                 )}
             >

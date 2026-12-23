@@ -36,7 +36,7 @@ export function NewsFilterBar({ active, filters, onChange }: Props) {
                 className={cn(
                     'sticky top-0 z-30 border-b transition-colors duration-300',
                     stuck
-                        ? 'border-primary-foreground/10 bg-primary/90 backdrop-blur-md supports-[backdrop-filter]:bg-primary/80'
+                        ? 'border-primary-foreground/10 bg-primary'
                         : 'border-transparent bg-background',
                 )}
             >
