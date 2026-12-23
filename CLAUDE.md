@@ -186,7 +186,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 - The `/calender` folder name is a typo — don't rename it without updating imports, nav and sitemap.
 - News: `/news-&-announcements` (ampersand intentional).
 - Moved routes (permanent 308 redirects in `next.config.ts`): `/campus-life/school-day` → `/academics/school-day`, `/community/house-system` → `/campus-life/house-system`.
-- When adding or moving a route, update `src/app/sitemap.ts`, `public/llms.txt`, `nav-data.ts`, the relevant sub-nav and the page's `openGraph.url`.
+- When adding or moving a route, update `SITE_PAGES` (`src/lib/llms/site-pages.ts`, feeds sitemap + llms.txt), `nav-data.ts`, the relevant sub-nav and the path passed to `pageMetadata`.
 - Home experience cards link to About anchors: `#vision`, `#houses`, `#story`, `#montessori`, `#philosophy`. About section ids live in `sideNavSections` (`src/features/about-us/about.ts`).
 
 ### Sample data
@@ -194,6 +194,17 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 `supabase/seed/sample-data.ts` inserts demo news posts (slug `sample-…`) and calendar events (id `sample-ev-…`) into the **live** Supabase project. Remove with `bun run db:sample:remove` before real content goes live. Never present sample rows as real school information.
 
 ---
+
+## SEO, link previews & AI (llms.txt)
+
+- **Page metadata:** wrap every page's metadata in `pageMetadata(path, {...})` (`src/lib/metadata.ts`). It sets the canonical address, site name, locale, a large Twitter/X card and a share image showing the page title. Pages only write `title` and `description` (plus `openGraph`/`twitter` text if it differs).
+- **Share image:** `/og?title=…` (`src/app/og/route.tsx`): school photo, crest, school name and page title, 1200×630. Articles use their own photo when they have one.
+- **Structured data:** `src/lib/structured-data.ts` (School + WebSite in the root layout; FAQPage on the home page only, matching the visible FAQ; NewsArticle + BreadcrumbList on articles). Render with `<JsonLd>` (`src/components/shared/json-ld.tsx`). Contact facts come from `footer-data.ts`. No self-written reviews/ratings in structured data.
+- **Page list:** `SITE_PAGES` (`src/lib/llms/site-pages.ts`) feeds both `sitemap.xml` and `llms.txt`. Add new public pages there.
+- **llms.txt / llms-full.txt** are generated (`src/app/llms*.txt/route.ts`, `src/lib/llms/build-llms.ts`) from the same data the pages show, hourly. Sample rows are excluded.
+- **Robots:** admin and login are noindex and disallowed; search engines, AI assistants and link-preview bots are welcome.
+- Icons and `site.webmanifest` live in `public/` (files in `src/app` are only served for Next's own names like `favicon.ico`).
+- Search console codes: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
 
 ## Database & Storage (Supabase)
 
