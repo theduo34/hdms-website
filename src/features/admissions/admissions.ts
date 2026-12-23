@@ -104,16 +104,15 @@ export const faqs = [
     },
 ]
 
-// icon keys map to Lucide icons rendered in components
+/**
+ * Open Day text that does not change. The date, time and location come from the school calendar
+ * (Admin → Calendar, an event titled "Open Day"); see getNextOpenDay in admissions-queries.ts.
+ */
 export const openDay = {
-    month: 'May',
-    day:   '17',
-    year:  '2025',
+    defaultLocation: "HDM Heaven's Dew Montessori, Koforidua, Eastern Region",
     details: [
-        { icon: 'clock',      label: 'Time',              text: '9:00 AM – 12:00 PM'                                                         },
-        { icon: 'mappin',     label: 'Location',          text: "HDM Heaven's Dew Montessori, Koforidua, Eastern Region"                          },
-        { icon: 'users',      label: 'Who Should Attend', text: 'Prospective parents and guardians - children are welcome to join.'           },
-        { icon: 'clipboard',  label: 'What to Expect',    text: 'Campus tour, classroom observations, Q&A with teachers and the headmistress.' },
+        { label: 'Who Should Attend', text: 'Prospective parents and guardians - children are welcome to join.' },
+        { label: 'What to Expect', text: 'Campus tour, classroom observations, Q&A with teachers and the headmistress.' },
     ],
 }
 

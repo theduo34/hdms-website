@@ -3,8 +3,9 @@ import { PageHeader } from '@/components/shared/page-header'
 import { AdmissionsLayout } from '@/features/admissions/admissions-layout'
 import { OpenDaySection, ContactAdmissions } from '@/features/admissions/AdmissionsSections'
 import { visitSideNavSections } from '@/features/admissions/admissions'
+import type { OpenDayInfo } from '@/features/admissions/admissions-queries'
 
-export function VisitCampusPage() {
+export function VisitCampusPage({ openDay }: { openDay: OpenDayInfo | null }) {
     return (
         <main className="min-h-screen w-full">
             <SmoothScroll>
@@ -17,7 +18,7 @@ export function VisitCampusPage() {
                     watermark="Visit"
                 />
                 <AdmissionsLayout sections={visitSideNavSections}>
-                    <OpenDaySection />
+                    <OpenDaySection openDay={openDay} />
                     <ContactAdmissions />
                 </AdmissionsLayout>
             </SmoothScroll>

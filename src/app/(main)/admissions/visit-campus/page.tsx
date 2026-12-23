@@ -11,12 +11,17 @@ export const metadata: Metadata = {
     },
     twitter: {
         title: "Visit Our Campus",
-        description: "Words can only say so much. Come visit-campus our campus in Koforidua and see why families across the Eastern Region choose HDM Heaven's Dew Montessori.",
+        description: "Words can only say so much. Come visit our campus in Koforidua and see why families across the Eastern Region choose HDM Heaven's Dew Montessori.",
     },
 }
 
 import { VisitCampusPage } from "@/components/pages/admissions/visit-campus-page";
+import { getNextOpenDay } from "@/features/admissions/admissions-queries";
 
-export default function VisitCampus() {
-    return <VisitCampusPage />
+// Rebuilt every 5 minutes (and at once when the calendar is edited in the admin), so the Open Day date stays current
+export const revalidate = 300
+
+export default async function VisitCampus() {
+    const openDay = await getNextOpenDay()
+    return <VisitCampusPage openDay={openDay} />
 }
