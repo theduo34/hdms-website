@@ -1,7 +1,7 @@
 {
   "name": "HDM Heaven's Dew Montessori",
   "short_name": "HDM",
-  "description": "The best Montessori school in Koforidua, Ghana — Faith, Diligence and Excellence. Preschool through Junior High School.",
+  "description": "HDM Heaven's Dew Montessori, Koforidua, Ghana: Montessori education from Little Angels to Year 7 (JHS 1). Faith, Diligence and Excellence.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
@@ -24,13 +24,13 @@
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
