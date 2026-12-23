@@ -1,8 +1,6 @@
 import { PageHeader } from '@/components/shared/page-header'
-import { getAcademicYear } from '@/lib/utils'
 
-export function CalenderHeader() {
-    const { label, endYear } = getAcademicYear()
+export function CalenderHeader({ label, years }: { label: string; years: string }) {
 
     return (
         <PageHeader
@@ -10,7 +8,7 @@ export function CalenderHeader() {
             label={label}
             headingLine1="School"
             headingLine2="Calendar."
-            watermark={String(endYear)}
+            watermark={years.split(' / ').pop() ?? years}
             description="Stay on top of term dates, school events, examinations, and holidays across the full academic year."
         />
     )

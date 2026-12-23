@@ -102,7 +102,7 @@ export default function CalenderClient({ data }: { data: CalendarData }) {
                 />
             )}
 
-            <CalenderTermStrip terms={data.terms} />
+            <CalenderTermStrip terms={data.terms} label={data.schoolYear.label} />
 
             <CalenderEventSheet
                 event={selectedEvent}

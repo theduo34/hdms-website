@@ -1,4 +1,3 @@
-import { getAcademicYear } from '@/lib/utils'
 import { SectionTag } from '@/components/shared/section-tag'
 import type { AcademicTerm } from './calender'
 
@@ -9,10 +8,12 @@ function formatShort(dateStr: string): string {
     return `${d.getDate()} ${SHORT[d.getMonth()]} ${d.getFullYear()}`
 }
 
-/** Term dates on the banner grey: each term or break as a plain row, the current term marked. */
-export function CalenderTermStrip({ terms }: { terms: AcademicTerm[] }) {
-    const { label } = getAcademicYear()
-    if (terms.length === 0) return null
+/**
+ * Term dates on the banner grey: the current and coming terms as plain rows, the current one marked.
+ * Finished terms are left out; when none are left it says the next dates are on their way.
+ */
+export function CalenderTermStrip({ terms, label }: { terms: AcademicTerm[]; label: string }) {
+    const shown = terms.filter((t) => !t.isPast)
 
     return (
         <section className="mt-10 bg-muted md:mt-14" aria-labelledby="term-dates-heading">
@@ -23,8 +24,18 @@ export function CalenderTermStrip({ terms }: { terms: AcademicTerm[] }) {
                         Term <span className="text-secondary">Dates.</span>
                     </h2>
                 </div>
+                {shown.length === 0 ? (
+                    <div className="self-end border-t border-foreground/15 pt-6">
+                        <p className="font-display text-[1.6rem] font-bold leading-tight text-foreground">
+                            New term dates <span className="text-secondary">coming soon.</span>
+                        </p>
+                        <p className="mt-3 max-w-[48ch] text-[0.98rem] leading-[1.75] text-foreground/75">
+                            The dates for the next terms will be posted here as soon as they are confirmed. For anything urgent, please contact the school office.
+                        </p>
+                    </div>
+                ) : (
                 <dl className="border-t border-foreground/15">
-                    {terms.map((term) => (
+                    {shown.map((term) => (
                         <div key={term.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-foreground/15 py-5">
                             <dt className={term.isBreak ? 'text-[1.05rem] text-foreground/70' : 'font-display text-[1.35rem] font-bold leading-tight text-foreground'}>
                                 {term.name}
@@ -40,6 +51,7 @@ export function CalenderTermStrip({ terms }: { terms: AcademicTerm[] }) {
                         </div>
                     ))}
                 </dl>
+                )}
             </div>
         </section>
     )

@@ -9,7 +9,7 @@ export function CalenderPage({ data }: { data: CalendarData }) {
     return (
         <main className="min-h-screen w-full">
             <SmoothScroll>
-                <CalenderHeader />
+                <CalenderHeader label={data.schoolYear.label} years={data.schoolYear.years} />
                 <AcademicsSubNav />
                 <Suspense>
                     <CalenderClient data={data} />

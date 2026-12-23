@@ -5,7 +5,7 @@ import { ProgrammesHeroSection } from "@/features/programmes/sections/programmes
 import { ProgrammePanel } from "@/features/programmes/sections/programme-panel"
 import { ProgrammeTabs } from "@/features/programmes/sections/programme-tabs"
 
-export function ProgrammesPage() {
+export function ProgrammesPage({ years }: { years: string }) {
     return (
         <main className="min-h-screen w-full">
             <SmoothScroll>
@@ -13,7 +13,7 @@ export function ProgrammesPage() {
                 <AcademicsSubNav />
                 <ProgrammeTabs
                     tabs={programmes.map((p) => ({ id: p.id, label: p.tabLabel }))}
-                    panels={programmes.map((p) => <ProgrammePanel key={p.id} programme={p} />)}
+                    panels={programmes.map((p) => <ProgrammePanel key={p.id} programme={p} years={years} />)}
                 />
             </SmoothScroll>
         </main>

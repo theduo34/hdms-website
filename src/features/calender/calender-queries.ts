@@ -1,12 +1,14 @@
 import { cache } from 'react'
 import { createPublicClient } from '@/lib/supabase/public'
 import type { CalendarEventRow, AcademicTermRow } from '@/lib/supabase/types'
+import { getSchoolYear, type SchoolYear } from '@/lib/academic-year'
 import { calendarFilters, type AcademicTerm, type CalendarEvent, type CalendarFilter, type EventCategory } from './calender'
 
 export interface CalendarData {
     events: CalendarEvent[]
     filters: CalendarFilter[]
     terms: AcademicTerm[]
+    schoolYear: SchoolYear
 }
 
 /** All calendar events and terms, loaded on the server (fails soft to empty lists). */
@@ -38,14 +40,17 @@ export const getCalendarData = cache(async (): Promise<CalendarData> => {
         isHighlight: row.is_highlight ?? undefined,
     }))
 
+    // "Current" comes from today's date, not the stored flag, so it can never go stale
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Accra' })
     const terms: AcademicTerm[] = ((termRows ?? []) as unknown as AcademicTermRow[]).map((row) => ({
         id: row.id,
         name: row.name,
         startDate: row.start_date,
         endDate: row.end_date,
-        isCurrent: row.is_current,
+        isCurrent: today >= row.start_date && today <= row.end_date,
+        isPast: row.end_date < today,
         isBreak: row.is_break,
     }))
 
-    return { events, filters: calendarFilters, terms }
+    return { events, filters: calendarFilters, terms, schoolYear: await getSchoolYear() }
 })

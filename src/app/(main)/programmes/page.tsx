@@ -15,11 +15,13 @@ export const metadata: Metadata = {
     },
 }
 
-// Rebuilt daily so the academic year in the closing band stays current
-export const revalidate = 86400
+import { ProgrammesPage } from "@/components/pages/programmes/programmes-page"
+import { getSchoolYear } from "@/lib/academic-year"
 
-import { ProgrammesPage } from "@/components/pages/programmes/programmes-page";
+// The academic year comes from the term dates in the admin
+export const revalidate = 300
 
-export default function Programmes() {
-    return <ProgrammesPage />
+export default async function Programmes() {
+    const { years } = await getSchoolYear()
+    return <ProgrammesPage years={years} />
 }

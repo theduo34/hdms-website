@@ -15,11 +15,13 @@ export const metadata: Metadata = {
     },
 }
 
-// Rebuilt daily so the academic year in the banner stays current
-export const revalidate = 86400
-
 import { ApplyPage } from "@/components/pages/admissions/apply-page";
+import { getSchoolYear } from "@/lib/academic-year";
 
-export default function Apply() {
-    return <ApplyPage />
+// The academic year comes from the term dates in the admin; refreshed with the calendar
+export const revalidate = 300
+
+export default async function Apply() {
+    const { label } = await getSchoolYear()
+    return <ApplyPage yearLabel={label} />
 }

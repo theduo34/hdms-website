@@ -6,16 +6,14 @@ import Requirements from '@/features/admissions/Requirements'
 import ApplyNow from '@/features/admissions/ApplyNow'
 import { FAQsSection } from '@/features/admissions/AdmissionsSections'
 import { applySideNavSections } from '@/features/admissions/admissions'
-import { getAcademicYear } from '@/lib/utils'
 
-export function ApplyPage() {
-    const { label } = getAcademicYear()
+export function ApplyPage({ yearLabel }: { yearLabel: string }) {
     return (
         <main className="min-h-screen w-full">
             <SmoothScroll>
                 <PageHeader
                     iconName="clipboard"
-                    label={label}
+                    label={yearLabel}
                     headingLine1="Begin Your Child's"
                     headingLine2="Application."
                     description="Joining Heaven's Dew Montessori School is the first step towards giving your child an education that truly sees, understands, and nurtures them. We're delighted you're considering us."

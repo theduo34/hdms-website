@@ -22,6 +22,8 @@ export interface AcademicTerm {
     startDate: string
     endDate: string
     isCurrent: boolean
+    /** Ended before today (worked out on the server) */
+    isPast?: boolean
     isBreak: boolean
 }
 

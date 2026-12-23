@@ -1,10 +1,8 @@
 import { CTAButton } from "@/components/shared/cta-button"
-import { getAcademicYear } from "@/lib/utils"
 import type { Programme } from "@/features/programmes"
 
 /** Closing band on the banner grey: invitation to apply for this programme. */
-export function ProgrammeCtaSection({ programme }: { programme: Programme }) {
-  const { endYear } = getAcademicYear()
+export function ProgrammeCtaSection({ programme, years }: { programme: Programme; years: string }) {
 
   return (
     <section aria-labelledby={`${programme.id}-cta`} className="-mx-4 rounded-none bg-muted px-4 py-12 md:-mx-8 md:rounded-3xl md:px-12 md:py-14 lg:mx-0">
@@ -16,7 +14,7 @@ export function ProgrammeCtaSection({ programme }: { programme: Programme }) {
             <span className="text-secondary">Perfect Start?</span>
           </h2>
           <p className="mt-4 text-[1rem] text-foreground/70">
-            Admissions open for the {endYear - 1}/{endYear} academic year. Limited spaces available.
+            Admissions open for the {years.replace(' / ', '/')} academic year. Limited spaces available.
           </p>
         </div>
         <CTAButton href={programme.ctaHref} variant="secondary" className="shrink-0 whitespace-nowrap">

@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { yearsFromTerms } from '@/lib/academic-year'
 import { createPublicClient } from '@/lib/supabase/public'
 import { getMediaUrl } from '@/lib/media'
 import type { Announcement, Post, PostCategory, TermRow, TermSpotlight } from './news'
@@ -131,9 +132,7 @@ async function getTerms(): Promise<TermsData> {
         spotlight.daysToStart = Math.ceil((Date.parse(row.start_date) - Date.parse(today)) / DAY)
     }
 
-    const firstYear = rows[0].start_date.slice(0, 4)
-    const lastYear = rows[rows.length - 1].end_date.slice(0, 4)
-    return { termDates, spotlight, academicYear: firstYear === lastYear ? firstYear : `${firstYear} / ${lastYear}` }
+    return { termDates, spotlight, academicYear: yearsFromTerms(rows) }
 }
 
 export async function getNewsPageData(): Promise<NewsPageData> {

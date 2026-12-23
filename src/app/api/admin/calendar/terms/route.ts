@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { apiGuard } from '@/lib/admin/api-guard'
 import { z } from 'zod'
 
@@ -10,6 +11,11 @@ const schema = z.object({
   is_current: z.boolean().default(false),
   is_break: z.boolean().default(false),
 })
+
+/** Pages that show term dates or the academic year: refresh them after any change. */
+function revalidateTerms() {
+  for (const path of ['/', '/calender', '/news-&-announcements', '/admissions/apply', '/programmes']) revalidatePath(path)
+}
 
 export async function GET(req: NextRequest) {
   const { db, err, json } = await apiGuard(req, 'calendar', 'read')
@@ -41,6 +47,7 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateTerms()
   return json!(data, 201)
 }
 
@@ -67,6 +74,7 @@ export async function PATCH(req: NextRequest) {
     .single()
 
   if (error) return json!({ error: error.message }, 500)
+  revalidateTerms()
   return json!(data)
 }
 
@@ -79,5 +87,6 @@ export async function DELETE(req: NextRequest) {
 
   const { error } = await db!.from('academic_terms').delete().eq('id', id)
   if (error) return json!({ error: error.message }, 500)
+  revalidateTerms()
   return json!({ success: true })
 }
