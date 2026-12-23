@@ -4,7 +4,7 @@ import { clubActivities } from "@/features/programmes"
 /** After School clubs in two lists (free and premium), each with the day it runs. */
 export function ProgrammeClubsSection() {
   return (
-    <section aria-labelledby="clubs-heading" className="page-section border-t border-border">
+    <section aria-labelledby="clubs-heading" className="pt-14 md:pt-20">
       <div className="section-head">
         <SectionTag label="Club Activities" />
         <h2 id="clubs-heading" className="section-title">

@@ -4,7 +4,7 @@ import type { Programme } from "@/features/programmes"
 /** What the programme covers: subject and a sentence each, in three columns of plain text. */
 export function ProgrammeCurriculumSection({ programme }: { programme: Programme }) {
   return (
-    <section aria-labelledby={`${programme.id}-curriculum`} className="page-section border-t border-border">
+    <section aria-labelledby={`${programme.id}-curriculum`} className="pt-14 md:pt-20">
       <div className="section-head">
         <SectionTag label="Curriculum" />
         <h2 id={`${programme.id}-curriculum`} className="section-title">

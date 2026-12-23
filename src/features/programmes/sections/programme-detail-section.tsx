@@ -6,7 +6,7 @@ import { ProgrammeStatsBar } from "./programme-stats-bar"
 /** Programme introduction: label, title and description beside a school photo, then the key facts. */
 export function ProgrammeDetailSection({ programme }: { programme: Programme }) {
   return (
-    <section aria-labelledby={`${programme.id}-heading`} className="page-section">
+    <section aria-labelledby={`${programme.id}-heading`} className="pt-10 md:pt-14">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
           <SectionTag label={programme.sectionLabel} />

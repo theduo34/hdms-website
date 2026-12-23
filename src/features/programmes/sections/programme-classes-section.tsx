@@ -6,7 +6,7 @@ export function ProgrammeClassesSection({ programme }: { programme: Programme })
   if (programme.classes.length === 0) return null
 
   return (
-    <section aria-labelledby={`${programme.id}-classes`} className="page-section border-t border-border">
+    <section aria-labelledby={`${programme.id}-classes`} className="pt-14 md:pt-20">
       <div className="section-head">
         <SectionTag label="Class Structure" />
         <h2 id={`${programme.id}-classes`} className="section-title">
