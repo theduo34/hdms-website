@@ -373,6 +373,49 @@
   text-wrap: balance;
 }
 
+/* ── Footer hover ────────────────────────────────────────────────────────────
+   Pointing at the footer draws the navy panel in, showing gold on the left, right
+   and bottom. The strip's 4.5rem comes from moving up 2.5rem and trimming 2rem of
+   top padding, so the page height never changes and nothing jumps.
+   Touch screens and keyboard focus: gold strip shown. */
+@layer components {
+  .site-footer-panel {
+    padding-top: 6rem;
+    border-radius: 0 0 2.5rem 2.5rem;
+  }
+  .site-footer-strip {
+    height: 4.5rem;
+  }
+  @media (hover: hover) {
+    .site-footer,
+    .site-footer-panel,
+    .site-footer-strip {
+      transition: padding 0.8s cubic-bezier(0.16, 1, 0.3, 1), margin 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.8s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .site-footer:not(:hover, :has(:focus-visible)) .site-footer-panel {
+      border-radius: 0;
+    }
+    .site-footer:not(:hover, :has(:focus-visible)) .site-footer-strip {
+      height: 0;
+    }
+    .site-footer:is(:hover, :has(:focus-visible)) {
+      margin-top: -2.5rem;
+      padding-inline: 1rem;
+    }
+    .site-footer:is(:hover, :has(:focus-visible)) .site-footer-panel {
+      padding-top: 4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer,
+    .site-footer-panel,
+    .site-footer-strip {
+      transition: none;
+    }
+  }
+}
+
 /* ── Site container ──────────────────────────────────────────────────────────
    One width rule for the navbar, sections and footer: full width up to 1440px,
    centred, with 16px / 32px / 64px side padding (phone / tablet / laptop+). */

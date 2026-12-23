@@ -8,12 +8,13 @@ const link = "rounded-sm transition-opacity hover:opacity-75 focus-visible:outli
 
 /**
  * Site footer. A server component: no JavaScript except the small "Back to top" button.
- * The gold strip is always there, so nothing moves when the pointer enters the footer.
+ * On hover the navy panel draws in and the gold behind it shows on the left, right and bottom
+ * (`.site-footer` in globals.css). Touch screens have no hover, so they always show the gold strip.
  */
 export function Footer() {
     return (
-        <footer className="flex w-full flex-col bg-secondary">
-            <div className="relative z-10 w-full rounded-b-[2.5rem] bg-primary pb-12 pt-24">
+        <footer className="site-footer relative z-10 flex w-full flex-col bg-secondary">
+            <div className="site-footer-panel relative z-10 w-full bg-primary pb-12">
                 <div className="site-container flex flex-col">
                     <div className="mb-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-14 lg:flex lg:justify-between lg:gap-12">
                         {/* Logo + socials take the full first row until desktop; on desktop the four columns spread with equal gaps */}
@@ -83,7 +84,7 @@ export function Footer() {
                 </div>
             </div>
 
-            <div className="flex h-18 items-center justify-center">
+            <div className="site-footer-strip flex items-center justify-center overflow-hidden">
                 <BackToTop />
             </div>
         </footer>
