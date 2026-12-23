@@ -142,7 +142,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Admissions | Apply, Tuition & Fees, Visit Campus (+ "Admissions questions" footer link) |
 | Academics | Programmes, The School Day (`/academics/school-day`), School Calendar (`/calender`) |
 | Campus Life | Sports & Clubs, Facilities, Wellbeing, House System (`/campus-life/house-system`) |
-| Community | Parents & Families, Service & Outreach, Events |
+| Community | Parents & Families, Service & Outreach |
 
 - `isActivePath(pathname, href)` / `isGroupActive(pathname, item)` decide the current page everywhere. Links with `#` or `?` are never "current".
 - **Desktop** (`main-nav-menu.tsx`): pill menu; a highlight slides (`layoutId="nav-pill"`) to the hovered item, then the open menu, then the current page's group. Current group text and current dropdown item are gold. One dropdown panel stays mounted and swaps contents. Icons via `MenuIconTile`.

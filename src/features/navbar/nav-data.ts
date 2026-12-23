@@ -12,7 +12,6 @@ import {
   Info,
   Mail,
   Newspaper,
-  PartyPopper,
   Shield,
   Sun,
   Trophy,
@@ -89,7 +88,6 @@ export const navItems: NavItem[] = [
     children: [
       { title: "Parents & Families", href: "/community/parents", body: "Partnering with HDM families", icon: Users },
       { title: "Service & Outreach", href: "/community/service", body: "Serving Koforidua and beyond", icon: HandHeart },
-      { title: "Events", href: "/calender?filter=event", body: "Celebrations, performances and more", icon: PartyPopper },
     ],
   },
 ]
