@@ -14,7 +14,7 @@ interface SchoolLogoProps {
 }
 
 const sizeMap = {
-    sm: "w-8 h-8",
+    sm: "w-11 h-11",
     md: "w-12 h-12",
     lg: "w-14 h-14",
 };
@@ -45,23 +45,23 @@ export function SchoolLogo({ size = "md", showName = false, className, priority 
 
                     <span aria-hidden="true" className="flex flex-col justify-center">
                         <span
-                            className="mb-1 text-[6px] font-bold uppercase leading-none tracking-[0.25em] text-primary-foreground/50 md:text-[8px]"
+                            className="mb-0.5 text-[8px] font-bold uppercase leading-none tracking-[0.25em] text-primary-foreground/50 md:mb-1"
                             style={headingStyle}
                         >
                             HDM
                         </span>
                         <span
-                            className="text-[10px] font-black uppercase leading-[1.05] tracking-wide text-primary-foreground md:text-[12px]"
+                            className="text-[13px] font-black uppercase leading-none tracking-wide text-primary-foreground md:text-[12px] md:leading-[1.05]"
                             style={headingStyle}
                         >
                             Heaven&apos;s Dew
                             <br />
                             Montessori
                         </span>
-                        <span className="mt-1 flex items-center gap-1 md:mt-1.5">
+                        <span className="mt-1 flex items-center gap-1 leading-none md:mt-1.5 md:leading-normal">
                             {["Faith", "Diligence", "Excellence"].map((word, i) => (
                                 <span key={word} className="flex items-center gap-1">
-                                    <span className="text-[4px] font-bold uppercase tracking-[0.15em] text-secondary md:text-[6px]">
+                                    <span className="text-[6px] font-bold uppercase tracking-[0.15em] text-secondary">
                                         {word}
                                     </span>
                                     {i < 2 && <span className="text-[8px] text-secondary/80">•</span>}
