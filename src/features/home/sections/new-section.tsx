@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Megaphone, Pause, Play } from "lucide-react"
+import { Megaphone, Pause, Play } from "lucide-react"
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel"
 import { CarouselArrows } from "@/components/shared/carousel-arrows"
 import { SectionLabel } from "@/components/shared/section-label"
@@ -64,19 +64,8 @@ export function NewsSection({
               </div>
             </div>
 
-            {/* Arrows centred as before; "All news" on the right, below the cards */}
-            <div className="mt-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-              <span aria-hidden="true" />
+            <div className="mt-16 flex justify-center">
               <CarouselArrows label="news story" />
-              <Link
-                href="/news-&-announcements"
-                className="group inline-flex items-center gap-2 justify-self-end text-xs font-bold uppercase tracking-widest text-primary-foreground underline underline-offset-4 transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-              >
-                All news
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full border border-primary-foreground/40 transition-[transform,background-color,color] duration-300 group-hover:translate-x-1 group-hover:bg-primary-foreground group-hover:text-primary">
-                  <ArrowRight className="size-4" />
-                </span>
-              </Link>
             </div>
           </Carousel>
         ) : (
