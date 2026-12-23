@@ -20,11 +20,11 @@ export function NewsSection({
   return (
     <section
       aria-labelledby="news-heading"
-      className="relative -mt-64 overflow-hidden bg-primary md:-mt-40"
+      className="relative -mt-64 overflow-hidden bg-muted md:-mt-40"
       style={{ borderRadius: "0 0 50% 50% / 0 0 5rem 5rem" }}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 select-none opacity-10">
-        <Megaphone className="rotate-330 text-primary-foreground" style={{ width: "18rem", height: "18rem", strokeWidth: 1 }} />
+      <div aria-hidden="true" className="pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 select-none opacity-5">
+        <Megaphone className="rotate-330 text-foreground" style={{ width: "18rem", height: "18rem", strokeWidth: 1 }} />
       </div>
 
       <div className="site-container relative mt-4 pb-16 pt-64 md:pt-40">
@@ -35,19 +35,19 @@ export function NewsSection({
               onClick={onToggleStrip}
               aria-label={stripPaused ? "Play the photo strip" : "Pause the photo strip"}
               aria-pressed={stripPaused}
-              className="flex size-11 items-center justify-center rounded-full text-primary-foreground/70 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              className="flex size-11 items-center justify-center rounded-full text-foreground/70 transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {stripPaused ? <Play aria-hidden="true" className="size-5" /> : <Pause aria-hidden="true" className="size-5" />}
             </button>
           </div>
-          <SectionLabel label="NEWS & ANNOUNCEMENTS" />
+          <SectionLabel label="NEWS & ANNOUNCEMENTS" textColor="var(--color-foreground)" />
         </div>
 
         {posts.length > 0 ? (
           <Carousel opts={{ align: "start", loop: posts.length > 2 }} aria-label="Latest news">
             <div className="grid grid-cols-1 items-start gap-12 md:ms-16 lg:grid-cols-[260px_1fr]">
               <div className="flex items-center justify-center">
-                <h2 id="news-heading" className="section-title uppercase text-center text-primary-foreground">
+                <h2 id="news-heading" className="section-title uppercase text-center">
                   Latest News
                 </h2>
               </div>
@@ -65,15 +65,15 @@ export function NewsSection({
             </div>
 
             <div className="mt-16 flex justify-center">
-              <CarouselArrows label="news story" />
+              <CarouselArrows label="news story" buttonClassName="bg-primary text-primary-foreground" />
             </div>
           </Carousel>
         ) : (
           <div className="text-center">
-            <h2 id="news-heading" className="section-title uppercase text-primary-foreground">
+            <h2 id="news-heading" className="section-title uppercase">
               Latest News
             </h2>
-            <Link href="/news-&-announcements" className="mt-6 inline-block text-sm font-bold text-secondary underline underline-offset-4">
+            <Link href="/news-&-announcements" className="mt-6 inline-block text-sm font-bold text-foreground underline underline-offset-4">
               Visit the newsroom
             </Link>
           </div>

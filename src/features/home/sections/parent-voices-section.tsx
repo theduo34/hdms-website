@@ -11,7 +11,7 @@ export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
   const col2 = voices.filter((_, i) => i % 2 !== 0)
 
   return (
-    <section id="parent-voices" aria-labelledby="parent-voices-heading" className="section relative overflow-x-clip bg-primary">
+    <section id="parent-voices" aria-labelledby="parent-voices-heading" className="section relative overflow-x-clip bg-muted">
       {/* overflow-x-clip (not overflow-hidden) keeps the sticky heading working while clipping the slide-ins */}
       {/* Desktop: two staggered columns beside a sticky heading */}
       <div className="section-left hidden items-start gap-8 md:flex">
@@ -28,7 +28,7 @@ export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
 
         <AnimateInView xOffset={5} yOffset={0} duration={0.8} once className="sticky top-32 flex flex-col gap-6 self-start pl-10">
           <ParentVoicesIntro headingId="parent-voices-heading" />
-          <CTAButton href="/community/parents" className="mt-8 w-full py-6">
+          <CTAButton href="/community/parents" variant="outline" className="mt-8 w-fit self-center py-6">
             Meet Our Community
           </CTAButton>
         </AnimateInView>
@@ -47,7 +47,7 @@ export function ParentVoicesSection({ voices }: { voices: TestimonialItem[] }) {
         </ul>
 
         <div className="mx-auto flex">
-          <CTAButton href="/community/parents" className="w-fit py-6">
+          <CTAButton href="/community/parents" variant="outline" className="w-fit py-6">
             Meet Our Community
           </CTAButton>
         </div>

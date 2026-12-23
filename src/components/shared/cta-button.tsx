@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ReactNode } from "react"
 
-type Variant = 'outline-white' | 'primary' | 'secondary'
+type Variant = 'outline-white' | 'outline' | 'primary' | 'secondary'
 
 type CTAButtonProps = {
     children: ReactNode
@@ -20,6 +20,8 @@ const base = "text-sm text-semibold uppercase tracking-widest px-10 h-12 rounded
 
 const variants: Record<Variant, string> = {
     'outline-white': "border-2 border-white text-white hover:bg-white hover:text-primary",
+    // Navy outline for light sections; fills navy on hover
+    'outline':       "border border-primary bg-transparent text-foreground hover:bg-primary hover:text-primary-foreground",
     'primary':       "bg-primary text-primary-foreground hover:bg-primary/90",
     'secondary':     "bg-secondary text-secondary-foreground hover:bg-secondary/80",
 }
