@@ -50,14 +50,14 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
         <Link
           href={APPLY_URL}
           onClick={onClose}
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-secondary text-base font-bold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Apply now <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
 
-        <div className="flex items-center justify-between text-[13px] text-primary-foreground/65">
-          <a href={`mailto:${contact.email}`} className="hover:text-primary-foreground">{contact.email}</a>
-          <a href={`tel:${contact.phones[0].tel}`} className="flex items-center gap-1.5 hover:text-primary-foreground">
+        <div className="flex items-center justify-between text-[13px] text-foreground/70">
+          <a href={`mailto:${contact.email}`} className="hover:text-foreground">{contact.email}</a>
+          <a href={`tel:${contact.phones[0].tel}`} className="flex items-center gap-1.5 hover:text-foreground">
             <Phone aria-hidden="true" className="size-3.5" />
             {contact.phones[0].display}
           </a>
