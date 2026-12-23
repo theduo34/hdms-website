@@ -89,7 +89,8 @@ Card sets rotate navy → gold → cyan with `brandTone(index)` from `src/lib/br
 
 - **Titles (owner's choice, Dec 2026):** serif. `section-title` utility — Georgia via `font-display` (`--font-display`), bold 700, `clamp(2.5rem, 6vw, 4.5rem)`, near-black, `text-wrap: balance`. Keep gold accent words as `<span className="text-secondary">`. Other big titles (article headline, "You might also like") use `font-display font-bold`.
 - **Go easy on navy (owner's choice):** no full-width navy sections on the home page. Use `bg-background` / `bg-muted`; navy is for the header, footer, buttons and single cards.
-- **Home section titles** are always CAPITALS: add `uppercase` next to `section-title` (don't retype the words).
+- **Label to title gap on the home page:** always 40px from the gold rule of `SectionLabel` to the title, on every screen size.
+- **Home section titles** are always CAPITALS, except "Common questions" (owner's choice): add `uppercase` next to `section-title` (don't retype the words).
 - **Page banners (`PageHeader`):** serif bold like the live site: line one italic, line two gold, gold accent line bottom-left (on by default).
 - **Card / sub headings:** `font-heading font-semibold tracking-tight`.
 - **Small labels:** `text-[11px] font-bold uppercase tracking-[0.3em]` (never smaller than 10px).
