@@ -160,7 +160,7 @@ All menu content lives in `src/features/navbar/nav-data.ts` — the single sourc
 | Admissions → Apply, Tuition & Fees, Visit Campus | Done |
 | Academics → Programmes, The School Day, School Calendar | Done |
 | Campus Life → Sports & Clubs, Facilities, Wellbeing, House System | Done |
-| Everything else (Community) | To do — apply the checklist below, one category at a time, keeping copy word for word |
+| Community → Parents & Families, Service & Outreach (Events links to the calendar) | Done |
 
 ### Consistency checklist for each page
 
